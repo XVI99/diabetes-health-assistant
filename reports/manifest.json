@@ -1,0 +1,176 @@
+{
+  "scope": "public_sources_and_synthetic_engineering_outputs_only",
+  "files": [
+    {
+      "source": "artifacts/five-deepening-20261128/final-audit.json",
+      "destination": "reports/five-deepening-20261128/final-audit.json",
+      "sha256": "e43e99d2211ecacf8b6b7d8214ca165c7b9a188108993ed86ea49c8b4a940cde"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/before-manifest.json",
+      "destination": "reports/five-deepening-20261128/before-manifest.json",
+      "sha256": "2330e84649207ab58606e6742b5e37bfd4e29c9c361e4b02e8a212833106d2fe"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/after-manifest.json",
+      "destination": "reports/five-deepening-20261128/after-manifest.json",
+      "sha256": "82ac047597ef6741f5f714f19875c5650093433c9745e8a977d4bc6bc0f9d8f9"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/changes.diff",
+      "destination": "reports/five-deepening-20261128/changes.diff",
+      "sha256": "797f7944c0d5e6d0ab240944aa50431b2a7d7368bab5ff05366dacad218a912e"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-live/chunks.json",
+      "destination": "reports/five-deepening-20261128/retrieval-live/chunks.json",
+      "sha256": "da2c0f353fb569e33e3d2147e034afc0a52df5188b992cd68ec29a33cf6a26d5"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-live/manifest.json",
+      "destination": "reports/five-deepening-20261128/retrieval-live/manifest.json",
+      "sha256": "f9ca4ac17fc839757a63f3a8ce9b653f6de5eaa76ae6618afe36e3bef41df667"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-live/pairs.json",
+      "destination": "reports/five-deepening-20261128/retrieval-live/pairs.json",
+      "sha256": "7c738bc126cd683897d0947d39cde224cf6e762475ec934eee0db9802589732e"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-live/questions.jsonl",
+      "destination": "reports/five-deepening-20261128/retrieval-live/questions.jsonl",
+      "sha256": "3aa8e929afe5d51b059eaa2f262ee373a72439c81ad3216ce20651e960524a7e"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-live/recall-candidates.jsonl",
+      "destination": "reports/five-deepening-20261128/retrieval-live/recall-candidates.jsonl",
+      "sha256": "904371e9f4a8f355ceed99aa08f31c87ec507c235b7d2e978469c02e107ddaeb"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-live/recall-report.json",
+      "destination": "reports/five-deepening-20261128/retrieval-live/recall-report.json",
+      "sha256": "92bdefef1dee4bcd846bbcd6282391a2d26e2c6cc895ae6afba9ee204ffa28dd"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-live/report.json",
+      "destination": "reports/five-deepening-20261128/retrieval-live/report.json",
+      "sha256": "25ab87ea63f648c6bb3889452fed74696aadd02e9a156ad4f51c31e1f972549e"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-live/rerank-report.json",
+      "destination": "reports/five-deepening-20261128/retrieval-live/rerank-report.json",
+      "sha256": "5d6ccd6d15908e9bafdbb9a86fe99829b482e2ca889a709c23fe4a469ab1cba7"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-analysis/calibrated-questions.json",
+      "destination": "reports/five-deepening-20261128/retrieval-analysis/calibrated-questions.json",
+      "sha256": "89ae5b74df183074535c1d33cd8fd3eb9c9a48bce37fc66b057feeae4b32f5ff"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-analysis/calibration-dev-grid.json",
+      "destination": "reports/five-deepening-20261128/retrieval-analysis/calibration-dev-grid.json",
+      "sha256": "0410fa120a38d6ea98451268bdd65287d5b6122e7d2303bf41f8b7eb67d14356"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-analysis/rank-losses.json",
+      "destination": "reports/five-deepening-20261128/retrieval-analysis/rank-losses.json",
+      "sha256": "5794153e1abf46251003aff3374984b6338cd6c7df5d3bfb3a43bc0e72667779"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/retrieval-analysis/report.json",
+      "destination": "reports/five-deepening-20261128/retrieval-analysis/report.json",
+      "sha256": "ce9d08e39625129cc7de3c01f87fb1832a4e519d24cbd671bff0c8bd25fb73a5"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/engineering-constraints-final/cases.json",
+      "destination": "reports/five-deepening-20261128/engineering-constraints-final/cases.json",
+      "sha256": "3281511153f326022e2268dfab472e5bd28aa775c5090cd4aaf8eda9722f58ad"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/engineering-constraints-final/context.json",
+      "destination": "reports/five-deepening-20261128/engineering-constraints-final/context.json",
+      "sha256": "ee1c677dbabde44c907dc035a58d3d6c78e9eadc70145c2700805a4227b2bbed"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/engineering-constraints-final/memory.json",
+      "destination": "reports/five-deepening-20261128/engineering-constraints-final/memory.json",
+      "sha256": "db8f272d607e3833199f761794d36cd562f336977207d35f25da993c8fee1c76"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/engineering-constraints-final/report.json",
+      "destination": "reports/five-deepening-20261128/engineering-constraints-final/report.json",
+      "sha256": "9cc653767748cf22d51c06e7b9549e19069c005119f310a12affa973c11a24f8"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/engineering-constraints-final/rewrite.json",
+      "destination": "reports/five-deepening-20261128/engineering-constraints-final/rewrite.json",
+      "sha256": "5413fda2fbfdd88e5f4b8bab369cb0f0edc2a6a584fe70f6bfa0760b77c63e53"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/engineering-constraints-final/routing.json",
+      "destination": "reports/five-deepening-20261128/engineering-constraints-final/routing.json",
+      "sha256": "4090b1332c69b20134232efb8a2e0e81611abbf110de6bd5a6ad1b573da382e8"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/tool-faults-final/report.json",
+      "destination": "reports/five-deepening-20261128/tool-faults-final/report.json",
+      "sha256": "a2d099bcad101dd2ad3884cd66aa3e7104080d62c637ef426d16a88688d85165"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/context-live-auditable/answers.jsonl",
+      "destination": "reports/five-deepening-20261128/context-live-auditable/answers.jsonl",
+      "sha256": "0e8bf399f9e01011da949e71785c54d2df5835bff24ac93a0698f13f5e45eac4"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/context-live-auditable/manifest.json",
+      "destination": "reports/five-deepening-20261128/context-live-auditable/manifest.json",
+      "sha256": "a8a69cfbbe85df27ab1e9d55e8a15836ac9b4f557ae62e32830ec8cd4eddc09b"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/context-live-auditable/report.json",
+      "destination": "reports/five-deepening-20261128/context-live-auditable/report.json",
+      "sha256": "806ee425383b5ae89fc50d538dc361ac8ec29b1d2218d4533f11df69ab34e49e"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/memory-live/answers.json",
+      "destination": "reports/five-deepening-20261128/memory-live/answers.json",
+      "sha256": "dfcf97c32cce40b059f994a76a72d2154ccb61424607d12e5cc3289b5b875907"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/memory-live/cases.json",
+      "destination": "reports/five-deepening-20261128/memory-live/cases.json",
+      "sha256": "b575d8f4abc5e8151fa657ecf08ce644fa2b9e5f7c02ccb3d6ade10734e09998"
+    },
+    {
+      "source": "artifacts/five-deepening-20261128/memory-live/report.json",
+      "destination": "reports/five-deepening-20261128/memory-live/report.json",
+      "sha256": "488506ff63249b53b5f1b0a3712f11756b1978c4e391b00195021c9960f7b640"
+    },
+    {
+      "source": "artifacts/depth-upgrade/retrieval/live-20261115/manifest.json",
+      "destination": "reports/retrieval-source-20261115/manifest.json",
+      "sha256": "505b624e291658dfd120e286f176a6b3844965f53afe0d4d7b75c863121ba4e0"
+    },
+    {
+      "source": "artifacts/depth-upgrade/retrieval/live-20261115/corpus.json",
+      "destination": "reports/retrieval-source-20261115/corpus.json",
+      "sha256": "bd0fb190685489128e7f45c44b91f8ee656db463db5f793cc59c58aeeaeaff30"
+    },
+    {
+      "source": "artifacts/depth-upgrade/retrieval/live-20261115/cases.jsonl",
+      "destination": "reports/retrieval-source-20261115/cases.jsonl",
+      "sha256": "410952be3461461b86023d77d25be7d5454d9ca31b14954fe5ef357fa55219ca"
+    },
+    {
+      "source": "artifacts/depth-upgrade/retrieval/live-20261115/chunks.json",
+      "destination": "reports/retrieval-source-20261115/chunks.json",
+      "sha256": "da2c0f353fb569e33e3d2147e034afc0a52df5188b992cd68ec29a33cf6a26d5"
+    },
+    {
+      "source": "artifacts/performance-evaluation/prediction-summary.json",
+      "destination": "reports/performance-evaluation/prediction-summary.json",
+      "sha256": "0845bd82045d8858eb18932743a09cbf99666932db3ccd4414e2c3ebf026dde4"
+    }
+  ],
+  "source_bytes_preserved": true
+}

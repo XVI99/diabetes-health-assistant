@@ -1,0 +1,1010 @@
+[
+  {
+    "day": "2026-10-01",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 79,
+    "marked": 10,
+    "followups": 10
+  },
+  {
+    "day": "2026-10-01",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 82,
+    "marked": 8,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-01",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 60,
+    "marked": 3,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-01",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 35,
+    "marked": 5,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-01",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 50,
+    "marked": 11,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-01",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 34,
+    "marked": 6,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-01",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 35,
+    "marked": 11,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-01",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 70,
+    "marked": 11,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-01",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 39,
+    "marked": 3,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-02",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 40,
+    "marked": 4,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-02",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 59,
+    "marked": 9,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-02",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 79,
+    "marked": 6,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-02",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 73,
+    "marked": 10,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-02",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 50,
+    "marked": 6,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-02",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 75,
+    "marked": 12,
+    "followups": 9
+  },
+  {
+    "day": "2026-10-02",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 33,
+    "marked": 11,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-02",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 59,
+    "marked": 6,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-02",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 50,
+    "marked": 5,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-03",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 66,
+    "marked": 12,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-03",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 35,
+    "marked": 3,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-03",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 36,
+    "marked": 6,
+    "followups": 5
+  },
+  {
+    "day": "2026-10-03",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 35,
+    "marked": 9,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-03",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 30,
+    "marked": 11,
+    "followups": 11
+  },
+  {
+    "day": "2026-10-03",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 55,
+    "marked": 11,
+    "followups": 10
+  },
+  {
+    "day": "2026-10-03",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 62,
+    "marked": 9,
+    "followups": 9
+  },
+  {
+    "day": "2026-10-03",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 38,
+    "marked": 5,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-03",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 55,
+    "marked": 6,
+    "followups": 5
+  },
+  {
+    "day": "2026-10-04",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 71,
+    "marked": 5,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-04",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 81,
+    "marked": 10,
+    "followups": 5
+  },
+  {
+    "day": "2026-10-04",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 59,
+    "marked": 9,
+    "followups": 7
+  },
+  {
+    "day": "2026-10-04",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 83,
+    "marked": 10,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-04",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 43,
+    "marked": 3,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-04",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 63,
+    "marked": 6,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-04",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 76,
+    "marked": 11,
+    "followups": 8
+  },
+  {
+    "day": "2026-10-04",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 39,
+    "marked": 8,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-04",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 33,
+    "marked": 4,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-05",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 59,
+    "marked": 11,
+    "followups": 7
+  },
+  {
+    "day": "2026-10-05",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 66,
+    "marked": 5,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-05",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 30,
+    "marked": 8,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-05",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 46,
+    "marked": 10,
+    "followups": 10
+  },
+  {
+    "day": "2026-10-05",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 58,
+    "marked": 11,
+    "followups": 11
+  },
+  {
+    "day": "2026-10-05",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 44,
+    "marked": 9,
+    "followups": 7
+  },
+  {
+    "day": "2026-10-05",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 51,
+    "marked": 6,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-05",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 70,
+    "marked": 4,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-05",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 88,
+    "marked": 10,
+    "followups": 7
+  },
+  {
+    "day": "2026-10-06",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 37,
+    "marked": 4,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-06",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 65,
+    "marked": 9,
+    "followups": 9
+  },
+  {
+    "day": "2026-10-06",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 54,
+    "marked": 3,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-06",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 86,
+    "marked": 10,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-06",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 69,
+    "marked": 3,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-06",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 49,
+    "marked": 10,
+    "followups": 10
+  },
+  {
+    "day": "2026-10-06",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 61,
+    "marked": 9,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-06",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 56,
+    "marked": 8,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-06",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 78,
+    "marked": 11,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-07",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 56,
+    "marked": 11,
+    "followups": 9
+  },
+  {
+    "day": "2026-10-07",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 85,
+    "marked": 10,
+    "followups": 9
+  },
+  {
+    "day": "2026-10-07",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 38,
+    "marked": 4,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-07",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 70,
+    "marked": 3,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-07",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 43,
+    "marked": 8,
+    "followups": 5
+  },
+  {
+    "day": "2026-10-07",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 78,
+    "marked": 11,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-07",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 33,
+    "marked": 11,
+    "followups": 11
+  },
+  {
+    "day": "2026-10-07",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 88,
+    "marked": 8,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-07",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 36,
+    "marked": 5,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-08",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 49,
+    "marked": 4,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-08",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 48,
+    "marked": 10,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-08",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 51,
+    "marked": 10,
+    "followups": 10
+  },
+  {
+    "day": "2026-10-08",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 90,
+    "marked": 8,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-08",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 85,
+    "marked": 6,
+    "followups": 5
+  },
+  {
+    "day": "2026-10-08",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 72,
+    "marked": 10,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-08",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 76,
+    "marked": 6,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-08",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 59,
+    "marked": 7,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-08",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 52,
+    "marked": 10,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-09",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 57,
+    "marked": 8,
+    "followups": 8
+  },
+  {
+    "day": "2026-10-09",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 90,
+    "marked": 5,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-09",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 54,
+    "marked": 5,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-09",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 36,
+    "marked": 4,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-09",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 80,
+    "marked": 12,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-09",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 30,
+    "marked": 3,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-09",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 86,
+    "marked": 5,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-09",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 67,
+    "marked": 7,
+    "followups": 5
+  },
+  {
+    "day": "2026-10-09",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 79,
+    "marked": 4,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-10",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 72,
+    "marked": 7,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-10",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 51,
+    "marked": 4,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-10",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 33,
+    "marked": 9,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-10",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 76,
+    "marked": 8,
+    "followups": 8
+  },
+  {
+    "day": "2026-10-10",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 37,
+    "marked": 6,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-10",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 43,
+    "marked": 8,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-10",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 55,
+    "marked": 7,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-10",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 81,
+    "marked": 9,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-10",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 31,
+    "marked": 9,
+    "followups": 9
+  },
+  {
+    "day": "2026-10-11",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 41,
+    "marked": 3,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-11",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 53,
+    "marked": 5,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-11",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 77,
+    "marked": 3,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-11",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 80,
+    "marked": 12,
+    "followups": 9
+  },
+  {
+    "day": "2026-10-11",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 83,
+    "marked": 7,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-11",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 69,
+    "marked": 9,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-11",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 81,
+    "marked": 12,
+    "followups": 8
+  },
+  {
+    "day": "2026-10-11",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 37,
+    "marked": 8,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-11",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 66,
+    "marked": 6,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-12",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 35,
+    "marked": 8,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-12",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 71,
+    "marked": 7,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-12",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 40,
+    "marked": 5,
+    "followups": 5
+  },
+  {
+    "day": "2026-10-12",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 34,
+    "marked": 9,
+    "followups": 8
+  },
+  {
+    "day": "2026-10-12",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 55,
+    "marked": 4,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-12",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 48,
+    "marked": 8,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-12",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 67,
+    "marked": 9,
+    "followups": 5
+  },
+  {
+    "day": "2026-10-12",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 75,
+    "marked": 7,
+    "followups": 7
+  },
+  {
+    "day": "2026-10-12",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 42,
+    "marked": 4,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-13",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 89,
+    "marked": 5,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-13",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 47,
+    "marked": 9,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-13",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 72,
+    "marked": 12,
+    "followups": 12
+  },
+  {
+    "day": "2026-10-13",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 49,
+    "marked": 8,
+    "followups": 7
+  },
+  {
+    "day": "2026-10-13",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 41,
+    "marked": 12,
+    "followups": 5
+  },
+  {
+    "day": "2026-10-13",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 45,
+    "marked": 8,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-13",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 89,
+    "marked": 9,
+    "followups": 2
+  },
+  {
+    "day": "2026-10-13",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 78,
+    "marked": 8,
+    "followups": 7
+  },
+  {
+    "day": "2026-10-13",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 61,
+    "marked": 11,
+    "followups": 1
+  },
+  {
+    "day": "2026-10-14",
+    "channel": "社区",
+    "age_band": "18–39岁",
+    "screenings": 48,
+    "marked": 6,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-14",
+    "channel": "社区",
+    "age_band": "40–59岁",
+    "screenings": 68,
+    "marked": 8,
+    "followups": 4
+  },
+  {
+    "day": "2026-10-14",
+    "channel": "社区",
+    "age_band": "60岁及以上",
+    "screenings": 77,
+    "marked": 6,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-14",
+    "channel": "线上",
+    "age_band": "18–39岁",
+    "screenings": 88,
+    "marked": 5,
+    "followups": 3
+  },
+  {
+    "day": "2026-10-14",
+    "channel": "线上",
+    "age_band": "40–59岁",
+    "screenings": 49,
+    "marked": 5,
+    "followups": 0
+  },
+  {
+    "day": "2026-10-14",
+    "channel": "线上",
+    "age_band": "60岁及以上",
+    "screenings": 63,
+    "marked": 8,
+    "followups": 7
+  },
+  {
+    "day": "2026-10-14",
+    "channel": "门诊",
+    "age_band": "18–39岁",
+    "screenings": 77,
+    "marked": 10,
+    "followups": 8
+  },
+  {
+    "day": "2026-10-14",
+    "channel": "门诊",
+    "age_band": "40–59岁",
+    "screenings": 46,
+    "marked": 7,
+    "followups": 6
+  },
+  {
+    "day": "2026-10-14",
+    "channel": "门诊",
+    "age_band": "60岁及以上",
+    "screenings": 62,
+    "marked": 11,
+    "followups": 9
+  }
+]

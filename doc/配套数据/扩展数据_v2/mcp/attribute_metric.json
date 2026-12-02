@@ -1,0 +1,21 @@
+{
+  "request": {
+    "baseline": {
+      "question": "比较同口径汇总",
+      "metric": "screenings",
+      "group_by": "none",
+      "start": "2026-09-01",
+      "end": "2026-09-14"
+    },
+    "report": {
+      "question": "比较同口径汇总",
+      "metric": "screenings",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-14"
+    },
+    "strategy": "additive",
+    "dimension": "channel",
+    "top_k": 3
+  }
+}

@@ -1,0 +1,237 @@
+PersonalStore (personal.py) ASCII 流程图
+==========================================
+
+目录：
+  1. 初始化流程（构造函数 + connect 事件钩子）
+  2. 注册 / 登录 / 鉴权流程（register / user_by_name / create_session / principal）
+  3. 登出与个人资料（logout / profile）
+  4. 测评记录生命周期（save_assessment / history / assessment / delete_assessment）
+  5. 会话与消息生命周期（new_conversation / conversation(s) / messages / append_turn / delete_conversation）
+  6. 隐私清除（delete_private_data）
+
+
+1. 初始化流程（__init__）
+-----------------------------------------------------------------------
+
+   启动应用
+      |
+      v
+   path.parent.mkdir(parents=True, exist_ok=True)
+   [确保 artifacts/ 目录存在，首次运行自动创建]
+      |
+      v
+   create_engine("sqlite:///" + path.as_posix(),
+                 check_same_thread=False, timeout=10)
+   [创建 SQLite 引擎：跨线程可用，等库锁最多 10 秒]
+      |
+      v
+   注册事件钩子 @event.listens_for(engine, "connect")
+      |
+      v
+   metadata.create_all(engine)
+   [按 models.py 建表；已存在的表跳过]
+      |
+      v
+   初始化完成，PersonalStore 就绪
+
+   ---- 之后每条新连接建立时（连接池扩容/重建）----
+
+   engine.connect() / engine.begin() 需要连接
+      |
+      v
+   连接池新建一条 SQLite 连接
+      |
+      v
+   触发 "connect" 事件（连接尚未交给业务代码）
+      |
+      v
+   自动执行 PRAGMA foreign_keys=ON
+   [该连接此后受外键约束保护，CASCADE / SET NULL 生效]
+      |
+      v
+   连接交给业务代码使用
+
+
+2. 注册 / 登录 / 鉴权流程
+-----------------------------------------------------------------------
+
+   【注册 register(username, password_hash)】    [密码哈希由上层算好，本层不见明文]
+
+      组装 user 行 {id=uuid4, username, password_hash, display_name, role="user"}
+         |
+         v
+      engine.begin() 开启事务
+         |
+         v
+      INSERT INTO users (参数绑定)
+         |
+         +--[IntegrityError 用户名唯一冲突]--> AppError("用户名已存在", 409)
+         |
+         v
+      返回完整用户字典（含新 id）
+
+   【登录（上层调用 user_by_name + create_session）】
+
+      user_by_name(username)
+         |
+         v
+      SELECT * FROM users WHERE username = ?  ----> 找到：返回用户行
+         |                                        （密码哈希比对由上层完成）
+         +---> 未找到：返回 None（上层报"用户名或密码错误"）
+      比对通过
+         |
+         v
+      create_session(user_id, token, csrf)
+         |
+         v
+      digest = SHA-256(token)          [库里只存哈希，不存原始令牌]
+         |
+         v
+      INSERT INTO login_sessions
+      {token_hash=digest, user_id, csrf, expires_at=now+8h}
+
+   【鉴权 principal(token) —— 每个需登录请求的入口】
+
+      digest = SHA-256(token)
+         |
+         v
+      SELECT users.id, username, display_name, role, sessions.csrf
+      FROM users JOIN login_sessions ON user_id = users.id
+      WHERE token_hash = digest AND expires_at > now
+         |
+         +--[无命中：令牌无效或已过期]--> AppError("请先登录或重新登录", 401)
+         |
+         v
+      返回身份字典（含 csrf，供后续写请求比对）
+
+
+3. 登出与个人资料
+-----------------------------------------------------------------------
+
+   【logout(token)】
+      DELETE FROM login_sessions WHERE token_hash = SHA-256(token)
+      [该令牌的会话立即失效]
+
+   【profile(user_id, display_name)】
+      UPDATE users SET display_name = ? WHERE id = ?    [参数绑定防注入]
+
+
+4. 测评记录生命周期
+-----------------------------------------------------------------------
+
+   保存 save_assessment(user_id, result)
+      |
+      v
+   {id=uuid4, user_id, created_at=UTC ISO 时间, result=整包 JSON}
+      |
+      v
+   INSERT INTO assessments ----> 返回完整行
+
+   历史 history(user_id, limit, offset)
+      |
+      v
+   SELECT * FROM assessments
+   WHERE user_id = ? ORDER BY created_at DESC, id LIMIT ? OFFSET ?
+      [归属过滤：只能查自己的]
+
+   单条 assessment(user_id, assessment_id)
+      |
+      v
+   SELECT * FROM assessments WHERE user_id = ? AND id = ?     [双条件归属校验]
+      |
+      +--[未命中]--> AppError("测评记录不存在", 404)
+      |               [统一 404，不泄露他人记录是否存在]
+      v
+   返回测评行
+
+   删除 delete_assessment(user_id, assessment_id)
+      |
+      v
+   DELETE FROM assessments WHERE user_id = ? AND id = ?
+      |
+      +--[rowcount != 1]--> AppError("测评记录不存在", 404)
+      |
+      v
+   删除成功
+
+
+5. 会话与消息生命周期
+-----------------------------------------------------------------------
+
+   新建 new_conversation(user_id, title, assessment_id)
+      |
+      +--[assessment_id 非空]--> assessment(user_id, assessment_id)
+      |                            [先校验测评存在且属于本人，否则 404]
+      v
+   {id=uuid4, user_id, title, assessment_id, revision=0}
+      |
+      v
+   INSERT INTO conversations ----> 返回完整行
+
+   读取（全部带归属校验）
+      conversation(user_id, conversation_id)   双条件查询单条，未命中 404
+      conversations(user_id, limit, offset)   本人全部会话分页
+      conversation_messages(user_id, ...)     先 conversation() 校验归属
+                                                再按 sequence 升序取消息
+      recent_messages(user_id, ...)           校验归属 -> 倒序取 12 条
+                                                -> reversed 翻回正序 [拼 LLM 上下文]
+
+   追加一轮问答 append_turn(user_id, conversation_id, revision, question, answer)
+   [单事务：乐观锁 + 双消息插入，原子提交]
+
+      engine.begin() 开启事务
+         |
+         v
+      UPDATE conversations SET revision = revision + 1
+      WHERE id = ? AND user_id = ? AND revision = <客户端提交的旧值>
+         |                                    [乐观锁：版本号匹配才允许更新]
+         |
+         +--[rowcount != 1：版本已被并发修改或会话没了]
+         |        v
+         |   AppError("会话已更新或删除，请重新加载后再提交，避免覆盖", 409)
+         |
+         v
+      批量 INSERT INTO messages：
+         {sequence = revision*2,     role="user",      content={"text": question}}
+         {sequence = revision*2 + 1, role="assistant", content=answer}
+         [偶数位=提问，奇数位=回答，时序天然有序]
+         |
+         v
+      事务提交（版本号与两条消息要么全成功要么全回滚）
+
+   删除 delete_conversation(user_id, conversation_id)
+      |
+      v
+   DELETE FROM conversations WHERE id = ? AND user_id = ?
+      |
+      +--[rowcount != 1]--> AppError("会话不存在", 404)
+      |
+      v
+   会话删除；messages 经外键 ondelete="CASCADE" 连带删除
+
+
+6. 隐私清除 delete_private_data(user_id)
+-----------------------------------------------------------------------
+
+   engine.begin() 单事务
+      |
+      v
+   DELETE FROM conversations WHERE user_id = ?
+      [messages 经 CASCADE 连带删除]
+      |
+      v
+   DELETE FROM assessments WHERE user_id = ?
+      |
+      v
+   事务提交：该用户全部会话/消息/测评一次性清除
+
+
+附：核心安全与并发设计速查
+-----------------------------------------------------------------------
+
+   参数绑定          所有 SQL 值经 insert/select/update/delete 构造器参数化，防 SQL 注入
+   令牌哈希          库内只存 SHA-256，拖库不泄原始令牌；会话 8 小时过期
+   归属过滤          私人数据读/删一律 user_id + id 双条件；未命中统一 404 防枚举
+   外键级联          PRAGMA foreign_keys=ON（connect 钩子）；删会话连删消息、删用户连删一切
+   乐观锁            append_turn 用 revision 比对 + rowcount 校验，409 防并发覆盖
+   事务原子性        engine.begin() 上下文：异常自动回滚，多语句操作要么全成要么全不

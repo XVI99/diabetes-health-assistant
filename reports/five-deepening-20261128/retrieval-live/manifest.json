@@ -1,0 +1,238 @@
+{
+  "created_at": "2026-11-28T10:42:00.408873+00:00",
+  "scope": "paired_original_English_two_sequential_local_model_processes",
+  "source_run": "F:\\_JavaProject\\diabetesLearn\\artifacts\\depth-upgrade\\retrieval\\live-20261115",
+  "source_inputs": {
+    "corpus.json": "bd0fb190685489128e7f45c44b91f8ee656db463db5f793cc59c58aeeaeaff30",
+    "cases.jsonl": "410952be3461461b86023d77d25be7d5454d9ca31b14954fe5ef357fa55219ca",
+    "chunks.json": "da2c0f353fb569e33e3d2147e034afc0a52df5188b992cd68ec29a33cf6a26d5",
+    "manifest.json": "505b624e291658dfd120e286f176a6b3844965f53afe0d4d7b75c863121ba4e0"
+  },
+  "control_path": "F:\\_JavaProject\\diabetesLearn\\data\\evaluation\\depth_retrieval_english_control.json",
+  "control_sha256": "591901ba8a9e5a6187a17f9e3bb77552ac8468a7c97047e3425797f6bace4fd3",
+  "source_sha256": {
+    "scripts/experiment_retrieval_language.py": "e5144941e18ab133454cb056980c477b32be5892e189d1144ada2994d3b5263e",
+    "scripts/benchmark_metrics.py": "0b9812608840e058378dd8caeec5ddef95ccb9e268fa65c435a0130f942c4e04",
+    "diabetes_platform/domain/knowledge/service.py": "95ae5ecc4ec4021cb5cdba4b56cb4b5cf9312f4d691be6da3940717da4e4091b",
+    "diabetes_platform/infrastructure/retrieval/managed.py": "eb0dd96bec00fa61a95fedc4ec06b6a80cbefa18396bef73fb7b0175b634eec0",
+    "diabetes_platform/infrastructure/retrieval/bge_m3.py": "db466dda93316cd6ba7bd3c3f3171501eb7dfff125f19d4d0ffd0eff4e1687aa"
+  },
+  "configuration": {
+    "mode": "live",
+    "hyde_enabled": false,
+    "qdrant_url": "",
+    "embedding_batch_size": 32,
+    "bge_m3_model_dir": "F:\\_JavaProject\\diabetesLearn\\artifacts\\models\\bge-m3",
+    "bge_m3_device": "cpu",
+    "bge_m3_revision": "",
+    "bge_m3_keep_loaded": true,
+    "reranker_model": "F:\\_JavaProject\\diabetesLearn\\artifacts\\models\\bge-reranker-base",
+    "rerank_keep_loaded": true,
+    "rerank_batch_size": 4,
+    "rerank_max_length": 512,
+    "retrieval_rrf_k": 60,
+    "retrieval_candidate_limit": 8,
+    "route_timeout_seconds": 60,
+    "rerank_timeout_seconds": 60,
+    "rerank_min_top_k": 1,
+    "rerank_max_top_k": 4,
+    "rerank_gap_abs": 0.25,
+    "rerank_gap_ratio": 0.5,
+    "rerank_min_score": 0.05
+  },
+  "models": {
+    "embedding": {
+      ".cache/huggingface/.gitignore": {
+        "bytes": 1,
+        "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+      },
+      ".cache/huggingface/CACHEDIR.TAG": {
+        "bytes": 195,
+        "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+      },
+      ".cache/huggingface/download/1_Pooling/config.json.metadata": {
+        "bytes": 104,
+        "sha256": "3d82fa66dd2574ea8cf209e5746188ca350687775931d7315f39664c05c72690"
+      },
+      ".cache/huggingface/download/colbert_linear.pt.metadata": {
+        "bytes": 128,
+        "sha256": "1cfb6b2ddf43f76e13d77fc2789187ba1aabaa7762b88ebdabd039488dc7c103"
+      },
+      ".cache/huggingface/download/config.json.metadata": {
+        "bytes": 104,
+        "sha256": "74b27b64ca98e7dd8ffcaabced87ca08661000e19c3d65bb7505896471f351ca"
+      },
+      ".cache/huggingface/download/config_sentence_transformers.json.metadata": {
+        "bytes": 104,
+        "sha256": "8311c88773d44beeb3e0ff4590077940ac98d54825d5a8ab5005a1d0d0b06b29"
+      },
+      ".cache/huggingface/download/modules.json.metadata": {
+        "bytes": 104,
+        "sha256": "bbf18236278052239ed128b15e082a87e435a9d6be346a7c4a6f4e0a497c9421"
+      },
+      ".cache/huggingface/download/pytorch_model.bin.metadata": {
+        "bytes": 128,
+        "sha256": "2f8eb4c92df58509429b730d13d115b33781b464aac84bb846e9e7d6cc3d554a"
+      },
+      ".cache/huggingface/download/sentence_bert_config.json.metadata": {
+        "bytes": 103,
+        "sha256": "d4b4597f8d628531f37aeb28ded292c64810d9cae7291c92b8b82cf48dc070da"
+      },
+      ".cache/huggingface/download/sentencepiece.bpe.model.metadata": {
+        "bytes": 128,
+        "sha256": "4f32632b1af8485919bed627e154e820787dd9f35af0f1096c7b57c062c071fc"
+      },
+      ".cache/huggingface/download/sparse_linear.pt.metadata": {
+        "bytes": 127,
+        "sha256": "ba6c410525dd8060c8fb4845eee96c92cc6f0461765e2f0d707fa2979b201c5e"
+      },
+      ".cache/huggingface/download/special_tokens_map.json.metadata": {
+        "bytes": 104,
+        "sha256": "7dffa604caa4980fde7805f14daf49bdc8b8f4621bfe828007dd9d4a2127146c"
+      },
+      ".cache/huggingface/download/tokenizer.json.metadata": {
+        "bytes": 128,
+        "sha256": "98e5910c1e5d44a62e501f266cfc21335f149c551ef421889aa4212cdab94e85"
+      },
+      ".cache/huggingface/download/tokenizer_config.json.metadata": {
+        "bytes": 103,
+        "sha256": "23a408d2901644843c558befa9a2be7dee69017f8d183abbff5349dbca5a11a9"
+      },
+      ".cache/huggingface/trees/5617a9f61b028005a4858fdac845db406aefb181.json": {
+        "bytes": 5107,
+        "sha256": "ac6ca8029902de127d9a870d2712776240dc51eb9156b5d35844ea462c46db9d"
+      },
+      "1_Pooling/config.json": {
+        "bytes": 191,
+        "sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352"
+      },
+      "colbert_linear.pt": {
+        "bytes": 2100674,
+        "sha256": "19bfbae397c2b7524158c919d0e9b19393c5639d098f0a66932c91ed8f5f9abb"
+      },
+      "config.json": {
+        "bytes": 687,
+        "sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa"
+      },
+      "config_sentence_transformers.json": {
+        "bytes": 123,
+        "sha256": "1eef72430e7194a1e59680e635aed81ffa083f05668dbc5bb1c56c04c0999c38"
+      },
+      "modules.json": {
+        "bytes": 349,
+        "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+      },
+      "pytorch_model.bin": {
+        "bytes": 2271145830,
+        "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+      },
+      "sentence_bert_config.json": {
+        "bytes": 54,
+        "sha256": "eb9b44b13c0f52a3b3685c3b1cbdea1ba8b04bea123b98f61610048940776eb1"
+      },
+      "sentencepiece.bpe.model": {
+        "bytes": 5069051,
+        "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+      },
+      "sparse_linear.pt": {
+        "bytes": 3516,
+        "sha256": "45c93804d2142b8f6d7ec6914ae23a1eee9c6a1d27d83d908a20d2afb3595ad9"
+      },
+      "special_tokens_map.json": {
+        "bytes": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "bytes": 17098108,
+        "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+      },
+      "tokenizer_config.json": {
+        "bytes": 444,
+        "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+      }
+    },
+    "reranker": {
+      ".cache/huggingface/.gitignore": {
+        "bytes": 1,
+        "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+      },
+      ".cache/huggingface/CACHEDIR.TAG": {
+        "bytes": 195,
+        "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+      },
+      ".cache/huggingface/download/config.json.metadata": {
+        "bytes": 104,
+        "sha256": "bb8122c9ed7451fdca3a14a9ec5229b1582369a0cb34dca9e45f49183dccd3c4"
+      },
+      ".cache/huggingface/download/model.safetensors.metadata": {
+        "bytes": 127,
+        "sha256": "b92e99ee286e3f889e9853671a0c56dd0d95760e382783a5eed1506172672a71"
+      },
+      ".cache/huggingface/download/sentencepiece.bpe.model.metadata": {
+        "bytes": 128,
+        "sha256": "f39aec711ac6bf169bef610f1467a5d840e4d6b5039f326aa06af7ee921805c0"
+      },
+      ".cache/huggingface/download/special_tokens_map.json.metadata": {
+        "bytes": 103,
+        "sha256": "26ec2f7ec5ad198438c34fc5915c17ee2a1729adefec7b0bd753eb75e6a8e786"
+      },
+      ".cache/huggingface/download/tokenizer.json.metadata": {
+        "bytes": 128,
+        "sha256": "60a27411c0d63eefdc4a6ebdb1b6782429525100907441bc970be3a7a0f4ce60"
+      },
+      ".cache/huggingface/download/tokenizer_config.json.metadata": {
+        "bytes": 104,
+        "sha256": "cb4f665b4c384090e924aba3e6813bfd10c67186bcecf69a240303e3931b8aae"
+      },
+      ".cache/huggingface/trees/2cfc18c9415c912f9d8155881c133215df768a70.json": {
+        "bytes": 2125,
+        "sha256": "1699a7ec438b9e5beb944671b7546b1fb16cac95af3532ffe7fa4b3265ce0e82"
+      },
+      "config.json": {
+        "bytes": 799,
+        "sha256": "289adf7ada1eb6b4afa7589a48a032d45a076cf2e46dcdb3b4cabc33be14f708"
+      },
+      "model.safetensors": {
+        "bytes": 1112206140,
+        "sha256": "ced967c45fd1902eb92716c9ceeca7c95a936770ea9db611f5a841b926e33fbd"
+      },
+      "sentencepiece.bpe.model": {
+        "bytes": 5069051,
+        "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+      },
+      "special_tokens_map.json": {
+        "bytes": 279,
+        "sha256": "d5469a60db23249c7f8945013d78df30b44b6bf686c6bb4740f4223f77b1b535"
+      },
+      "tokenizer.json": {
+        "bytes": 17098107,
+        "sha256": "9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e"
+      },
+      "tokenizer_config.json": {
+        "bytes": 443,
+        "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+      },
+      "verified-manifest.json": {
+        "bytes": 1227,
+        "sha256": "b69084505e2e8723f55954333a1c7762d5ac97d67fa0eb42ee899c0efba52ca2"
+      }
+    }
+  },
+  "gold_level": "source_document_not_exact_chunk",
+  "k": 5,
+  "parameters_tuned": false,
+  "arm_order": "alternate_original_first_and_English_first_by_frozen_case_position",
+  "translation": {
+    "scope": "paired_language_control_not_independent_translation_or_medical_review",
+    "source_cases_sha256": "410952be3461461b86023d77d25be7d5454d9ca31b14954fe5ef357fa55219ca",
+    "translation_method": "author_prepared_meaning_preserving_English_paraphrases_frozen_before_control_run",
+    "independent_translation_review": false
+  },
+  "runtime_architecture": "stdlib_parent_then_recall_child_exit_then_rerank_child; never_resident_together",
+  "latency_definition": "BM25/vector route_ms include parallel execution; RRF is recall+fusion; rerank/dynamic latency_ms SUM separated phase compute, excluding IPC/model load; NOT end_to_end_latency",
+  "network_allowed": false,
+  "hyde_allowed": false,
+  "web_allowed": false,
+  "frozen_pairs_sha256": "7c738bc126cd683897d0947d39cde224cf6e762475ec934eee0db9802589732e",
+  "frozen_chunks_sha256": "da2c0f353fb569e33e3d2147e034afc0a52df5188b992cd68ec29a33cf6a26d5"
+}

@@ -1,0 +1,328 @@
+{
+  "package": "diabetes_learning_expanded_companion_v2",
+  "created_on": "2026-10-21",
+  "format_version": 2,
+  "scope": "extra_data_only_no_source_replacement_no_database_import",
+  "payload_files": 54,
+  "payload_bytes": 2908629,
+  "files": [
+    {
+      "file": "analytics/attribution_cases.jsonl",
+      "bytes": 11509,
+      "sha256": "f2b4a25051e8fdf234f880253d9e5a4c331c05227a27e3d9e7691ce398fe454c"
+    },
+    {
+      "file": "analytics/dataset_info.json",
+      "bytes": 686,
+      "sha256": "878f49125351df8eb4c6864c09681039c7a0b7ffa0d0c3e6905de79a44663643"
+    },
+    {
+      "file": "analytics/edge_cases/all_zero.csv",
+      "bytes": 194,
+      "sha256": "437c3a928aa8fbd67f277c38519ff85b92d6a5a62a5d644e7c588191319ba58b"
+    },
+    {
+      "file": "analytics/edge_cases/expected_results.json",
+      "bytes": 8850,
+      "sha256": "eaefcdecbd5494060a2ee7dcc34a1eadefc6e1d3374274509d205d7fedfbe02e"
+    },
+    {
+      "file": "analytics/edge_cases/missing_group.csv",
+      "bytes": 170,
+      "sha256": "1213d096f5c117dd8b6db2d484357d2217aadd3b6df00b799dda1c7efae083ae"
+    },
+    {
+      "file": "analytics/edge_cases/negative_delta.csv",
+      "bytes": 206,
+      "sha256": "f88480f0b7d324d737ce711297ef7478687d3dbac56567ce250d9319dc5f6114"
+    },
+    {
+      "file": "analytics/edge_cases/unchanged.csv",
+      "bytes": 210,
+      "sha256": "9d74a93ba473284b1e43c503e3536508b6aa227ed2fc3fb921a71429a6e70672"
+    },
+    {
+      "file": "analytics/edge_cases/zero_marked.csv",
+      "bytes": 198,
+      "sha256": "e0956f5d3564dfbf96168023fbe983b412beb16636a61a4debb29d097405dabb"
+    },
+    {
+      "file": "analytics/health_daily_2026_synthetic.csv",
+      "bytes": 136824,
+      "sha256": "96286adab781385af2fe01cf6272cd13bb2d2e3d911690715feb84f291a19007"
+    },
+    {
+      "file": "analytics/health_daily_2026_synthetic.json",
+      "bytes": 551667,
+      "sha256": "b2e87d874c3bee1fc9fa78d0be6f60bae03fb1f42620282651942ae4a393ff2d"
+    },
+    {
+      "file": "analytics/invalid/duplicate_grain.csv",
+      "bytes": 250,
+      "sha256": "b3c5c756323a0755d76f4ff01196d4dda597809fcfbdcc73b259ce5cb8b50147"
+    },
+    {
+      "file": "analytics/invalid/expected_rejections.json",
+      "bytes": 830,
+      "sha256": "5b0200295572cea16999ca146f320ead5579ad4ce36bdac8b9feb5476752e2dc"
+    },
+    {
+      "file": "analytics/invalid/followups_exceed_marked.csv",
+      "bytes": 210,
+      "sha256": "244267be8f6ba6c24f38eebb03153cba986358682cd3129bcd75de94d036a275"
+    },
+    {
+      "file": "analytics/invalid/future_day.csv",
+      "bytes": 210,
+      "sha256": "f4c17a64d1e306e7036a51a171a021fc34356e911cfd99511368ea6611cd087f"
+    },
+    {
+      "file": "analytics/invalid/negative_count.csv",
+      "bytes": 209,
+      "sha256": "f2e3e9197ae9f83e43710cc7524d723524481c123ce2504f0b6bd02fbf42093f"
+    },
+    {
+      "file": "analytics/query_cases.jsonl",
+      "bytes": 59593,
+      "sha256": "ee7d5054e617b4c6160883f4dc56c7132b725d96f4e8a179a5075dec2d879693"
+    },
+    {
+      "file": "documents/chunking_synthetic/location_cases.jsonl",
+      "bytes": 3888,
+      "sha256": "f4c98e14e987158e9893b4b713076b6a1c0b527bc963ce3bf3ca8926aad6b325"
+    },
+    {
+      "file": "documents/chunking_synthetic/long_workflow.txt",
+      "bytes": 8706,
+      "sha256": "27c626ee8523ce10e7ec3ef4fd0e80ff6893e29579567438e7a5554a93c5d06e"
+    },
+    {
+      "file": "documents/graph_synthetic/任务流程.txt",
+      "bytes": 307,
+      "sha256": "9818ed29a2b543e4623a5195894910c8b1a33e381402ba01572dad911de0127e"
+    },
+    {
+      "file": "documents/graph_synthetic/测评流程.txt",
+      "bytes": 310,
+      "sha256": "8866163ff6546e7110eaa3042e4b227e472ed4a8d2dd261e4279a7329f2722e7"
+    },
+    {
+      "file": "documents/graph_synthetic/知识流程.txt",
+      "bytes": 310,
+      "sha256": "d285232945f17ea7aeee79d3dbaf567420ebf955282104051989a40c5b0b2208"
+    },
+    {
+      "file": "documents/graph_synthetic/统计流程.txt",
+      "bytes": 310,
+      "sha256": "982b15a08f2e6ef3376331e169a64196009026938a72bb1a26a5b6ccb3f02f22"
+    },
+    {
+      "file": "documents/health_drafts/01_diabetes-basics-v2.txt",
+      "bytes": 655,
+      "sha256": "ce80a54319f03a0892a3a1d798ebf05ae5c8756712100f609d73777e21a28637"
+    },
+    {
+      "file": "documents/health_drafts/02_management-v2.txt",
+      "bytes": 665,
+      "sha256": "c41aff87309353778f7d7eba71f4b6410c0ae8d5d062f5c5288b21ecae9f3972"
+    },
+    {
+      "file": "documents/health_drafts/03_healthy-living-v2.txt",
+      "bytes": 673,
+      "sha256": "6407f7f84ba6653a56bf7204a9d2c84a968823999d2019d9e0b048a356c8548c"
+    },
+    {
+      "file": "documents/health_drafts/04_eye-information-v2.txt",
+      "bytes": 685,
+      "sha256": "0db01c368fa86899818a0326fdf7d9a4e3463e25daeda7e318bad3189f5e18e9"
+    },
+    {
+      "file": "documents/health_drafts/05_kidney-information-v2.txt",
+      "bytes": 700,
+      "sha256": "33f55c01c1d8a006f3d46b8998774885cf21221ecb5c5d37049040fff77d755a"
+    },
+    {
+      "file": "documents/health_drafts/06_foot-information-v2.txt",
+      "bytes": 690,
+      "sha256": "5a64ab209ff7f2be58e9ed080a5b30f05498a8e7759d7a40eab4336d99cf13f5"
+    },
+    {
+      "file": "documents/versioning_synthetic/manual_scenarios.json",
+      "bytes": 821,
+      "sha256": "06778f8b0f2559fa409a7e30844b1d6932d52e87ba257accf9eba8439775eef6"
+    },
+    {
+      "file": "documents/versioning_synthetic/policy_v1.txt",
+      "bytes": 100,
+      "sha256": "aebd4fbee7c80b0c5e92e2c2b52a301716717fbf088cbc453622be6a874a323d"
+    },
+    {
+      "file": "documents/versioning_synthetic/policy_v2.txt",
+      "bytes": 121,
+      "sha256": "1a41b35f3333147a4d1ee8f16e4364e2e8014187f90febeade0cdacfdef25c8a"
+    },
+    {
+      "file": "documents/versioning_synthetic/retired_source.txt",
+      "bytes": 110,
+      "sha256": "3aad1abd32678fe30840289e66e282b8dc37cb22f2f2d63856a392581bd55cbe"
+    },
+    {
+      "file": "graph/claim_templates.jsonl",
+      "bytes": 5910,
+      "sha256": "676cc0a09bbceb79a349471cb9289e145c4ebfdff73dfc411c92c190c1044086"
+    },
+    {
+      "file": "knowledge/boundary_questions_20.jsonl",
+      "bytes": 4979,
+      "sha256": "7ef48525511d82377acd799a3f0314cf5235cc5b44ccce3b4f7c306b65bf36b9"
+    },
+    {
+      "file": "knowledge/knowledge_drafts.json",
+      "bytes": 6054,
+      "sha256": "3aafa0a0810984b6556e568acda3827aa4691d55a4bac05c71ceabe06e91e977"
+    },
+    {
+      "file": "knowledge/retrieval_cases_40.jsonl",
+      "bytes": 17390,
+      "sha256": "8209c8e7222d6ba9783004732222f57430f81575e94ab5a6b26eaef9b7732b1c"
+    },
+    {
+      "file": "knowledge/source_catalog.json",
+      "bytes": 3679,
+      "sha256": "57f11af62ca720a4c91fc3c133b9b72e78fc097cf8b96279cfca6e962541d886"
+    },
+    {
+      "file": "mcp/assess_health.json",
+      "bytes": 526,
+      "sha256": "89346329787e8feddcfff6b1b27d72d388ca71e3936506c7fe0ad60c844145da"
+    },
+    {
+      "file": "mcp/attribute_metric.json",
+      "bytes": 471,
+      "sha256": "c7eed25148b14f12f5c91ab5e7114be0dd5a0bddd3d2fbf497023b1bd8ba3e0f"
+    },
+    {
+      "file": "mcp/get_overview.json",
+      "bytes": 80,
+      "sha256": "8769311af814cf6986c23900c5cd438399d0ae7cb5e996ade710c7a7b08789e1"
+    },
+    {
+      "file": "mcp/get_schema.json",
+      "bytes": 29,
+      "sha256": "ef4fdde609327df42531f0e82de2edb222a142d29242fb0b0eb30fd0de86c76b"
+    },
+    {
+      "file": "mcp/query_analytics.json",
+      "bytes": 270,
+      "sha256": "fbb59e4ff1f1ec90117542686fb50be0e5f60f0b2c1d86c80080a7cf2f076796"
+    },
+    {
+      "file": "mcp/search_graph.json",
+      "bytes": 72,
+      "sha256": "0369a144740b9048bfb597df38ff841eadae08377e60dd44e6f3c9cce374e90d"
+    },
+    {
+      "file": "mcp/search_knowledge.json",
+      "bytes": 66,
+      "sha256": "ed997b4d94d8c1eba4a8200150b2f44aea8274843af9e2845d3a2618450da90e"
+    },
+    {
+      "file": "questionnaire/field_dictionary.json",
+      "bytes": 2248,
+      "sha256": "c4d2995f58ada0daf776b09258de0a9e8e3bcf62505cb4fa26c741df96eebc48"
+    },
+    {
+      "file": "questionnaire/invalid_cases.jsonl",
+      "bytes": 39777,
+      "sha256": "0c15ad8d89d1058f56bb3b18f1040520f7f4c04d1eeda884c716365d245c6abf"
+    },
+    {
+      "file": "questionnaire/valid_cases.jsonl",
+      "bytes": 70140,
+      "sha256": "5528ba3251ecd6368f2926dd441deff155fb94114d5852edb950ba96680ec360"
+    },
+    {
+      "file": "README.md",
+      "bytes": 11615,
+      "sha256": "bf22930cccd8a1ca29738a6807012247919c90d92baabb8b3ee31cbbe844f25d"
+    },
+    {
+      "file": "training/extraction_synthetic_300.jsonl",
+      "bytes": 230796,
+      "sha256": "2e8bf09a2fdf7fdc2df92c1f54503d7991a73beb1ca02b3c5cac3f9fcf5924a4"
+    },
+    {
+      "file": "training/prepared/manifest.json",
+      "bytes": 484,
+      "sha256": "55745a89f4aca2770e085a320a1c65d2ab6545cbd2afe16e40b654e0a2e94ae1"
+    },
+    {
+      "file": "training/prepared/test.jsonl",
+      "bytes": 172510,
+      "sha256": "7e13d6a756d4486a5e3c91e8cfb2dbf9d37c6e04aba51bd94874eff5edaaf427"
+    },
+    {
+      "file": "training/prepared/train.jsonl",
+      "bytes": 1377000,
+      "sha256": "9bbb8d0292e2630002f5c62c8274dd217caf9fb2f355e525716cfa92874ce403"
+    },
+    {
+      "file": "training/prepared/validation.jsonl",
+      "bytes": 172262,
+      "sha256": "558ef7dfc4cee32aec6f69d72cf5c968cecb2ee227a81a72926b9e857eb4e889"
+    },
+    {
+      "file": "validation_report.json",
+      "bytes": 1404,
+      "sha256": "91317c60e704f11ac4be1c46962e214316b430720e3eaf9b6da05b832cfcbd32"
+    }
+  ],
+  "validation": {
+    "package_version": 2,
+    "created_on": "2026-10-21",
+    "questionnaire_valid": 120,
+    "questionnaire_invalid": 86,
+    "synthetic_aggregate_rows": 3516,
+    "sft_examples": 300,
+    "sft_groups": 30,
+    "sft_split": {
+      "train": 240,
+      "validation": 30,
+      "test": 30
+    },
+    "graph_templates": 12,
+    "query_cases_checked": 100,
+    "attribution_cases_checked": 12,
+    "boundary_outcomes_checked": 20,
+    "mode": "demo_no_llm_no_remote_metadata_search",
+    "scope": "fixtures_and_data_contracts_not_clinical_quality_or_live_llm_benchmark",
+    "physical_csv_matches_json": true,
+    "prepared_bytes_and_groups_checked": true,
+    "template_groups_per_split": {
+      "train": 24,
+      "validation": 3,
+      "test": 3
+    },
+    "new_health_drafts": 6,
+    "draft_knowledge_records_total": 10,
+    "retrieval_questions": 40,
+    "manual_boundary_questions": 20,
+    "official_source_urls_http_200": 6,
+    "graph_quotes_match_delivered_sources": true,
+    "chunking_checks": {
+      "sliding": {
+        "chunks": 10,
+        "all_12_location_markers_retained": true
+      },
+      "small_to_big": {
+        "chunks": 10,
+        "all_12_location_markers_retained": true
+      }
+    },
+    "mcp_parameter_files": 7,
+    "credential_pattern_matches": 0,
+    "clinical_review": "not_performed; knowledge cards remain draft",
+    "live_model_or_gpu_training": "not_run",
+    "learner_db_import_or_source_edit": "none"
+  }
+}

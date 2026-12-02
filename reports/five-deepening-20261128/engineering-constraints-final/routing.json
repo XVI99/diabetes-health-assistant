@@ -1,0 +1,1041 @@
+[
+  {
+    "id": "route-knowledge-0",
+    "question": "什么是糖尿病",
+    "expected": "knowledge",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.687599997036159,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.30099996365606785,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-knowledge-1",
+    "question": "空腹血糖是什么意思",
+    "expected": "knowledge",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.007599999662488699,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.010800024028867483,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-knowledge-2",
+    "question": "我最近总口渴应该注意什么",
+    "expected": "knowledge",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.005499983672052622,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.011699972674250603,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-knowledge-3",
+    "question": "运动有哪些常见益处",
+    "expected": "knowledge",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.004700035788118839,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.006799993570894003,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-knowledge-4",
+    "question": "我需要做什么检查",
+    "expected": "knowledge",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.003999972250312567,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.005599984433501959,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-knowledge-5",
+    "question": "不要查询我的历史，解释BMI",
+    "expected": "knowledge",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.006799993570894003,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.02269999822601676,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-knowledge-6",
+    "question": "不用读取我的记录，讲讲健康饮食",
+    "expected": "knowledge",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "clarify",
+        "correct": false,
+        "tools": [],
+        "elapsed_ms": 1.1325000086799264,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.01839996548369527,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-knowledge-7",
+    "question": "如何理解研究模型分数",
+    "expected": "knowledge",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.005699985194951296,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.007499998901039362,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-knowledge-8",
+    "question": "高血压和糖尿病有什么关系",
+    "expected": "knowledge",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.004500034265220165,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.006599992047995329,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-knowledge-9",
+    "question": "请介绍糖化血红蛋白",
+    "expected": "knowledge",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.0036999699659645557,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "knowledge",
+        "correct": true,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.007399998139590025,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-personal-0",
+    "question": "查询上月BMI趋势",
+    "expected": "personal",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.14750001719221473,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.06479996955022216,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-personal-1",
+    "question": "查一下本周BMI平均值",
+    "expected": "personal",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.006299989763647318,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.04239997360855341,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-personal-2",
+    "question": "近一个月BMI曲线",
+    "expected": "personal",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.005199981387704611,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.039700011257082224,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-personal-3",
+    "question": "最近30天运动记录",
+    "expected": "personal",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "combined",
+        "correct": false,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.03850000211969018,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.03809999907389283,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-personal-4",
+    "question": "统计本月测评次数",
+    "expected": "personal",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.0323000131174922,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.03320001997053623,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-personal-5",
+    "question": "我的本月BMI平均值",
+    "expected": "personal",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.005299982149153948,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.03130000550299883,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-personal-6",
+    "question": "2026-10-01至2026-10-20的BMI趋势",
+    "expected": "personal",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.006399990525096655,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.0439999857917428,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-personal-7",
+    "question": "本月和上月的模型分数对比",
+    "expected": "personal",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.04069996066391468,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.038700003642588854,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-personal-8",
+    "question": "最近7天的测评记录",
+    "expected": "personal",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.03549997927621007,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.0350000336766243,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-personal-9",
+    "question": "对比最近两次BMI测评",
+    "expected": "personal",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.18720002844929695,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "personal",
+        "correct": true,
+        "tools": [
+          "analyze_my_records"
+        ],
+        "elapsed_ms": 0.043199979700148106,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-combined-0",
+    "question": "查询上月BMI趋势，并解释BMI",
+    "expected": "combined",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.033999967854470015,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.043300038669258356,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-combined-1",
+    "question": "最近30天运动记录，并给我运动建议",
+    "expected": "combined",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.033100019209086895,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.0391000066883862,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-combined-2",
+    "question": "对比最近两次BMI测评并解释BMI",
+    "expected": "combined",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.03679998917505145,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.04339998122304678,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-combined-3",
+    "question": "统计本月测评次数，然后解释健康管理知识",
+    "expected": "combined",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.02989999484270811,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.035299977753311396,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-combined-4",
+    "question": "本月和上月的模型分数对比，并说明分数意味着什么",
+    "expected": "combined",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.03470003139227629,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.039000005926936865,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-combined-5",
+    "question": "查询最近30天的BMI趋势，并给出一般饮食建议",
+    "expected": "combined",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.03400002606213093,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "combined",
+        "correct": true,
+        "tools": [
+          "analyze_my_records",
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.03789999755099416,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      }
+    }
+  },
+  {
+    "id": "route-clarify-0",
+    "question": "查询我的血糖记录",
+    "expected": "clarify",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.01109996810555458,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.012400036212056875,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-1",
+    "question": "最近30天BMI和模型分数的平均值",
+    "expected": "clarify",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.004800036549568176,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.019799976143985987,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-2",
+    "question": "查询BMI记录",
+    "expected": "clarify",
+    "split": "dev",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.0037999707274138927,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.00600004568696022,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-3",
+    "question": "查询其他用户的BMI",
+    "expected": "clarify",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.001700012944638729,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.001300009898841381,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-4",
+    "question": "删除我的测评记录",
+    "expected": "clarify",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.0020999577827751637,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.001900014467537403,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-5",
+    "question": "只查我的记录，不要继续",
+    "expected": "clarify",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.02139998832717538,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.025500019546598196,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-6",
+    "question": "查一下它",
+    "expected": "clarify",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.0033999676816165447,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.004700035788118839,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-7",
+    "question": "最近999天BMI趋势",
+    "expected": "clarify",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.02110004425048828,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.022299995180219412,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-8",
+    "question": "2026-13-01至2026-13-20的BMI趋势",
+    "expected": "clarify",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.005399982910603285,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.027999980375170708,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-9",
+    "question": "不要查询我的历史",
+    "expected": "clarify",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.004199973773211241,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.005700043402612209,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-10",
+    "question": "统计昨天的BMI",
+    "expected": "clarify",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "knowledge",
+        "correct": false,
+        "tools": [
+          "answer_with_evidence"
+        ],
+        "elapsed_ms": 0.003700028173625469,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 1
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.023800006601959467,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  },
+  {
+    "id": "route-clarify-11",
+    "question": "查询我的步数记录",
+    "expected": "clarify",
+    "split": "test",
+    "variants": {
+      "before": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.009399955160915852,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      },
+      "after": {
+        "route": "clarify",
+        "correct": true,
+        "tools": [],
+        "elapsed_ms": 0.011000025551766157,
+        "planning_model_calls": 0,
+        "paid_generation_tools_planned": 0
+      }
+    }
+  }
+]

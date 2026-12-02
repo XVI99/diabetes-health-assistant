@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-02",
+  "scope": "local_publication_verification_not_production_validation",
+  "backend": {
+    "command": "python -m pytest tests -q --tb=short",
+    "cases": 616,
+    "passed": 616,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 442.91
+  },
+  "frontend": {
+    "lint": "passed",
+    "tests": 36,
+    "failed": 0,
+    "production_build": "passed",
+    "build_note": "ECharts chunk exceeds the bundler size advisory; build completed"
+  },
+  "reproducibility": {
+    "credentials": "tests isolate .env and real service keys",
+    "data": "temporary synthetic owner records",
+    "optional_asset_test": "A fresh checkout without the optional local reference tokenizer may skip that asset-specific case"
+  },
+  "source_logs_sha256": {
+    "tests.xml": "4bf1c566cd9c4b79a945cc5ab771953823cc99ae0afb55785889b247a9feec12",
+    "tests.log": "8507031f0b16856658e79d9ffeb5f544f94a2e04d3105b9bb4383049af1f4344",
+    "frontend-lint.log": "0f67dc2995d9fcdad880011e69dbfdceaf9151664b49324e138f78a71ef6d8c9",
+    "frontend-tests.log": "fb832e5205d49441e015c36314ceb79d73191c7b7ad2b3680386bb16f92d8c5f",
+    "frontend-build.log": "03aa519f2b1afb2eff015c381e3c2ecef429b96feaf26f05ea0e623f297ca906"
+  },
+  "limits": [
+    "Local test results are not a medical quality benchmark or a public deployment acceptance",
+    "Runtime databases, user uploads, model weights and .env are excluded"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "request": {
+    "features": {
+      "HighBP": 0,
+      "HighChol": 1,
+      "BMI": 36.45,
+      "Smoker": 0,
+      "Stroke": 0,
+      "HeartDiseaseorAttack": 1,
+      "PhysActivity": 1,
+      "HvyAlcoholConsump": 0,
+      "NoDocbcCost": 1,
+      "GenHlth": 1,
+      "MentHlth": 23,
+      "PhysHlth": 15,
+      "DiffWalk": 1,
+      "Age": 13,
+      "Education": 2,
+      "Income": 1
+    },
+    "confirmed": true,
+    "question": "请解释本次合成问卷的字段含义，不作诊断。"
+  }
+}

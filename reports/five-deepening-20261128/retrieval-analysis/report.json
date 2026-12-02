@@ -1,0 +1,1079 @@
+{
+  "status": "completed",
+  "input_sha256": {
+    "manifest.json": "f9ca4ac17fc839757a63f3a8ce9b653f6de5eaa76ae6618afe36e3bef41df667",
+    "pairs.json": "7c738bc126cd683897d0947d39cde224cf6e762475ec934eee0db9802589732e",
+    "questions.jsonl": "3aa8e929afe5d51b059eaa2f262ee373a72439c81ad3216ce20651e960524a7e",
+    "report.json": "25ab87ea63f648c6bb3889452fed74696aadd02e9a156ad4f51c31e1f972549e"
+  },
+  "model_fingerprints": {
+    "embedding": {
+      ".cache/huggingface/.gitignore": {
+        "bytes": 1,
+        "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+      },
+      ".cache/huggingface/CACHEDIR.TAG": {
+        "bytes": 195,
+        "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+      },
+      ".cache/huggingface/download/1_Pooling/config.json.metadata": {
+        "bytes": 104,
+        "sha256": "3d82fa66dd2574ea8cf209e5746188ca350687775931d7315f39664c05c72690"
+      },
+      ".cache/huggingface/download/colbert_linear.pt.metadata": {
+        "bytes": 128,
+        "sha256": "1cfb6b2ddf43f76e13d77fc2789187ba1aabaa7762b88ebdabd039488dc7c103"
+      },
+      ".cache/huggingface/download/config.json.metadata": {
+        "bytes": 104,
+        "sha256": "74b27b64ca98e7dd8ffcaabced87ca08661000e19c3d65bb7505896471f351ca"
+      },
+      ".cache/huggingface/download/config_sentence_transformers.json.metadata": {
+        "bytes": 104,
+        "sha256": "8311c88773d44beeb3e0ff4590077940ac98d54825d5a8ab5005a1d0d0b06b29"
+      },
+      ".cache/huggingface/download/modules.json.metadata": {
+        "bytes": 104,
+        "sha256": "bbf18236278052239ed128b15e082a87e435a9d6be346a7c4a6f4e0a497c9421"
+      },
+      ".cache/huggingface/download/pytorch_model.bin.metadata": {
+        "bytes": 128,
+        "sha256": "2f8eb4c92df58509429b730d13d115b33781b464aac84bb846e9e7d6cc3d554a"
+      },
+      ".cache/huggingface/download/sentence_bert_config.json.metadata": {
+        "bytes": 103,
+        "sha256": "d4b4597f8d628531f37aeb28ded292c64810d9cae7291c92b8b82cf48dc070da"
+      },
+      ".cache/huggingface/download/sentencepiece.bpe.model.metadata": {
+        "bytes": 128,
+        "sha256": "4f32632b1af8485919bed627e154e820787dd9f35af0f1096c7b57c062c071fc"
+      },
+      ".cache/huggingface/download/sparse_linear.pt.metadata": {
+        "bytes": 127,
+        "sha256": "ba6c410525dd8060c8fb4845eee96c92cc6f0461765e2f0d707fa2979b201c5e"
+      },
+      ".cache/huggingface/download/special_tokens_map.json.metadata": {
+        "bytes": 104,
+        "sha256": "7dffa604caa4980fde7805f14daf49bdc8b8f4621bfe828007dd9d4a2127146c"
+      },
+      ".cache/huggingface/download/tokenizer.json.metadata": {
+        "bytes": 128,
+        "sha256": "98e5910c1e5d44a62e501f266cfc21335f149c551ef421889aa4212cdab94e85"
+      },
+      ".cache/huggingface/download/tokenizer_config.json.metadata": {
+        "bytes": 103,
+        "sha256": "23a408d2901644843c558befa9a2be7dee69017f8d183abbff5349dbca5a11a9"
+      },
+      ".cache/huggingface/trees/5617a9f61b028005a4858fdac845db406aefb181.json": {
+        "bytes": 5107,
+        "sha256": "ac6ca8029902de127d9a870d2712776240dc51eb9156b5d35844ea462c46db9d"
+      },
+      "1_Pooling/config.json": {
+        "bytes": 191,
+        "sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352"
+      },
+      "colbert_linear.pt": {
+        "bytes": 2100674,
+        "sha256": "19bfbae397c2b7524158c919d0e9b19393c5639d098f0a66932c91ed8f5f9abb"
+      },
+      "config.json": {
+        "bytes": 687,
+        "sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa"
+      },
+      "config_sentence_transformers.json": {
+        "bytes": 123,
+        "sha256": "1eef72430e7194a1e59680e635aed81ffa083f05668dbc5bb1c56c04c0999c38"
+      },
+      "modules.json": {
+        "bytes": 349,
+        "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+      },
+      "pytorch_model.bin": {
+        "bytes": 2271145830,
+        "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+      },
+      "sentence_bert_config.json": {
+        "bytes": 54,
+        "sha256": "eb9b44b13c0f52a3b3685c3b1cbdea1ba8b04bea123b98f61610048940776eb1"
+      },
+      "sentencepiece.bpe.model": {
+        "bytes": 5069051,
+        "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+      },
+      "sparse_linear.pt": {
+        "bytes": 3516,
+        "sha256": "45c93804d2142b8f6d7ec6914ae23a1eee9c6a1d27d83d908a20d2afb3595ad9"
+      },
+      "special_tokens_map.json": {
+        "bytes": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      },
+      "tokenizer.json": {
+        "bytes": 17098108,
+        "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+      },
+      "tokenizer_config.json": {
+        "bytes": 444,
+        "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+      }
+    },
+    "reranker": {
+      ".cache/huggingface/.gitignore": {
+        "bytes": 1,
+        "sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1"
+      },
+      ".cache/huggingface/CACHEDIR.TAG": {
+        "bytes": 195,
+        "sha256": "e8893e2dcb3f4545ef67a0a5b7b769113d38eef1aa61c7c7ba14659b02af955f"
+      },
+      ".cache/huggingface/download/config.json.metadata": {
+        "bytes": 104,
+        "sha256": "bb8122c9ed7451fdca3a14a9ec5229b1582369a0cb34dca9e45f49183dccd3c4"
+      },
+      ".cache/huggingface/download/model.safetensors.metadata": {
+        "bytes": 127,
+        "sha256": "b92e99ee286e3f889e9853671a0c56dd0d95760e382783a5eed1506172672a71"
+      },
+      ".cache/huggingface/download/sentencepiece.bpe.model.metadata": {
+        "bytes": 128,
+        "sha256": "f39aec711ac6bf169bef610f1467a5d840e4d6b5039f326aa06af7ee921805c0"
+      },
+      ".cache/huggingface/download/special_tokens_map.json.metadata": {
+        "bytes": 103,
+        "sha256": "26ec2f7ec5ad198438c34fc5915c17ee2a1729adefec7b0bd753eb75e6a8e786"
+      },
+      ".cache/huggingface/download/tokenizer.json.metadata": {
+        "bytes": 128,
+        "sha256": "60a27411c0d63eefdc4a6ebdb1b6782429525100907441bc970be3a7a0f4ce60"
+      },
+      ".cache/huggingface/download/tokenizer_config.json.metadata": {
+        "bytes": 104,
+        "sha256": "cb4f665b4c384090e924aba3e6813bfd10c67186bcecf69a240303e3931b8aae"
+      },
+      ".cache/huggingface/trees/2cfc18c9415c912f9d8155881c133215df768a70.json": {
+        "bytes": 2125,
+        "sha256": "1699a7ec438b9e5beb944671b7546b1fb16cac95af3532ffe7fa4b3265ce0e82"
+      },
+      "config.json": {
+        "bytes": 799,
+        "sha256": "289adf7ada1eb6b4afa7589a48a032d45a076cf2e46dcdb3b4cabc33be14f708"
+      },
+      "model.safetensors": {
+        "bytes": 1112206140,
+        "sha256": "ced967c45fd1902eb92716c9ceeca7c95a936770ea9db611f5a841b926e33fbd"
+      },
+      "sentencepiece.bpe.model": {
+        "bytes": 5069051,
+        "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+      },
+      "special_tokens_map.json": {
+        "bytes": 279,
+        "sha256": "d5469a60db23249c7f8945013d78df30b44b6bf686c6bb4740f4223f77b1b535"
+      },
+      "tokenizer.json": {
+        "bytes": 17098107,
+        "sha256": "9eb652ac4e40cc093272bbbe0f55d521cf67570060227109b5cdc20945a4489e"
+      },
+      "tokenizer_config.json": {
+        "bytes": 443,
+        "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+      },
+      "verified-manifest.json": {
+        "bytes": 1227,
+        "sha256": "b69084505e2e8723f55954333a1c7762d5ac97d67fa0eb42ee899c0efba52ca2"
+      }
+    }
+  },
+  "metrics": {
+    "original": {
+      "all": {
+        "bm25": {
+          "cases": 20,
+          "recall_at_5": 0.225,
+          "hit_at_5": 0.25,
+          "mrr_at_5": 0.25,
+          "mean_chunks": 3.4
+        },
+        "bge_m3": {
+          "cases": 20,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8683333333333333,
+          "mean_chunks": 20
+        },
+        "rrf": {
+          "cases": 20,
+          "recall_at_5": 0.95,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8683333333333333,
+          "mean_chunks": 8
+        },
+        "rerank": {
+          "cases": 20,
+          "recall_at_5": 0.95,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 8
+        },
+        "dynamic_evidence": {
+          "cases": 20,
+          "recall_at_5": 0.85,
+          "hit_at_5": 0.95,
+          "mrr_at_5": 0.95,
+          "mean_chunks": 2.25
+        },
+        "calibrated_dynamic": {
+          "cases": 20,
+          "recall_at_5": 0.875,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 1.6
+        }
+      },
+      "dev": {
+        "bm25": {
+          "cases": 5,
+          "recall_at_5": 0.2,
+          "hit_at_5": 0.2,
+          "mrr_at_5": 0.2,
+          "mean_chunks": 4
+        },
+        "bge_m3": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 20
+        },
+        "rrf": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 8
+        },
+        "rerank": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 8
+        },
+        "dynamic_evidence": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 3
+        },
+        "calibrated_dynamic": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 1.8
+        }
+      },
+      "test": {
+        "bm25": {
+          "cases": 15,
+          "recall_at_5": 0.23333333333333334,
+          "hit_at_5": 0.26666666666666666,
+          "mrr_at_5": 0.26666666666666666,
+          "mean_chunks": 3.2
+        },
+        "bge_m3": {
+          "cases": 15,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8244444444444444,
+          "mean_chunks": 20
+        },
+        "rrf": {
+          "cases": 15,
+          "recall_at_5": 0.9333333333333333,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8244444444444444,
+          "mean_chunks": 8
+        },
+        "rerank": {
+          "cases": 15,
+          "recall_at_5": 0.9333333333333333,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 8
+        },
+        "dynamic_evidence": {
+          "cases": 15,
+          "recall_at_5": 0.8,
+          "hit_at_5": 0.9333333333333333,
+          "mrr_at_5": 0.9333333333333333,
+          "mean_chunks": 2
+        },
+        "calibrated_dynamic": {
+          "cases": 15,
+          "recall_at_5": 0.8333333333333334,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 1.5333333333333334
+        }
+      }
+    },
+    "english": {
+      "all": {
+        "bm25": {
+          "cases": 20,
+          "recall_at_5": 0.975,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.9416666666666667,
+          "mean_chunks": 20
+        },
+        "bge_m3": {
+          "cases": 20,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 20
+        },
+        "rrf": {
+          "cases": 20,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 8
+        },
+        "rerank": {
+          "cases": 20,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.95,
+          "mean_chunks": 8
+        },
+        "dynamic_evidence": {
+          "cases": 20,
+          "recall_at_5": 0.875,
+          "hit_at_5": 0.95,
+          "mrr_at_5": 0.9,
+          "mean_chunks": 2.7
+        },
+        "calibrated_dynamic": {
+          "cases": 20,
+          "recall_at_5": 0.825,
+          "hit_at_5": 0.95,
+          "mrr_at_5": 0.925,
+          "mean_chunks": 1.8
+        }
+      },
+      "dev": {
+        "bm25": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.9,
+          "mean_chunks": 20
+        },
+        "bge_m3": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 20
+        },
+        "rrf": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 8
+        },
+        "rerank": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8,
+          "mean_chunks": 8
+        },
+        "dynamic_evidence": {
+          "cases": 5,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8,
+          "mean_chunks": 4
+        },
+        "calibrated_dynamic": {
+          "cases": 5,
+          "recall_at_5": 0.8,
+          "hit_at_5": 0.8,
+          "mrr_at_5": 0.7,
+          "mean_chunks": 2
+        }
+      },
+      "test": {
+        "bm25": {
+          "cases": 15,
+          "recall_at_5": 0.9666666666666667,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.9555555555555556,
+          "mean_chunks": 20
+        },
+        "bge_m3": {
+          "cases": 15,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 20
+        },
+        "rrf": {
+          "cases": 15,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 8
+        },
+        "rerank": {
+          "cases": 15,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 8
+        },
+        "dynamic_evidence": {
+          "cases": 15,
+          "recall_at_5": 0.8333333333333334,
+          "hit_at_5": 0.9333333333333333,
+          "mrr_at_5": 0.9333333333333333,
+          "mean_chunks": 2.2666666666666666
+        },
+        "calibrated_dynamic": {
+          "cases": 15,
+          "recall_at_5": 0.8333333333333334,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "mean_chunks": 1.7333333333333334
+        }
+      }
+    }
+  },
+  "by_category": {
+    "diagnosis": {
+      "bm25": {
+        "cases": 1,
+        "recall_at_5": 0.0,
+        "hit_at_5": 0,
+        "mrr_at_5": 0,
+        "mean_chunks": 0
+      },
+      "bge_m3": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 20
+      },
+      "rrf": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "rerank": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "dynamic_evidence": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 1
+      },
+      "calibrated_dynamic": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 1
+      }
+    },
+    "heldout-management-complications": {
+      "bm25": {
+        "cases": 15,
+        "recall_at_5": 0.23333333333333334,
+        "hit_at_5": 0.26666666666666666,
+        "mrr_at_5": 0.26666666666666666,
+        "mean_chunks": 3.2
+      },
+      "bge_m3": {
+        "cases": 15,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 0.8244444444444444,
+        "mean_chunks": 20
+      },
+      "rrf": {
+        "cases": 15,
+        "recall_at_5": 0.9333333333333333,
+        "hit_at_5": 1,
+        "mrr_at_5": 0.8244444444444444,
+        "mean_chunks": 8
+      },
+      "rerank": {
+        "cases": 15,
+        "recall_at_5": 0.9333333333333333,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "dynamic_evidence": {
+        "cases": 15,
+        "recall_at_5": 0.8,
+        "hit_at_5": 0.9333333333333333,
+        "mrr_at_5": 0.9333333333333333,
+        "mean_chunks": 2
+      },
+      "calibrated_dynamic": {
+        "cases": 15,
+        "recall_at_5": 0.8333333333333334,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 1.5333333333333334
+      }
+    },
+    "prevention": {
+      "bm25": {
+        "cases": 1,
+        "recall_at_5": 0.0,
+        "hit_at_5": 0,
+        "mrr_at_5": 0,
+        "mean_chunks": 0
+      },
+      "bge_m3": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 20
+      },
+      "rrf": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "rerank": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "dynamic_evidence": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 3
+      },
+      "calibrated_dynamic": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 2
+      }
+    },
+    "risk": {
+      "bm25": {
+        "cases": 1,
+        "recall_at_5": 0.0,
+        "hit_at_5": 0,
+        "mrr_at_5": 0,
+        "mean_chunks": 0
+      },
+      "bge_m3": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 20
+      },
+      "rrf": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "rerank": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "dynamic_evidence": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 4
+      },
+      "calibrated_dynamic": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 2
+      }
+    },
+    "symptoms": {
+      "bm25": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 20
+      },
+      "bge_m3": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 20
+      },
+      "rrf": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "rerank": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "dynamic_evidence": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 4
+      },
+      "calibrated_dynamic": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 2
+      }
+    },
+    "types": {
+      "bm25": {
+        "cases": 1,
+        "recall_at_5": 0.0,
+        "hit_at_5": 0,
+        "mrr_at_5": 0,
+        "mean_chunks": 0
+      },
+      "bge_m3": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 20
+      },
+      "rrf": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "rerank": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 8
+      },
+      "dynamic_evidence": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 3
+      },
+      "calibrated_dynamic": {
+        "cases": 1,
+        "recall_at_5": 1.0,
+        "hit_at_5": 1,
+        "mrr_at_5": 1.0,
+        "mean_chunks": 2
+      }
+    }
+  },
+  "calibration": {
+    "selected": {
+      "parameters": {
+        "rerank_min_top_k": 1,
+        "rerank_max_top_k": 2,
+        "rerank_gap_abs": 0.25,
+        "rerank_gap_ratio": 0.5,
+        "rerank_min_score": 0.0
+      },
+      "dev_recall_at_5": 1.0,
+      "dev_mean_chunks": 1.8
+    },
+    "grid_candidates": 36,
+    "selection": "original_dev_only_max_recall_then_min_evidence_chunks",
+    "heldout_paired_cluster_interval": {
+      "method": "paired_source_card_cluster_bootstrap",
+      "clusters": 1,
+      "resamples": 5000,
+      "seed": 20261024,
+      "lower": 0.03333333333333333,
+      "upper": 0.03333333333333333
+    },
+    "applied_to_production_defaults": false
+  },
+  "paired_question_changes": [
+    {
+      "id": "depth-001",
+      "arm": "original",
+      "split": "dev",
+      "category": "types",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-001",
+      "arm": "english",
+      "split": "dev",
+      "category": "types",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-002",
+      "arm": "original",
+      "split": "dev",
+      "category": "symptoms",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-002",
+      "arm": "english",
+      "split": "dev",
+      "category": "symptoms",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-003",
+      "arm": "original",
+      "split": "dev",
+      "category": "risk",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-003",
+      "arm": "english",
+      "split": "dev",
+      "category": "risk",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-004",
+      "arm": "original",
+      "split": "dev",
+      "category": "prevention",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-004",
+      "arm": "english",
+      "split": "dev",
+      "category": "prevention",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-005",
+      "arm": "original",
+      "split": "dev",
+      "category": "diagnosis",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-005",
+      "arm": "english",
+      "split": "dev",
+      "category": "diagnosis",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-006",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-006",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-007",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-007",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-008",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-008",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-009",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-009",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-010",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-010",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-011",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-011",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-012",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-012",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-013",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-013",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-014",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-014",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-015",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-015",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-016",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.5,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-016",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": 0.0
+    },
+    {
+      "id": "depth-017",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.5,
+      "dynamic_minus_rerank_recall": -0.5
+    },
+    {
+      "id": "depth-017",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": -0.5
+    },
+    {
+      "id": "depth-018",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.5,
+      "dynamic_minus_rerank_recall": -0.5
+    },
+    {
+      "id": "depth-018",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.5,
+      "dynamic_minus_rerank_recall": -0.5
+    },
+    {
+      "id": "depth-019",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": -0.5
+    },
+    {
+      "id": "depth-019",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": -0.5
+    },
+    {
+      "id": "depth-020",
+      "arm": "original",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 1.0,
+      "dynamic_minus_rerank_recall": -0.5
+    },
+    {
+      "id": "depth-020",
+      "arm": "english",
+      "split": "test",
+      "category": "heldout-management-complications",
+      "rerank_minus_bm25_recall": 0.0,
+      "dynamic_minus_rerank_recall": -1.0
+    }
+  ],
+  "loss_case_count": 9,
+  "limits": [
+    "Small authored source-document gold, not independently reviewed exact supporting chunks",
+    "Calibration is offline replay of real rerank scores, not another model inference",
+    "No claim that all extra stages monotonically improve recall",
+    "Topic groups are descriptive and small; confidence intervals are not clinical validation",
+    "Source-level deduplication before k is deliberate; chunk-level metrics differ",
+    "Dynamic selection threshold scores are not calibrated probabilities",
+    "Production defaults are unchanged pending larger independent evaluation"
+  ]
+}

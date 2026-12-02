@@ -1,0 +1,48 @@
+# Use with deploy/compose.yml. FastAPI and worker must use identical settings,
+# shared SQLite/blob storage and a reachable persistent Qdrant endpoint.
+services:
+  app:
+    environment:
+      INGESTION_BACKEND: celery
+      INGESTION_BROKER_URL: redis://task-redis:6379/1
+    depends_on:
+      task-redis:
+        condition: service_healthy
+
+  document-worker:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    env_file: ../.env
+    environment:
+      INGESTION_BACKEND: celery
+      INGESTION_BROKER_URL: redis://task-redis:6379/1
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+    command: ["python", "-m", "celery", "-A", "diabetes_platform.infrastructure.tasks.worker:app", "worker", "--pool=prefork", "--concurrency=2", "--loglevel=WARNING", "--without-gossip", "--without-mingle"]
+    volumes:
+      - ./runtime:/app/artifacts
+      - ../config:/app/config:ro
+    depends_on:
+      task-redis:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 60s
+
+  task-redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    # Internal network only; no anonymous host port. Redis stores UUID messages,
+    # and a failed broker publish remains recoverable from the database outbox.
+    volumes:
+      - task-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  task-redis-data:

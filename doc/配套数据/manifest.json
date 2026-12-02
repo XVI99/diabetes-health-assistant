@@ -1,0 +1,173 @@
+{
+  "package": "diabetes_learning_companion_data",
+  "created_on": "2026-10-21",
+  "format_version": 1,
+  "changes_to_handwritten_project": "none; all payload files are beneath doc/配套数据",
+  "file_count": 14,
+  "files": [
+    {
+      "file": "data/knowledge.json",
+      "intended_project_path": "data/knowledge.json",
+      "stage": 1,
+      "kind": "four_author_summaries_not_full_clinical_knowledge_base",
+      "bytes": 1996,
+      "sha256": "d8c7ee5784d5371fe7dfd6a22c7d4635e9418c067d8cbef1ffa7cc37d9dfb685",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\data\\knowledge.json",
+      "existing_learning_file": true,
+      "records": 4
+    },
+    {
+      "file": "data/demo_daily.json",
+      "intended_project_path": "data/demo_daily.json",
+      "stage": 1,
+      "kind": "synthetic_aggregate_demo",
+      "bytes": 19746,
+      "sha256": "ea9ca065562d6ad85b989d0db9d2b6b738f4ddfa9b9b5f76c392106e78294560",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\data\\demo_daily.json",
+      "existing_learning_file": true,
+      "records": 126
+    },
+    {
+      "file": "examples/assessment.json",
+      "intended_project_path": "examples/assessment.json",
+      "stage": 1,
+      "kind": "synthetic_confirmed_questionnaire",
+      "bytes": 457,
+      "sha256": "2233be007dc6822a28f4537038dbaf702cf3b83a4bc3d794b14fa908e3c32db3",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\examples\\assessment.json",
+      "existing_learning_file": false,
+      "records": 1
+    },
+    {
+      "file": "examples/retrieval_cases.jsonl",
+      "intended_project_path": "examples/retrieval_cases.jsonl",
+      "stage": 3,
+      "kind": "tiny_learning_retrieval_set_not_independent_medical_benchmark",
+      "bytes": 1961,
+      "sha256": "6424d2bad1ea49465309fbe301e08510cbf30d2dec938ad3828eb39caebc4556",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\examples\\retrieval_cases.jsonl",
+      "existing_learning_file": false,
+      "records": 4
+    },
+    {
+      "file": "examples/analytics_synthetic.csv",
+      "intended_project_path": "examples/analytics_synthetic.csv",
+      "stage": 4,
+      "kind": "synthetic_aggregate_demo",
+      "bytes": 4925,
+      "sha256": "ae6496988e49d8d9333602a48cc1f067d695f9f5f923fd16bedba6f006d55618",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\examples\\analytics_synthetic.csv",
+      "existing_learning_file": false,
+      "records": 126
+    },
+    {
+      "file": "examples/mcp_query.json",
+      "intended_project_path": "examples/mcp_query.json",
+      "stage": 7,
+      "kind": "synthetic_query_arguments",
+      "bytes": 183,
+      "sha256": "d4bc40021218ab05cf4d0f68613b67d3aacf431dd4f8ab29e817d501154004f0",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\examples\\mcp_query.json",
+      "existing_learning_file": false,
+      "records": 1
+    },
+    {
+      "file": "training/examples/reviewed.jsonl",
+      "intended_project_path": "training/examples/reviewed.jsonl",
+      "stage": 8,
+      "kind": "nine_synthetic_format_examples_not_production_sft_data",
+      "bytes": 5484,
+      "sha256": "eb215975abdadd9382e94e7b2fd8c33da24a5c0964d2f07dcaeafa459c5264a5",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\training\\examples\\reviewed.jsonl",
+      "existing_learning_file": false,
+      "records": 9
+    },
+    {
+      "file": "artifacts/predictor/model.joblib",
+      "intended_project_path": "artifacts/predictor/model.joblib",
+      "stage": 1,
+      "kind": "existing_trusted_research_model_artifact_not_retrained",
+      "bytes": 2289,
+      "sha256": "064e3f8cb76e87856c0c29c1c197f39eeba1e312a21b379af74532c6c5c88d7a",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\artifacts\\predictor\\model.joblib",
+      "existing_learning_file": true
+    },
+    {
+      "file": "artifacts/predictor/metadata.json",
+      "intended_project_path": "artifacts/predictor/metadata.json",
+      "stage": 1,
+      "kind": "existing_trusted_research_model_artifact_not_retrained",
+      "bytes": 810,
+      "sha256": "54c2e640984ccba50cdb31b9ed4f276df9dee556d451764963ff829c828f58f3",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\artifacts\\predictor\\metadata.json",
+      "existing_learning_file": true
+    },
+    {
+      "file": "artifacts/predictor/manifest.json",
+      "intended_project_path": "artifacts/predictor/manifest.json",
+      "stage": 1,
+      "kind": "existing_trusted_research_model_artifact_not_retrained",
+      "bytes": 1196,
+      "sha256": "2e86a716f5240f1a7bc7f4c55b072a169c0b9c0264fc1a8c50253322b919f21c",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\learn-stages2-8\\stage8\\artifacts\\predictor\\manifest.json",
+      "existing_learning_file": true
+    },
+    {
+      "file": "data/raw/brfss/diabetes_binary_health_indicators_BRFSS2015.csv",
+      "intended_project_path": "data/raw/brfss/diabetes_binary_health_indicators_BRFSS2015.csv",
+      "stage": "classifier_reproducibility_reference",
+      "kind": "existing_brfss_derived_survey_not_followup_or_sft",
+      "bytes": 22738154,
+      "sha256": "19f367e3e3350768f0c144c5d73ee5b355f67a57eaaa86ca7bd8aec594d8b1d0",
+      "local_source": "F:\\_JavaProject\\diabetes\\data\\raw\\brfss\\diabetes_binary_health_indicators_BRFSS2015.csv",
+      "existing_learning_file": false,
+      "records": 253680
+    },
+    {
+      "file": "documents/brfss2015-codebook.pdf",
+      "intended_project_path": "documents/brfss2015-codebook.pdf",
+      "stage": "1_and_3",
+      "kind": "official_original_codebook_not_scanned_ocr_fixture",
+      "bytes": 6949454,
+      "sha256": "238bdeecb39c35e871384473cb24c02e3866e4f719da8fcf42154a35c051faca",
+      "local_source": "F:\\_JavaProject\\diabetes\\artifacts\\diabetes-migration\\brfss2015-codebook.pdf",
+      "existing_learning_file": false,
+      "records": 137,
+      "official_url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf"
+    },
+    {
+      "file": "documents/导入练习-问卷说明.txt",
+      "stage": 3,
+      "kind": "author_summary_import_fixture",
+      "bytes": 1904,
+      "sha256": "49fe12fbaa3cf71101e66bebd3e8c9b31bc61ef493d1496447fac2564d2690d5",
+      "local_source": "data/knowledge.json in this package",
+      "intended_project_path": "documents/导入练习-问卷说明.txt"
+    },
+    {
+      "file": "documents/图谱练习-合成概念.txt",
+      "stage": 6,
+      "kind": "synthetic_graph_import_fixture_not_medical_fact",
+      "bytes": 378,
+      "sha256": "3e2fd5db7f9dfc30cdbd3294fa6f0f3c1346d7e41a12e236bfbf89f6967566b1",
+      "local_source": "new hand-authored software fixture",
+      "intended_project_path": "documents/图谱练习-合成概念.txt"
+    }
+  ],
+  "validation": {
+    "questionnaire_fields": 16,
+    "synthetic_csv_rows": 126,
+    "csv_equals_demo_json": true,
+    "retrieval_examples": 4,
+    "sft_format_examples": 9,
+    "sft_split": {
+      "train": 7,
+      "validation": 1,
+      "test": 1
+    },
+    "raw_dataset_matches_model_metadata_sha256": true,
+    "model_bytes_match_metadata_sha256": true,
+    "codebook_pdf_pages": 137,
+    "clinical_quality_or_real_model_improvement": "not_established_by_these_fixtures"
+  }
+}

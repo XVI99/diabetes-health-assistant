@@ -1,0 +1,12 @@
+{
+  "query": {
+    "question": "按已确认范围统计筛查人次，分组none",
+    "start": "2026-01-01",
+    "end": "2026-01-14",
+    "metric": "screenings",
+    "group_by": "none",
+    "channel": null,
+    "age_band": null,
+    "order": "label"
+  }
+}

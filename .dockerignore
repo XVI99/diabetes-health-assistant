@@ -1,0 +1,12 @@
+.env
+config/*.local.yaml
+.mineru-service.lock
+.venv
+.training-venv
+.git
+**/__pycache__
+**/.pytest_cache
+artifacts
+frontend/node_modules
+frontend/dist
+deploy/runtime

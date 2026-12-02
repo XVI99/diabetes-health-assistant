@@ -1,0 +1,9 @@
+{
+  "query": {
+    "question": "按渠道统计筛查人次",
+    "start": "2026-10-01",
+    "end": "2026-10-07",
+    "metric": "screenings",
+    "group_by": "channel"
+  }
+}

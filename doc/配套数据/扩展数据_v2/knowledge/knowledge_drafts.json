@@ -1,0 +1,96 @@
+{
+  "status": "draft_pending_domain_review",
+  "do_not_replace_data_knowledge_json": true,
+  "documents": [
+    {
+      "id": "score-v1",
+      "title": "研究模型分数与糖尿病检查",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+      "text": "本项目的问卷研究模型分数不能替代糖尿病诊断。糖尿病检查需要由医疗人员结合血液检查等信息判断。是否需要空腹血糖、糖化血红蛋白等检查，应与医生讨论。本条是作者整理的简要说明，不是原网页全文或医学质量金标准。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": null
+    },
+    {
+      "id": "prevention-v1",
+      "title": "糖尿病预防与健康管理",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes",
+      "text": "糖尿病预防和健康管理需要结合个人情况讨论饮食和身体活动。问卷中报告活动受限、行走困难或相关病史时，本系统不能据此制定未经评估的统一运动计划。模型建议用于健康教育，不提供处方、剂量或停药建议。本条为作者整理的简要说明。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": null
+    },
+    {
+      "id": "codebook-v1",
+      "title": "年龄、教育和收入问卷编码",
+      "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+      "text": "本项目采用BRFSS衍生的16项研究特征。年龄Age填写18岁及以上的年龄组，不是实际年龄；Age=6代表45至49岁。Income是原调查美元家庭年收入组，不是人民币；Education是原调查教育分组。调查人群和年份限制会影响迁移使用。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": null
+    },
+    {
+      "id": "form-v1",
+      "title": "BMI与近30天不适天数填写说明",
+      "url": "https://www.cdc.gov/brfss/annual_data/2015/pdf/codebook15_llcp.pdf",
+      "text": "BMI保留小数。MentHlth是近30天心理不适天数，PhysHlth是近30天身体不适天数，两者填写0至30的整数。GenHlth是自评总体健康编码，1极好、2很好、3好、4一般、5较差。未确认的字段不应由程序随意填写为0。本条是系统字段说明。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": null
+    },
+    {
+      "id": "diabetes-basics-v2",
+      "title": "糖尿病概念与胰岛素",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+      "text": "糖尿病与血糖过高有关，胰岛素帮助葡萄糖进入细胞。不同类型的糖尿病机制不同，不能只用问卷分数判定个人疾病类型。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": "2026-10-21"
+    },
+    {
+      "id": "management-v2",
+      "title": "糖尿病管理计划与目标",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes",
+      "text": "糖尿病管理涉及血糖、血压、血脂等方面。医疗团队应结合个人情况制定管理计划；本资料卡不设置个人治疗目标或调整药物。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": "2026-10-21"
+    },
+    {
+      "id": "healthy-living-v2",
+      "title": "饮食与活动的个体化讨论",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+      "text": "饮食、活动和其他生活习惯是糖尿病管理的一部分。饮食与活动安排需结合药物、身体状况及日常生活，与医疗团队讨论。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": "2026-10-21"
+    },
+    {
+      "id": "eye-information-v2",
+      "title": "糖尿病相关眼病知识",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+      "text": "糖尿病相关眼病包括糖尿病视网膜病变等。早期可能没有明显症状，是否存在眼部问题需要专业检查，不能仅凭自觉视力判断。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": "2026-10-21"
+    },
+    {
+      "id": "kidney-information-v2",
+      "title": "糖尿病相关肾脏检查知识",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease",
+      "text": "糖尿病相关肾脏损伤早期可能没有明显症状。医疗人员可通过血液及尿液检查评估肾脏情况，不能仅用问卷或有没有不适排除问题。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": "2026-10-21"
+    },
+    {
+      "id": "foot-information-v2",
+      "title": "糖尿病相关足部问题知识",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems",
+      "text": "糖尿病相关神经损伤可能使足部感觉减退，血流问题可能影响伤口愈合。足部观察和专业评估很重要，不能单凭不痛判断没有问题。",
+      "status": "draft_pending_domain_review",
+      "author": "tutorial_author_paraphrase_not_original_full_text",
+      "retrieved_on": "2026-10-21"
+    }
+  ]
+}

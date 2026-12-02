@@ -1,0 +1,1937 @@
+[
+  {
+    "id": "context-0",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-0",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2000,
+          "used": 1998,
+          "source_ids": [
+            "s-0"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 470,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            },
+            {
+              "role": "user",
+              "text": "最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-0",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-00，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 1,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-00，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2000,
+          "used": 1829,
+          "source_ids": [
+            "s-0"
+          ],
+          "history_messages": 2,
+          "history_indices": [
+            0,
+            1
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-0",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 416,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 416,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-1",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-1",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2030,
+          "used": 2028,
+          "source_ids": [
+            "s-1"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 477,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            },
+            {
+              "role": "user",
+              "text": "最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-1",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-01，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 2,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-01，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2030,
+          "used": 1928,
+          "source_ids": [
+            "s-1"
+          ],
+          "history_messages": 2,
+          "history_indices": [
+            0,
+            1
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-1",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 434,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 434,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-2",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-2",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2060,
+          "used": 2058,
+          "source_ids": [
+            "s-2"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 483,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            },
+            {
+              "role": "user",
+              "text": "最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。最近讨论一个无关话题。"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-2",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-02，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 3,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-02，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2060,
+          "used": 2027,
+          "source_ids": [
+            "s-2"
+          ],
+          "history_messages": 2,
+          "history_indices": [
+            0,
+            1
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-2",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 452,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 452,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-3",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-3",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2090,
+          "used": 2088,
+          "source_ids": [
+            "s-3"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 489,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-3",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-03，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 4,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-03，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2090,
+          "used": 1131,
+          "source_ids": [
+            "s-3"
+          ],
+          "history_messages": 1,
+          "history_indices": [
+            0
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-3",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 285,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 285,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-4",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-4",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2120,
+          "used": 2118,
+          "source_ids": [
+            "s-4"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 495,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-4",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-04，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 5,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-04，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2120,
+          "used": 1131,
+          "source_ids": [
+            "s-4"
+          ],
+          "history_messages": 1,
+          "history_indices": [
+            0
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-4",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 285,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 285,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-5",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-5",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2150,
+          "used": 2148,
+          "source_ids": [
+            "s-5"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 501,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-5",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-05，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 6,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-05，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2150,
+          "used": 1131,
+          "source_ids": [
+            "s-5"
+          ],
+          "history_messages": 1,
+          "history_indices": [
+            0
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-5",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 285,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 285,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-6",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-6",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2180,
+          "used": 2178,
+          "source_ids": [
+            "s-6"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 507,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-6",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-06，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 7,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-06，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2180,
+          "used": 1131,
+          "source_ids": [
+            "s-6"
+          ],
+          "history_messages": 1,
+          "history_indices": [
+            0
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-6",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 285,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 285,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-7",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-7",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2210,
+          "used": 2208,
+          "source_ids": [
+            "s-7"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 514,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-7",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-07，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 8,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-07，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2210,
+          "used": 1131,
+          "source_ids": [
+            "s-7"
+          ],
+          "history_messages": 1,
+          "history_indices": [
+            0
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-7",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 285,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 285,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-8",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-8",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2240,
+          "used": 2238,
+          "source_ids": [
+            "s-8"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 519,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-8",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-08，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 9,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-08，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2240,
+          "used": 1131,
+          "source_ids": [
+            "s-8"
+          ],
+          "history_messages": 1,
+          "history_indices": [
+            0
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-8",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 285,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 285,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-9",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-9",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2270,
+          "used": 2268,
+          "source_ids": [
+            "s-9"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 526,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-9",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-09，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 10,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-09，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2270,
+          "used": 1132,
+          "source_ids": [
+            "s-9"
+          ],
+          "history_messages": 1,
+          "history_indices": [
+            0
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-9",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 286,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 286,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-10",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-10",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2300,
+          "used": 2299,
+          "source_ids": [
+            "s-10"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 533,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-10",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-10，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 11,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-10，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2300,
+          "used": 1133,
+          "source_ids": [
+            "s-10"
+          ],
+          "history_messages": 1,
+          "history_indices": [
+            0
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-10",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 287,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 287,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  },
+  {
+    "id": "context-11",
+    "variants": {
+      "before": {
+        "context": {
+          "preferences": [
+            {
+              "id": "walk",
+              "kind": "exercise",
+              "content": "运动偏好步行",
+              "version": 2,
+              "confirmed_at": 100
+            },
+            {
+              "id": "vegetarian",
+              "kind": "diet",
+              "content": "饮食偏好素食",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            },
+            {
+              "id": "goal",
+              "kind": "goal",
+              "content": "目标是规律作息",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ],
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": []
+        },
+        "sources": [
+          {
+            "id": "s-11",
+            "title": "合成工程材料",
+            "text": "这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是",
+            "review_status": "published"
+          }
+        ],
+        "budget": {
+          "unit": "utf8_bytes",
+          "limit": 2330,
+          "used": 2329,
+          "source_ids": [
+            "s-11"
+          ],
+          "history_messages": 0,
+          "trimmed": true
+        },
+        "counted_input_tokens": 539,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": false,
+        "page_preserved": false,
+        "deterministic_answer_support_check": false
+      },
+      "after": {
+        "context": {
+          "prediction": {
+            "score": 0.2,
+            "model_version": "synthetic-v2"
+          },
+          "history": [
+            {
+              "role": "user",
+              "text": "工程样例的版本应为 v2，请沿用这个已确认背景"
+            }
+          ],
+          "preferences": [
+            {
+              "id": "short",
+              "kind": "answer_style",
+              "content": "回答简短",
+              "version": 1,
+              "confirmed_at": 100
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "s-11",
+            "title": "合成工程材料",
+            "text": "工程样例：字段代码为 AX-11，单位为 test-unit；此句不是医疗结论。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n这是无关的章节背景说明。\n",
+            "review_status": "published",
+            "page": 12,
+            "section": "样例字段",
+            "retrieved_text": "工程样例：字段代码为 AX-11，单位为 test-unit；此句不是医疗结论。",
+            "truncated": true,
+            "selection": "matched_chunk_plus_sentences"
+          }
+        ],
+        "budget": {
+          "policy": "sectioned_relevance_v2",
+          "unit": "utf8_bytes",
+          "limit": 2330,
+          "used": 1133,
+          "source_ids": [
+            "s-11"
+          ],
+          "history_messages": 1,
+          "history_indices": [
+            0
+          ],
+          "preferences": {
+            "policy": "relevance_v1",
+            "candidate_count": 4,
+            "selected_count": 1,
+            "dropped_for_limit": 0,
+            "rejected": {
+              "expired": 0,
+              "superseded": 0,
+              "unsupported": 0,
+              "irrelevant": 3
+            },
+            "decisions": [
+              {
+                "id": "short",
+                "kind": "answer_style",
+                "score": 1.0,
+                "reason": "response_style"
+              }
+            ],
+            "kept_after_budget": 1
+          },
+          "evidence_selection": [
+            {
+              "id": "s-11",
+              "kept": true,
+              "selection": "matched_chunk_plus_sentences",
+              "matched_chunk_preserved": true
+            }
+          ],
+          "trimmed": true,
+          "tokens": {
+            "limit": 700,
+            "used": 287,
+            "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+            "exact_for_configured_template": true,
+            "scope": "system_and_json_user_messages_with_generation_prompt"
+          }
+        },
+        "counted_input_tokens": 287,
+        "token_limit": 700,
+        "within_token_limit": true,
+        "required_information_present": true,
+        "page_preserved": true,
+        "deterministic_answer_support_check": true
+      }
+    }
+  }
+]

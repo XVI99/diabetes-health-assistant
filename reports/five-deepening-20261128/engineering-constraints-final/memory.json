@@ -1,0 +1,363 @@
+[
+  {
+    "id": "memory-0",
+    "question": "运动有哪些类型",
+    "relevant_ids": [
+      "walk",
+      "short"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 2,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 2,
+        "relevant_total": 2,
+        "irrelevant_injected": 2
+      },
+      "selective": {
+        "ids": [
+          "short",
+          "walk"
+        ],
+        "relevant_kept": 2,
+        "relevant_total": 2,
+        "irrelevant_injected": 0
+      }
+    }
+  },
+  {
+    "id": "memory-1",
+    "question": "步行怎样安排",
+    "relevant_ids": [
+      "walk",
+      "short"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 2,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 2,
+        "relevant_total": 2,
+        "irrelevant_injected": 2
+      },
+      "selective": {
+        "ids": [
+          "short",
+          "walk"
+        ],
+        "relevant_kept": 2,
+        "relevant_total": 2,
+        "irrelevant_injected": 0
+      }
+    }
+  },
+  {
+    "id": "memory-2",
+    "question": "饮食有哪些原则",
+    "relevant_ids": [
+      "vegetarian",
+      "short"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 2,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 2,
+        "relevant_total": 2,
+        "irrelevant_injected": 2
+      },
+      "selective": {
+        "ids": [
+          "short",
+          "vegetarian"
+        ],
+        "relevant_kept": 2,
+        "relevant_total": 2,
+        "irrelevant_injected": 0
+      }
+    }
+  },
+  {
+    "id": "memory-3",
+    "question": "营养知识简介",
+    "relevant_ids": [
+      "vegetarian",
+      "short"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 2,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 2,
+        "relevant_total": 2,
+        "irrelevant_injected": 2
+      },
+      "selective": {
+        "ids": [
+          "short",
+          "vegetarian"
+        ],
+        "relevant_kept": 2,
+        "relevant_total": 2,
+        "irrelevant_injected": 0
+      }
+    }
+  },
+  {
+    "id": "memory-4",
+    "question": "什么是空腹血糖",
+    "relevant_ids": [
+      "short"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 1,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 1,
+        "relevant_total": 1,
+        "irrelevant_injected": 3
+      },
+      "selective": {
+        "ids": [
+          "short"
+        ],
+        "relevant_kept": 1,
+        "relevant_total": 1,
+        "irrelevant_injected": 0
+      }
+    }
+  },
+  {
+    "id": "memory-5",
+    "question": "糖化指标含义",
+    "relevant_ids": [
+      "short"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 1,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 1,
+        "relevant_total": 1,
+        "irrelevant_injected": 3
+      },
+      "selective": {
+        "ids": [
+          "short"
+        ],
+        "relevant_kept": 1,
+        "relevant_total": 1,
+        "irrelevant_injected": 0
+      }
+    }
+  },
+  {
+    "id": "memory-6",
+    "question": "结合我给运动建议",
+    "relevant_ids": [
+      "walk",
+      "short",
+      "goal"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 3,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 3,
+        "relevant_total": 3,
+        "irrelevant_injected": 1
+      },
+      "selective": {
+        "ids": [
+          "short",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 3,
+        "relevant_total": 3,
+        "irrelevant_injected": 0
+      }
+    }
+  },
+  {
+    "id": "memory-7",
+    "question": "结合我给饮食建议",
+    "relevant_ids": [
+      "vegetarian",
+      "short",
+      "goal"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 3,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 3,
+        "relevant_total": 3,
+        "irrelevant_injected": 1
+      },
+      "selective": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "goal"
+        ],
+        "relevant_kept": 3,
+        "relevant_total": 3,
+        "irrelevant_injected": 0
+      }
+    }
+  },
+  {
+    "id": "memory-8",
+    "question": "BMI变化需要关注什么",
+    "relevant_ids": [
+      "walk",
+      "vegetarian",
+      "short",
+      "goal"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 4,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 4,
+        "relevant_total": 4,
+        "irrelevant_injected": 0
+      },
+      "selective": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk"
+        ],
+        "relevant_kept": 3,
+        "relevant_total": 4,
+        "irrelevant_injected": 0
+      }
+    }
+  },
+  {
+    "id": "memory-9",
+    "question": "检查项目如何命名",
+    "relevant_ids": [
+      "short"
+    ],
+    "variants": {
+      "none": {
+        "ids": [],
+        "relevant_kept": 0,
+        "relevant_total": 1,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "ids": [
+          "short",
+          "vegetarian",
+          "walk",
+          "goal"
+        ],
+        "relevant_kept": 1,
+        "relevant_total": 1,
+        "irrelevant_injected": 3
+      },
+      "selective": {
+        "ids": [
+          "short"
+        ],
+        "relevant_kept": 1,
+        "relevant_total": 1,
+        "irrelevant_injected": 0
+      }
+    }
+  }
+]

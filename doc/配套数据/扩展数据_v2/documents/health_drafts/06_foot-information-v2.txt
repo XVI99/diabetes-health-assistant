@@ -1,0 +1,10 @@
+待审核教学资料卡：糖尿病相关足部问题知识
+
+状态：draft_pending_domain_review
+来源：https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems
+访问核对日期：2026-10-21，不等于原文发布日期。
+性质：作者简短转述，不是原文全文；尚未由医学专业人员审核。
+
+糖尿病相关神经损伤可能使足部感觉减退，血流问题可能影响伤口愈合。足部观察和专业评估很重要，不能单凭不痛判断没有问题。
+
+本卡不提供个人诊断、药物剂量或治疗目标。上传后保留待审核状态，核对原文和适用范围再决定是否发布。

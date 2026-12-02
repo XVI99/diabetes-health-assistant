@@ -1,0 +1,10 @@
+{
+  "input_sha256": "ee1c677dbabde44c907dc035a58d3d6c78e9eadc70145c2700805a4227b2bbed",
+  "model": "openai/qwen3.8-flash",
+  "calls_limit": 24,
+  "temperature": 0,
+  "max_output_tokens": 256,
+  "data": "author_synthetic_codes_units_preferences_history_only",
+  "system": "production_health_constraints_plus_identical_output_schema",
+  "no_database_or_user_file_access": true
+}

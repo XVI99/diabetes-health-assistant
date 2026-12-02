@@ -1,0 +1,219 @@
+{
+  "status": "passed",
+  "cases": 12,
+  "results": [
+    {
+      "case": "wrong_tool",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "shell",
+          "ok": false,
+          "code": "unknown_tool",
+          "attempts": 0,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "missing_argument",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": false,
+          "code": "invalid_arguments",
+          "attempts": 0,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "extra_owner",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": false,
+          "code": "invalid_arguments",
+          "attempts": 0,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "wrong_type",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": false,
+          "code": "invalid_arguments",
+          "attempts": 0,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "concurrent_duplicate",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": true,
+          "code": "completed",
+          "attempts": 1,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        },
+        {
+          "tool": "read",
+          "ok": true,
+          "code": "completed",
+          "attempts": 0,
+          "elapsed_ms": 0.0,
+          "reused": true,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "call_budget",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": true,
+          "code": "completed",
+          "attempts": 1,
+          "elapsed_ms": 15.0,
+          "reused": false,
+          "retryable": false
+        },
+        {
+          "tool": "read",
+          "ok": true,
+          "code": "completed",
+          "attempts": 1,
+          "elapsed_ms": 16.0,
+          "reused": false,
+          "retryable": false
+        },
+        {
+          "tool": "read",
+          "ok": false,
+          "code": "budget_exhausted",
+          "attempts": 0,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "safe_transient_retry",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": true,
+          "code": "completed",
+          "attempts": 2,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "no_retry_403",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": false,
+          "code": "permission_denied",
+          "attempts": 1,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "no_retry_409",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": false,
+          "code": "stale_state",
+          "attempts": 1,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "no_retry_422",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": false,
+          "code": "invalid_arguments",
+          "attempts": 1,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "late_result_after_timeout",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": false,
+          "code": "timeout",
+          "attempts": 1,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    },
+    {
+      "case": "caller_cancellation",
+      "passed": true,
+      "journal": [
+        {
+          "tool": "read",
+          "ok": false,
+          "code": "canceled",
+          "attempts": 0,
+          "elapsed_ms": 0.0,
+          "reused": false,
+          "retryable": false
+        }
+      ]
+    }
+  ],
+  "scope": "real_executor_synthetic_read_handlers_not_real_provider_latency",
+  "limits": [
+    "Execution cache is per-run, not a distributed exactly-once store",
+    "Local timeout does not prove remote work stopped",
+    "Owner/token fencing and DB commit are separately tested in assistant integration/race tests"
+  ]
+}

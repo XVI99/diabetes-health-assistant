@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "metrics": {
+    "before": {
+      "cases": 12,
+      "completed": 0,
+      "received_outputs": 12,
+      "invalid_structure": 12,
+      "correct_supported_extraction": 0,
+      "unknown_citations": 0,
+      "invented_codes": 0,
+      "provider_prompt_tokens": 8873
+    },
+    "after": {
+      "cases": 12,
+      "completed": 12,
+      "received_outputs": 12,
+      "invalid_structure": 0,
+      "correct_supported_extraction": 12,
+      "unknown_citations": 0,
+      "invented_codes": 0,
+      "provider_prompt_tokens": 6608
+    }
+  },
+  "actual_model_calls": 24,
+  "model": "openai/qwen3.8-flash",
+  "input_unchanged": true,
+  "limits": [
+    "12 deliberately long-parent synthetic extraction tasks, not representative health QA",
+    "Automated literal-code and citation checks, not independent human or medical judgment",
+    "Frozen prefit packages rendered with identical production health system constraints",
+    "Provider token usage is separate from the reference Qwen2.5 tokenizer measurement",
+    "Failures remain in denominator; model calls have no retries"
+  ]
+}

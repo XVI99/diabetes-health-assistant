@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "phase": "recall",
+  "completed_pairs": 20,
+  "output_sha256": "904371e9f4a8f355ceed99aa08f31c87ec507c235b7d2e978469c02e107ddaeb",
+  "model_unchanged": true,
+  "model_fingerprint_sha256": "261e1c653153877100c0ecd33a13db0228b050c69780515e3bcbefb8409bd768",
+  "source_sha256": {
+    "scripts/experiment_retrieval_language.py": "e5144941e18ab133454cb056980c477b32be5892e189d1144ada2994d3b5263e",
+    "scripts/benchmark_metrics.py": "0b9812608840e058378dd8caeec5ddef95ccb9e268fa65c435a0130f942c4e04",
+    "diabetes_platform/domain/knowledge/service.py": "95ae5ecc4ec4021cb5cdba4b56cb4b5cf9312f4d691be6da3940717da4e4091b",
+    "diabetes_platform/infrastructure/retrieval/managed.py": "eb0dd96bec00fa61a95fedc4ec06b6a80cbefa18396bef73fb7b0175b634eec0",
+    "diabetes_platform/infrastructure/retrieval/bge_m3.py": "db466dda93316cd6ba7bd3c3f3171501eb7dfff125f19d4d0ffd0eff4e1687aa"
+  },
+  "manifest_sha256": "f9ca4ac17fc839757a63f3a8ce9b653f6de5eaa76ae6618afe36e3bef41df667",
+  "input_handoff_sha256": {},
+  "model_service_calls": 0,
+  "network_attempts": 0,
+  "index_seconds": 105.08890700002667,
+  "stage_wall_seconds": 128.43760619999375,
+  "pid": 84144,
+  "environment": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.10",
+    "torch": "2.14.1+cpu",
+    "intraop_threads": 2,
+    "interop_threads": 1,
+    "device": "cpu",
+    "runtime_env": {
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    }
+  }
+}

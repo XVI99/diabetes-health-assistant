@@ -1,0 +1,48 @@
+{
+  "package_version": 2,
+  "created_on": "2026-10-21",
+  "questionnaire_valid": 120,
+  "questionnaire_invalid": 86,
+  "synthetic_aggregate_rows": 3516,
+  "sft_examples": 300,
+  "sft_groups": 30,
+  "sft_split": {
+    "train": 240,
+    "validation": 30,
+    "test": 30
+  },
+  "graph_templates": 12,
+  "query_cases_checked": 100,
+  "attribution_cases_checked": 12,
+  "boundary_outcomes_checked": 20,
+  "mode": "demo_no_llm_no_remote_metadata_search",
+  "scope": "fixtures_and_data_contracts_not_clinical_quality_or_live_llm_benchmark",
+  "physical_csv_matches_json": true,
+  "prepared_bytes_and_groups_checked": true,
+  "template_groups_per_split": {
+    "train": 24,
+    "validation": 3,
+    "test": 3
+  },
+  "new_health_drafts": 6,
+  "draft_knowledge_records_total": 10,
+  "retrieval_questions": 40,
+  "manual_boundary_questions": 20,
+  "official_source_urls_http_200": 6,
+  "graph_quotes_match_delivered_sources": true,
+  "chunking_checks": {
+    "sliding": {
+      "chunks": 10,
+      "all_12_location_markers_retained": true
+    },
+    "small_to_big": {
+      "chunks": 10,
+      "all_12_location_markers_retained": true
+    }
+  },
+  "mcp_parameter_files": 7,
+  "credential_pattern_matches": 0,
+  "clinical_review": "not_performed; knowledge cards remain draft",
+  "live_model_or_gpu_training": "not_run",
+  "learner_db_import_or_source_edit": "none"
+}

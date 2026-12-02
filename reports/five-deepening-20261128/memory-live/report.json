@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "model": "openai/qwen3.8-flash",
+  "actual_model_calls": 9,
+  "metrics": {
+    "none": {
+      "cases": 3,
+      "completed": 3,
+      "relevant_recovered": 0,
+      "relevant_total": 6,
+      "unsupported_values": 0,
+      "irrelevant_fields_used": 0,
+      "provider_prompt_tokens": 371
+    },
+    "all": {
+      "cases": 3,
+      "completed": 3,
+      "relevant_recovered": 6,
+      "relevant_total": 6,
+      "unsupported_values": 0,
+      "irrelevant_fields_used": 0,
+      "provider_prompt_tokens": 791
+    },
+    "selective": {
+      "cases": 3,
+      "completed": 3,
+      "relevant_recovered": 5,
+      "relevant_total": 6,
+      "unsupported_values": 0,
+      "irrelevant_fields_used": 0,
+      "provider_prompt_tokens": 618
+    }
+  },
+  "scope": "synthetic_literal_preference_extraction",
+  "limits": [
+    "3 deliberately constructed scenarios are not a clinical or conversational benchmark",
+    "Null for missing preferences is correct behavior, not model failure",
+    "If all and selective perform equally, only token/input reduction is demonstrated",
+    "The selective cap can omit a useful fourth preference; do not hide this cost",
+    "Lifecycle and stale-memory exclusion are separately tested with real local database operations"
+  ]
+}

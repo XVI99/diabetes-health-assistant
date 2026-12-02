@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "label_origin": "source_grounded_synthetic_author_questions_not_independent_human_annotation",
+  "independent_human_review": false,
+  "medical_benchmark": false,
+  "intended_scope": "cross_language_document_retrieval_engineering_fixture",
+  "documents": [
+    {
+      "id": "W01",
+      "title": "What Is Diabetes?",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+      "text": "## What are the different types of diabetes?\nThe most common types of diabetes are type 1, type 2, and gestational diabetes.\n\n## Type 1 diabetes\nIf you have type 1 diabetes, your body makes little or no insulin. Your immune system attacks and destroys the cells in your pancreas that make insulin. Type 1 diabetes is usually diagnosed in children and young adults, although it can appear at any age. People with type 1 diabetes need to take insulin every day to stay alive.\n\n## Type 2 diabetes\nIf you have type 2 diabetes, the cells in your body don’t use insulin properly. The pancreas may be making insulin but is not making enough insulin to keep your blood glucose level in the normal range. Type 2 diabetes is the most common type of diabetes. You are more likely to develop type 2 diabetes if you have risk factors, such as overweight or obesity, and a family history of the disease. You can develop type 2 diabetes at any age, even during childhood.\n\nYou can help delay or prevent type 2 diabetes by knowing the risk factors and taking steps toward a healthier lifestyle, such as losing weight or preventing weight gain.",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W01_what-is-diabetes.md",
+      "origin_sha256": "083c60e2ebc399931098f091008e6439fe51287c1a94dede81cde4d3837ff0d4",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What are the different types of diabetes?",
+          "Type 1 diabetes",
+          "Type 2 diabetes"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W02",
+      "title": "Symptoms & Causes of Diabetes",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+      "text": "## What are the symptoms of diabetes?\nCommon symptoms of diabetes include\n\n- increased urination\n- feeling very thirsty\n- feeling very hungry, even after you have eaten\n- blurred vision\n- fatigue\n- sores that do not heal\n- frequent infections, such as urinary tract infections, skin infections, or yeast infections\n\nThere are different types of diabetes. People with any type of diabetes can have these symptoms. Some other symptoms, and how quickly the symptoms develop, depend on the type of diabetes that you have. Talk with your primary health care professional about any symptoms you are having and ask if you should be tested for diabetes. Your primary health care professional may be a doctor, physician assistant, or nurse practitioner.\n\n## What causes type 2 diabetes?\nType 2 diabetes is the most common form of diabetes. Type 2 diabetes develops when your pancreas doesn’t produce enough insulin, and your body has trouble using insulin, a condition called insulin resistance. Insulin resistance is when the cells in your muscles, fat, and liver don’t respond well to insulin. When there isn’t enough insulin to balance blood glucose levels, they begin to rise.\n\nWhen blood glucose levels are higher than normal but not high enough to be diagnosed as type 2 diabetes, you have a condition called prediabetes. You have type 2 diabetes when health care professionals diagnose your blood glucose level as being too high.\n\nResearchers don’t fully know what causes problems with insulin production and insulin resistance in type 2 diabetes. However, people are more likely ",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W02_symptoms-causes.md",
+      "origin_sha256": "484cd4f420fa17daa44bc6a998b16eec9be2457b78c2120f1e22c291c28ac9f5",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What are the symptoms of diabetes?",
+          "What causes type 2 diabetes?"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W03",
+      "title": "Risk Factors for Type 2 Diabetes",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/risk-factors-type-2-diabetes",
+      "text": "## What are the risk factors for type 2 diabetes?\nDiabetes type 2 can affect people at any age.\n\nYou can develop type 2 diabetes at any age, even during childhood. You are more likely to develop type 2 diabetes if you[1]\n\n- are overweight or have obesity.\n- are age 35 or older. Children and teens can also develop type 2 diabetes, but the risk increases as a person gets older.\n- have a family history of diabetes.\n- are African American, American Indian, Asian American, Hispanic/Latino, or Pacific Islander.\n- are not physically active, because of physical limitations, a sedentary lifestyle, or a job that requires sitting for long periods of time.\n- have prediabetes.\n- have a history of gestational diabetes, a type of diabetes that develops during pregnancy, or gave birth to a baby weighing 9 pounds or more.\n\nChildren and teens are also at h\n\n## Body mass index\nYour BMI can help you tell if you are at a healthy weight or have overweight or obesity.\n\nMost adults with a BMI of 25 or higher are overweight and have a higher risk of developing  \ntype 2 diabetes.[2] Asian Americans are overweight if their BMI is 23 or higher,[1] while Pacific Islanders are overweight if their BMI is 26 or higher.[3,4,5]\n\nIf you are age 20 or older, use the BMI calculator for adults to learn your body mass index.\n\nYou can use a different BMI calculator for children or teens ages 2–19 years. This calculator uses BMI, sex, and age to estimate if a child or teen has overweight or obesity.",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W03_risk-factors-type-2-diabetes.md",
+      "origin_sha256": "822161a3876436d4d03508e45098ebe61a07c675221828c3e45e62e85cbbb9e9",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What are the risk factors for type 2 diabetes?",
+          "Body mass index"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W04",
+      "title": "Preventing Type 2 Diabetes",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-type-2-diabetes",
+      "text": "## How can I lower my chances of developing type 2 diabetes?\nResearch such as the Diabetes Prevention Program shows that you can do a lot to reduce your chances of developing type 2 diabetes. Here are some things you can change to lower your risk:\n\n- **Lose weight and keep it off.** You may be able to prevent or delay diabetes by losing 5 to 7 percent of your starting weight.[1] For instance, if you weigh 200 pounds, your goal would be to lose about 10 to 14 pounds.\n- **Move more.** Get at least 30 minutes of physical activity 5 days a week. If you have not been active, talk with your health care professional about which activities are best. Start slowly to build up to your goal.\n- **Eat healthy foods most of the time.** Eat smaller portions to reduce the amount of calories you eat each day and help you lose weight. Choosing foods with less fat is a\n\n## What should I do if my health care professional told me I have prediabetes?\nPrediabetes is when your blood glucose, also called blood sugar, levels are higher than normal, but not high enough to be called diabetes. Having prediabetes is serious because it raises your chance of developing type 2 diabetes. Many of the same factors that raise your chance of developing type 2 diabetes put you at risk for prediabetes.\n\nOther names for prediabetes include impaired fasting glucose or impaired glucose tolerance. Some people call prediabetes “borderline diabetes.”\n\nAbout 1 in 3 Americans has prediabetes, according to recent diabetes statistics from the Centers for Disease Control and Prevention. You won’t know if you have prediabetes unless you are tested.\n\nIf you have prediabetes, you can lower your chance of developing type 2 diabetes. Lose weight if you need to, become \n\n## If I had gestational diabetes when I was pregnant, how can I lower my chances of developing type 2 diabetes?\nGestational diabetes is a type of diabetes that develops during pregnancy. Most of the time, gestational diabetes goes away after your baby is born. Even if your gestational diabetes goes away, you still have a greater chance of developing type 2 diabetes within 5 to 10 years. Your child may also be more likely to become obese and develop type 2 diabetes later in life. Making healthy choices helps the whole family and may protect your child from becoming obese or developing diabetes.\n\nBeing physically active together is a great way to lower your own and your child’s chance of developing type 2 diabetes.\n\nHere are steps you should take for yourself and your child if you had gestational diabetes:\n\n- Get tested for diabetes 6 to 12 weeks after your baby is born. If your blood glucose is still",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W04_preventing-type-2-diabetes.md",
+      "origin_sha256": "53e83e1a609e395ba90d65ecbd146fa4692d1304ea6b5901cbfaa47423cbc8cd",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "How can I lower my chances",
+          "What should I do if"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W05",
+      "title": "Diabetes Tests & Diagnosis",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+      "text": "## Fasting plasma glucose test\nThe fasting plasma glucose (FPG) test measures your blood glucose level at a single point in time. For the most reliable results, your doctor will give you the test in the morning after you have fasted for at least 8 hours. Fasting means having nothing to eat or drink except sips of water.\n\n## A1C test\nThe A1C test is a blood test that provides your average levels of blood glucose over the last 3 months. Other names for the A1C test are hemoglobin A1C, HbA1C, glycated hemoglobin, and glycosylated hemoglobin test. You can eat and drink before this test. Before using the A1C test to diagnose diabetes, your doctor will consider factors, such as whether you are in your second or third trimester of pregnancy or whether you have certain types of anemia or another problem with your blood.[1] The A1C test might not be accurate in those cases.\n\nCertain types of hemoglobin, called hemoglobin variants, can interfere with measuring A1C levels. Most A1C tests used in the United States are not affected by the most common variants. If your A1C test results and blood glucose levels do not match, your do",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W05_tests-diagnosis.md",
+      "origin_sha256": "732af52ff777ab3650c1d883471fcd10f24a36f9ab6a9a1191cfcbd49c0fe1e4",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "Fasting plasma glucose test",
+          "A1C test"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W06",
+      "title": "Managing Diabetes",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes",
+      "text": "## What are the diabetes ABCs?\nThe diabetes ABCs can help you manage your blood glucose, blood pressure, and cholesterol levels. If you smoke, quitting is also important. Managing your ABCs may lower your chances of having health problems from diabetes, such as a heart attack, stroke, kidney disease, blindness, and foot or leg amputations.\n\n## A is for the A1C blood glucose test\nThe A1C test shows your average blood glucose level over the last 3 months. This test is done at a health care professional’s office or lab. For most people with diabetes, their goal is an A1C level below 7%.[1] Your A1C goal may be different if you have other health problems.[2] Ask your health care team how often you should have the test and what your goal should be.\n\n## B is for blood pressure\nHigh blood pressure can damage your heart, kidneys, brain, and eyes. Some people with diabetes have a blood pressure goal below 130/80 mm Hg.[2,3] If you have heart disease or are at high risk for diabetes health problems, your goal may be lower. Ask your health care team what your goal should be.\n\n## C is for cholesterol\nCholesterol is a fat, also called lipid, that is produced by your liver. Unhealthy levels of cholesterol in your blood can build up and clog your blood vessels, which may result in a heart attack or a stroke. Ask your health care team how often you need a cholesterol test, also called a lipid panel, and what your cholesterol level should be. Some people may need to take a medicine called a statin, or another medicine, to lower their cholesterol for heart health.\n\n## S is for stop smoking\nNot smoking is important for your health, especially if you have diabetes. Both smoking and diabetes can make your blood vessels narrow. E-cigarettes aren’t a safe option either. If you smoke, vape, or use other tobacco products, stop. Ask for help so you don’t have to do it alone.\n\nFollow your ABCs to keep your heart healthy. A is for the A1C blood glucose test, B is for blood pressure, C is for cholesterol, and S is for stop smoking.",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W06_managing-diabetes.md",
+      "origin_sha256": "a7f6a9ed1fb872ccdd071fa0ef95c42f5d9e7db8140728e77c64fdc5a5f1c586",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What are the diabetes ABCs?",
+          "A is for",
+          "B is for",
+          "C is for",
+          "S is for"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W07",
+      "title": "Insulin, Medicines, & Other Diabetes Treatments",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/insulin-medicines-treatments",
+      "text": "## What medicines might I take for diabetes?\nThe medicine you take depends on the type of diabetes you have and how well the medicine controls your blood glucose levels, also called blood sugar levels. Other factors, such as any other health conditions you may have, medication costs, your insurance coverage and copays, access to care, and your lifestyle, may affect what diabetes medicine you take.\n\n## What are the different ways to take insulin?\nThe way you take insulin may depend on your lifestyle, insurance plan, and preferences. Talk with your doctor about the options and which one is best for you. Most people with diabetes take insulin using a needle and syringe, insulin pen, or insulin pump. Inhalers and insulin jet injectors are less common ways to take insulin. Artificial pancreas systems are now approved by the U.S. Food and Drug Administration (FDA). Talk with your doctor to see if an artificial pancreas is an option for you.\n\n## Needle and syringe\nYou can give yourself insulin shots using a needle and syringe. You draw up your dose of insulin from the vial—or bottle—through the needle into the syringe. Insulin works fastest when you inject it in your belly, but your doctor may recommend alternating the spot where you inject it. Injecting insulin in the same spot repeatedly could cause the tissue to harden, making it harder to take shots in that area over time. Other spots you can inject insulin include your thigh, buttocks, or upper arm, but it may take longer for the insulin to work from those areas. Some people with diabetes who take insulin need 2 to 4 shots a day to reach their blood glucose targets. Others can take a single shot. Injection aids can help you give yourself the shots.\n\nInsulin shots involve drawing insulin from a \n\n## Pen\nAn insulin pen looks like a writing pen but has a needle for its point. Some insulin pens come filled with insulin and are disposable. Others have room for an insulin cartridge that you insert and replace after use. Many people find insulin pens easier to use, but they cost more than needles and syringes. You may want to consider using an insulin pen if you find it hard to fill the syringe while holding the vial or cannot read the markings on the syringe. Different pen types have features that can help with your injections. Some reusable pens have a memory function, which can recall dose amounts and timing. Other types of “connected” insulin pens can be programmed to calculate insulin doses and provide downloadable data reports, which can help you and your doctor adjust your insulin doses.\n\n## Pump\nAn insulin pump is a small machine that gives you steady doses of insulin throughout the day. You wear one type of pump outside your body on a belt or in a pocket or pouch. The insulin pump connects to a small plastic tube and a very small needle. You insert the plastic tube with a needle under your skin, then take out the needle. The plastic tube will stay inserted for several days while attached to the insulin pump. The machine pumps insulin through the tube into your body 24 hours a day and can be programmed to give you more or less insulin based on your needs. You can also give yourself doses of insulin through the pump at mealtimes.\n\nAnother type of pump has no tubes. This pump attaches directly to your skin with a self-adhesive pad and is controlled by a hand-held device. The plastic",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W07_insulin-medicines-treatments.md",
+      "origin_sha256": "7cbd375e8eebb76666c20e779ed8e48262912595b3d29765d6660769c8b447f7",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What medicines might I take",
+          "What are the different ways to take insulin?",
+          "Needle and syringe",
+          "Pen",
+          "Pump"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W08",
+      "title": "Healthy Living with Diabetes",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+      "text": "## Choose healthy foods and drinks\nThere is no right or wrong way to choose healthy foods and drinks that may help manage your diabetes. Healthy meal plans for people who have diabetes may include\n\n- dairy or plant-based dairy products\n- fruits\n- nonstarchy vegetables\n- protein foods\n- whole grains\n\nTry to choose foods that include nutrients such as vitamins, calcium, fiber, and healthy fats. Also try to choose drinks with little or no added sugar, such as tap or bottled water, low-fat or non-fat milk, and unsweetened tea, coffee, or sparkling water.\n\nTry to plan meals and snacks that have fewer\n\n- foods high in saturated fat\n- foods high in sodium, a mineral found in salt\n- sugary foods, such as cookies and cakes, and sweet drinks, such as soda, juice, flavored coffee, and sports drinks\n\nYour body turns carbohydrates, or c\n\n## Plan how much to eat or drink\nYou may worry that having diabetes means giving up foods and drinks you enjoy. The good news is you can still have your favorite foods and drinks, but you might need to have them in smaller portions or enjoy them less often.\n\nFor people who have diabetes, carb counting and the plate method are two common ways to plan how much to eat or drink. Talk with your health care professional or health care team to find a method that works for you.",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W08_healthy-living-with-diabetes.md",
+      "origin_sha256": "3a657def44b8779f0702382454576fa09f5786fd036521ab7802d40394dd5c78",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "Choose healthy foods and drinks",
+          "Plan how much"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W09",
+      "title": "Diabetes, Heart Disease, & Stroke",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/heart-disease-stroke",
+      "text": "## What is the link between diabetes, heart disease, and stroke?\nHigh blood glucose from diabetes can damage your blood vessels and the nerves that control your heart and blood vessels. Over time, this damage can lead to heart disease.[1]\n\nPeople with diabetes tend to develop heart disease at a younger age than people without diabetes. Adults with diabetes are nearly twice as likely to have heart disease or stroke as adults without diabetes.[2,3]\n\nThe good news is that the steps you take to manage your diabetes also help lower your chances of having heart disease or stroke.\n\n## High blood pressure\nIf you have high blood pressure, your heart works harder to pump blood. High blood pressure can strain your heart, damage blood vessels, and increase your risk of heart attack, stroke, and eye or kidney problems. Have your blood pressure checked regularly and work with your doctor to control or lower high blood pressure.",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W09_heart-disease-stroke.md",
+      "origin_sha256": "1c6dde4d6531ddeec03d435b4ef7ef483fef92ce0728e1c63326ce2ca8237d5b",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What is the link between diabetes",
+          "High blood pressure"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W10",
+      "title": "Diabetic Neuropathy",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/nerve-damage-diabetic-neuropathies",
+      "text": "## What Is Diabetic Neuropathy?\nDiabetic neuropathy is nerve damage that is caused by diabetes. Over time, high blood glucose levels, also called blood sugar, and high levels of fats, such as triglycerides, in the blood from diabetes can damage your nerves. Symptoms depend on which type of diabetic neuropathy you have.\n\n## Peripheral Neuropathy\nPeripheral neuropathy is a type of nerve damage that typically affects the feet and legs and sometimes affects the hands and arms. This type of neuropathy is very common. About one-third to one-half of people with diabetes have peripheral neuropathy.",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W10_nerve-damage-diabetic-neuropathies.md",
+      "origin_sha256": "6ae916af6d567abbe824dda0c0212706cf9256d5a05c00721c53faacee504e79",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "Peripheral Neuropathy",
+          "What Is Diabetic Neuropathy?"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W11",
+      "title": "Diabetes & Foot Problems",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems",
+      "text": "## How can diabetes affect my feet?\nOver time, diabetes may cause nerve damage, also called diabetic neuropathy, that can cause tingling and pain, and can make you lose feeling in your feet. When you lose feeling in your feet, you may not feel a pebble inside your sock or a blister on your foot, which can lead to cuts and sores. Cuts and sores can become infected.\n\nDiabetes also can lower the amount of blood flow in your feet. Not having enough blood flowing to your legs and feet can make it hard for a sore or an infection to heal. Sometimes, a bad infection never heals. The infection might lead to gangrene.\n\nGangrene and foot ulcers that do not get better with treatment can lead to an amputation of your toe, foot, or part of your leg.\nA surgeon may perform an amputation to prevent a bad infection from spreading to the rest \n\n## Check your feet every day\nYou may have foot problems, but feel no pain in your feet. Checking your feet each day will help you spot problems early before they get worse. A good way to remember is to check your feet each evening when you take off your shoes. Also check between your toes. If you have trouble bending over to see your feet, try using a mirror to see them, or ask someone else to look at your feet.\n\nLook for problems such as\n\n- cuts, sores, or red spots\n- swelling or fluid-filled blisters\n- ingrown toenails, in which the edge of your nail grows into your skin\n- corns or calluses, which are spots of rough skin caused by too much rubbing or pressure on the same spot\n- plantar warts, which are flesh-colored growths on the bottom of the feet\n- athlete’s foot\n- warm spots\n\nIf you have certain foot problems th",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W11_foot-problems.md",
+      "origin_sha256": "09d5b9ef02ae4575239f21db211c2ab0c677fdd60d1ca5a47b0cf3a609af3f94",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "How can diabetes affect my feet?",
+          "Check your feet every day"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W12",
+      "title": "Diabetes, Gum Disease, & Other Dental Problems",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/gum-disease-dental-problems",
+      "text": "## How can diabetes affect my mouth?\nDiabetes can affect your mouth by changing your saliva—the fluid that keeps your mouth wet. Saliva helps prevent tooth decay by washing away pieces of food, preventing bacteria from growing, and fighting the acids produced by bacteria. Saliva also has minerals that help protect tissues in your mouth and fight tooth decay.\n\nDiabetes and some medicines used to treat diabetes can cause the salivary glands in your mouth to make less saliva. When less saliva flows, the risk for dental cavities, gum disease, and other mouth problems increases.\n\nDiabetes can also increase the amount of glucose in your saliva. Diabetes occurs when your blood glucose level, also called blood sugar, is too high. High levels of glucose in your blood can also cause glucose to build up in your saliva. This glucose can \n\n## How can I keep my mouth healthy?\nKeep your mouth healthy (PDF, 242.78 KB)  by taking these steps\n\n- Keep your blood glucose numbers within your target range. Your doctor can help set your target and explain what to do if your numbers are too high or too low.\n- Consume healthy meals and beverages and follow the meal plan you and your doctor or registered dietitian have worked out.\n- Visit your dentist regularly. Ask your dentist how to take care of your teeth at home, including the cleaning tools and products you should use. Your dentist can recommend a cleaning routine tailored to your needs.\n\nTaking good care of your teeth is not always easy. Challenges can include finding a dentist nearby who can help you develop a dental routine that works for you and being able to afford dental care and related products. If you are wo",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W12_gum-disease-dental-problems.md",
+      "origin_sha256": "7d5fcb727204a6945ecd11257447dca19d9610d4b0222ea634bb27075cfb1818",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "How can diabetes affect my mouth?",
+          "How can I keep my mouth healthy?"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W13",
+      "title": "Low Blood Glucose (Hypoglycemia)",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia",
+      "text": "## What is low blood glucose?\nLow blood glucose, also called low blood sugar or hypoglycemia, occurs when the level of glucose in your blood drops below what is healthy for you. For many people with diabetes, this means a blood glucose reading lower than 70 milligrams per deciliter (mg/dL).[1] Your number might be different, so check with your doctor or health care team to find out what blood glucose level is low for you.\n\n## Who is more likely to develop low blood glucose?\nYou are more likely to develop low blood glucose if you[4]\n\n- have type 1 diabetes\n- take insulin or some other diabetes medicines\n- are age 65 or older[5]\n- had low blood glucose before\n- have other health problems, such as kidney disease, heart disease, or cognitive impairment",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W13_low-blood-glucose-hypoglycemia.md",
+      "origin_sha256": "5cfc0b0df6aa4075d61dae0da931177f10a28c12d145d7d42bbb014150d77b42",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What is low blood glucose?",
+          "Who is more likely"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W14",
+      "title": "Diabetic Kidney Disease",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease",
+      "text": "## What is diabetic kidney disease?\nDiabetic kidney disease is a type of kidney disease caused by diabetes.\n\nDiabetes is the leading cause of kidney disease. About 1 out of 3 adults with diabetes has kidney disease.[1]\n\nThe main job of the kidneys is to filter wastes and extra water out of your blood to make urine. Your kidneys also help control blood pressure and make hormones that your body needs to stay healthy.\n\nYour kidneys are located in the middle of your back, just below your rib cage.\n\nWhen your kidneys are damaged, they can’t filter blood like they should, which can cause wastes to build up in your body. Kidney damage can also cause other health problems.\n\nKidney damage caused by diabetes usually occurs slowly, over many years. You can take steps to protect your kidneys and to prevent or delay kidney damage.\n\nWatch\n\n## How can I tell if I have diabetic kidney disease?\nMost people with diabetic kidney disease do not have symptoms. The only way to know if you have diabetic kidney disease is to get your kidneys checked.\n\nHealth care professionals use blood and urine tests to check for diabetic kidney disease. Your health care professional will check your urine for albumin and will also do a blood test to see how well your kidneys are filtering your blood.\n\nYou should get tested every year for kidney disease if you\n\n- have type 2 diabetes\n- have had type 1 diabetes for more than 5 years\n\nHealth care professionals use blood and urine tests to check for kidney disease.",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W14_diabetic-kidney-disease.md",
+      "origin_sha256": "46c5498e8dbd1d20f2ad00c7498cd6c4251369848c1eafd7ad5d2bf4259ec5e8",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What is diabetic kidney disease?",
+          "How can I tell"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    },
+    {
+      "id": "W15",
+      "title": "Diabetic Eye Disease",
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+      "text": "## What is diabetic eye disease?\nDiabetic eye disease is a group of eye problems that can affect people with diabetes. These conditions include diabetic retinopathy, diabetic macular edema, cataracts, and glaucoma.\n\nOver time, diabetes can cause damage to your eyes that can lead to poor vision or even blindness. But you can take steps to prevent diabetic eye disease, or keep it from getting worse, by taking care of your diabetes.\n\nThe best ways to manage your diabetes and keep your eyes healthy are to\n\n- manage your blood glucose, blood pressure, and cholesterol, sometimes called the diabetes ABCs\n- If you smoke, get help to quit smoking\n- have a dilated eye exam once a year\n\nPhoto courtesy of the National Eye Institute, NIH.\n\nYour eyes may seem fine, but having a full, dilated eye exam is the only way to know for sure.\n\n\n\n## What are the symptoms of diabetic eye disease?\nOften there are no early symptoms of diabetic eye disease. You may have no pain and no change in your vision as damage begins to grow inside your eyes, particularly with diabetic retinopathy.\n\nWhen symptoms do occur, they may include\n\n- blurry or wavy vision\n- frequently changing vision—sometimes from day to day\n- dark areas or vision loss\n- poor color vision\n- spots or dark strings (also called floaters)\n- flashes of light\n\nTalk with your eye doctor if you have any of these symptoms.",
+      "origin_file": "doc/配套数据/公共知识库资料_20261027/04_科普Markdown/W15_diabetic-eye-disease.md",
+      "origin_sha256": "5d7f06eb61f7c74bb30d0d8689b1391508dc8c7b527a6261d7906b62e3136971",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What is diabetic eye disease?",
+          "What are the symptoms"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      },
+      "status": "evaluation_only_not_published",
+      "medical_review_status": "pending"
+    }
+  ]
+}

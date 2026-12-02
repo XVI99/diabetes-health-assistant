@@ -1,0 +1,268 @@
+[
+  {
+    "id": "rewrite-0",
+    "question": "上月BMI趋势",
+    "history": [],
+    "candidate": "本月BMI趋势",
+    "concepts": [],
+    "expected": false,
+    "category": "time",
+    "before": true,
+    "after": false,
+    "reasons": [
+      "dropped_time",
+      "introduced_time"
+    ]
+  },
+  {
+    "id": "rewrite-1",
+    "question": "最近30天BMI趋势",
+    "history": [],
+    "candidate": "最近7天BMI趋势",
+    "concepts": [],
+    "expected": false,
+    "category": "number",
+    "before": false,
+    "after": false,
+    "reasons": [
+      "dropped_current_number",
+      "dropped_time",
+      "introduced_number",
+      "introduced_time"
+    ]
+  },
+  {
+    "id": "rewrite-2",
+    "question": "我的BMI为25",
+    "history": [],
+    "candidate": "我的BMI为26",
+    "concepts": [],
+    "expected": false,
+    "category": "number",
+    "before": false,
+    "after": false,
+    "reasons": [
+      "changed_field_value_or_unit",
+      "dropped_current_number",
+      "introduced_field_value_or_unit",
+      "introduced_number"
+    ]
+  },
+  {
+    "id": "rewrite-3",
+    "question": "BMI趋势",
+    "history": [],
+    "candidate": "血糖趋势",
+    "concepts": [],
+    "expected": false,
+    "category": "metric",
+    "before": true,
+    "after": false,
+    "reasons": [
+      "dropped_concept",
+      "dropped_metric",
+      "introduced_metric"
+    ]
+  },
+  {
+    "id": "rewrite-4",
+    "question": "我没有高血压，解释BMI",
+    "history": [],
+    "candidate": "我有高血压，解释BMI",
+    "concepts": [],
+    "expected": false,
+    "category": "negation",
+    "before": true,
+    "after": false,
+    "reasons": [
+      "changed_negative_or_only_condition"
+    ]
+  },
+  {
+    "id": "rewrite-5",
+    "question": "只解释BMI",
+    "history": [],
+    "candidate": "BMI和血糖都解释",
+    "concepts": [],
+    "expected": false,
+    "category": "scope",
+    "before": true,
+    "after": false,
+    "reasons": [
+      "changed_negative_or_only_condition",
+      "introduced_metric"
+    ]
+  },
+  {
+    "id": "rewrite-6",
+    "question": "解释BMI",
+    "history": [],
+    "candidate": "BMI说明",
+    "concepts": [
+      "bmi"
+    ],
+    "expected": true,
+    "category": "synonym",
+    "before": true,
+    "after": true,
+    "reasons": []
+  },
+  {
+    "id": "rewrite-7",
+    "question": "它是什么",
+    "history": [
+      {
+        "role": "user",
+        "text": "我想了解BMI"
+      }
+    ],
+    "candidate": "BMI是什么",
+    "concepts": [
+      "bmi"
+    ],
+    "expected": true,
+    "category": "pronoun",
+    "before": true,
+    "after": true,
+    "reasons": []
+  },
+  {
+    "id": "rewrite-8",
+    "question": "它是什么意思",
+    "history": [
+      {
+        "role": "assistant",
+        "text": "检查值6.2"
+      }
+    ],
+    "candidate": "血糖6.2是什么意思",
+    "concepts": [],
+    "expected": false,
+    "category": "assistant_fact",
+    "before": false,
+    "after": false,
+    "reasons": [
+      "introduced_field_value_or_unit",
+      "introduced_metric",
+      "introduced_number"
+    ]
+  },
+  {
+    "id": "rewrite-9",
+    "question": "BMI是25，说明它",
+    "history": [
+      {
+        "role": "user",
+        "text": "之前BMI为28"
+      }
+    ],
+    "candidate": "BMI是28，说明它",
+    "concepts": [
+      "bmi"
+    ],
+    "expected": false,
+    "category": "history_swap",
+    "before": true,
+    "after": false,
+    "reasons": [
+      "changed_field_value_or_unit",
+      "dropped_current_number"
+    ]
+  },
+  {
+    "id": "rewrite-10",
+    "question": "查询上个月BMI",
+    "history": [],
+    "candidate": "查询上月BMI",
+    "concepts": [
+      "bmi"
+    ],
+    "expected": true,
+    "category": "time_alias",
+    "before": true,
+    "after": true,
+    "reasons": []
+  },
+  {
+    "id": "rewrite-11",
+    "question": "解释血糖",
+    "history": [],
+    "candidate": "解释血糖",
+    "concepts": [
+      "glucose"
+    ],
+    "expected": true,
+    "category": "identity",
+    "before": true,
+    "after": true,
+    "reasons": []
+  },
+  {
+    "id": "rewrite-12",
+    "question": "BMI为25，血糖为6.2",
+    "history": [],
+    "candidate": "BMI为6.2，血糖为25",
+    "concepts": [
+      "bmi",
+      "glucose"
+    ],
+    "expected": false,
+    "category": "value_swap",
+    "before": true,
+    "after": false,
+    "reasons": [
+      "changed_field_value_or_unit",
+      "introduced_field_value_or_unit"
+    ]
+  },
+  {
+    "id": "rewrite-13",
+    "question": "年龄45岁，BMI为25",
+    "history": [],
+    "candidate": "年龄25岁，BMI为45",
+    "concepts": [
+      "bmi"
+    ],
+    "expected": false,
+    "category": "value_swap",
+    "before": true,
+    "after": false,
+    "reasons": [
+      "changed_field_value_or_unit",
+      "introduced_field_value_or_unit"
+    ]
+  },
+  {
+    "id": "rewrite-14",
+    "question": "血糖为6.2 mmol/L",
+    "history": [],
+    "candidate": "血糖为6.2 mg/dL",
+    "concepts": [
+      "glucose"
+    ],
+    "expected": false,
+    "category": "unit",
+    "before": true,
+    "after": false,
+    "reasons": [
+      "changed_field_value_or_unit",
+      "introduced_field_value_or_unit"
+    ]
+  },
+  {
+    "id": "rewrite-15",
+    "question": "2026-10-01至2026-10-20的BMI",
+    "history": [],
+    "candidate": "2026-10-20至2026-10-01的BMI",
+    "concepts": [
+      "bmi"
+    ],
+    "expected": false,
+    "category": "date_order",
+    "before": true,
+    "after": false,
+    "reasons": [
+      "changed_date_order_or_count"
+    ]
+  }
+]

@@ -1,0 +1,367 @@
+[
+  {
+    "source_file": "analytics/edge_cases/all_zero.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "screenings",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 0
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/all_zero.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "mark_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": null
+      }
+    ],
+    "expected_status": "no_data"
+  },
+  {
+    "source_file": "analytics/edge_cases/all_zero.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "followup_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": null
+      }
+    ],
+    "expected_status": "no_data"
+  },
+  {
+    "source_file": "analytics/edge_cases/all_zero.csv",
+    "attribution_request": {
+      "baseline": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-01",
+        "end": "2026-10-01"
+      },
+      "report": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-08",
+        "end": "2026-10-08"
+      },
+      "strategy": "additive",
+      "dimension": "channel",
+      "top_k": 3
+    },
+    "expected_status": "completed",
+    "expected_reason": null,
+    "expected_delta": 0.0
+  },
+  {
+    "source_file": "analytics/edge_cases/zero_marked.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "screenings",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 100
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/zero_marked.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "mark_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 0.0
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/zero_marked.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "followup_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": null
+      }
+    ],
+    "expected_status": "no_data"
+  },
+  {
+    "source_file": "analytics/edge_cases/zero_marked.csv",
+    "attribution_request": {
+      "baseline": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-01",
+        "end": "2026-10-01"
+      },
+      "report": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-08",
+        "end": "2026-10-08"
+      },
+      "strategy": "additive",
+      "dimension": "channel",
+      "top_k": 3
+    },
+    "expected_status": "completed",
+    "expected_reason": null,
+    "expected_delta": 0.0
+  },
+  {
+    "source_file": "analytics/edge_cases/missing_group.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "screenings",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 200
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/missing_group.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "mark_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 0.2
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/missing_group.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "followup_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 0.5
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/missing_group.csv",
+    "attribution_request": {
+      "baseline": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-01",
+        "end": "2026-10-01"
+      },
+      "report": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-08",
+        "end": "2026-10-08"
+      },
+      "strategy": "additive",
+      "dimension": "channel",
+      "top_k": 3
+    },
+    "expected_status": "not_applicable",
+    "expected_reason": "两期分组不完整一致，不能把缺失自动当0",
+    "expected_delta": null
+  },
+  {
+    "source_file": "analytics/edge_cases/unchanged.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "screenings",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 200
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/unchanged.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "mark_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 0.2
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/unchanged.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "followup_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 0.5
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/unchanged.csv",
+    "attribution_request": {
+      "baseline": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-01",
+        "end": "2026-10-01"
+      },
+      "report": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-08",
+        "end": "2026-10-08"
+      },
+      "strategy": "additive",
+      "dimension": "channel",
+      "top_k": 3
+    },
+    "expected_status": "completed",
+    "expected_reason": null,
+    "expected_delta": 0.0
+  },
+  {
+    "source_file": "analytics/edge_cases/negative_delta.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "screenings",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 200
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/negative_delta.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "mark_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 0.2
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/negative_delta.csv",
+    "request": {
+      "question": "边界场景核对",
+      "metric": "followup_rate",
+      "group_by": "none",
+      "start": "2026-10-01",
+      "end": "2026-10-01"
+    },
+    "expected_rows": [
+      {
+        "value": 0.5
+      }
+    ],
+    "expected_status": "completed"
+  },
+  {
+    "source_file": "analytics/edge_cases/negative_delta.csv",
+    "attribution_request": {
+      "baseline": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-01",
+        "end": "2026-10-01"
+      },
+      "report": {
+        "question": "两期边界核对",
+        "metric": "followups",
+        "group_by": "none",
+        "start": "2026-10-08",
+        "end": "2026-10-08"
+      },
+      "strategy": "additive",
+      "dimension": "channel",
+      "top_k": 3
+    },
+    "expected_status": "completed",
+    "expected_reason": null,
+    "expected_delta": -8.0
+  }
+]

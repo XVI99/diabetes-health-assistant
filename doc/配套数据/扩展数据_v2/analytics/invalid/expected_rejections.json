@@ -1,0 +1,26 @@
+[
+  {
+    "file": "analytics/invalid/duplicate_grain.csv",
+    "data_as_of": "2026-10-21",
+    "expected_rejected": true,
+    "expected_reason": "同一日期、渠道、年龄组出现重复行，不能直接相加"
+  },
+  {
+    "file": "analytics/invalid/followups_exceed_marked.csv",
+    "data_as_of": "2026-10-21",
+    "expected_rejected": true,
+    "expected_reason": "队列随访、标记与筛查人次关系不成立"
+  },
+  {
+    "file": "analytics/invalid/negative_count.csv",
+    "data_as_of": "2026-10-21",
+    "expected_rejected": true,
+    "expected_reason": "人次必须是0至10亿的整数"
+  },
+  {
+    "file": "analytics/invalid/future_day.csv",
+    "data_as_of": "2026-10-21",
+    "expected_rejected": true,
+    "expected_reason": "日期非法或晚于统一统计截止日"
+  }
+]

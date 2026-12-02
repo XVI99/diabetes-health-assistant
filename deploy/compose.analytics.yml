@@ -1,0 +1,58 @@
+name: diabetes-learn-analytics
+
+services:
+  mysql:
+    image: mysql:8.4.13
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ANALYTICS_MYSQL_ROOT_PASSWORD:?set private env}
+      MYSQL_DATABASE: diabetes_analytics
+      MYSQL_USER: analytics_writer
+      MYSQL_PASSWORD: ${ANALYTICS_MYSQL_WRITE_PASSWORD:?set private env}
+    command: ["--innodb-buffer-pool-size=134217728", "--mysqlx=OFF", "--performance-schema=OFF", "--max-connections=30"]
+    ports: ["127.0.0.1:13306:3306"]
+    volumes: ["./runtime/analytics/mysql:/var/lib/mysql"]
+    mem_limit: 640m
+    restart: unless-stopped
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.23
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"
+      ES_JAVA_OPTS: "-Xms384m -Xmx384m"
+    ports: ["127.0.0.1:19200:9200"]
+    volumes: ["./runtime/analytics/elasticsearch:/usr/share/elasticsearch/data"]
+    mem_limit: 1g
+    restart: unless-stopped
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.19.23
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+      SERVER_NAME: diabetes-analytics
+      TELEMETRY_ENABLED: "false"
+      NODE_OPTIONS: "--max-old-space-size=512"
+    ports: ["127.0.0.1:15601:5601"]
+    volumes: ["./runtime/analytics/kibana:/usr/share/kibana/data"]
+    depends_on: [elasticsearch]
+    mem_limit: 1g
+    restart: unless-stopped
+
+  tei-base:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9
+    command: ["--model-id", "/data/bge-base-zh-v1.5", "--pooling", "cls", "--port", "80", "--dtype", "float32", "--max-batch-tokens", "1024", "--max-client-batch-size", "8", "--max-concurrent-requests", "8", "--tokenization-workers", "2"]
+    environment: {OMP_NUM_THREADS: "2", MKL_NUM_THREADS: "2", RAYON_NUM_THREADS: "2"}
+    ports: ["127.0.0.1:18081:80"]
+    volumes: ["../artifacts/models/bge-base-zh-v1.5:/data/bge-base-zh-v1.5:ro"]
+    mem_limit: 1g
+    restart: unless-stopped
+
+  tei-large:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.9
+    command: ["--model-id", "/data/bge-large-zh-v1.5", "--pooling", "cls", "--port", "80", "--dtype", "float32", "--max-batch-tokens", "512", "--max-client-batch-size", "8", "--max-concurrent-requests", "8", "--tokenization-workers", "2"]
+    environment: {OMP_NUM_THREADS: "2", MKL_NUM_THREADS: "2", RAYON_NUM_THREADS: "2"}
+    ports: ["127.0.0.1:18082:80"]
+    volumes: ["../artifacts/models/bge-large-zh-v1.5:/data/bge-large-zh-v1.5:ro"]
+    mem_limit: 2g
+    restart: unless-stopped

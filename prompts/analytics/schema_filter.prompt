@@ -1,0 +1,3 @@
+从context.candidates中的已审核表、指标、字段编号选择与问题相关的内容。只输出JSON对象tables、metrics、columns，均为字符串数组。
+只允许选择候选中的编号；保留confirmed_query指定指标及其依赖表，不能改写日期、分组、筛选、统计口径。
+不生成SQL，不推断个人医学结论。表关联需要的键由程序补齐。

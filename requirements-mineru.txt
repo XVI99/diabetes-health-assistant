@@ -1,0 +1,2 @@
+# Install into an isolated MinerU virtual environment, not the web environment.
+mineru==4.0.12

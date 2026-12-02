@@ -1,0 +1,440 @@
+[
+  {
+    "id": "depth-001",
+    "question": "糖尿病的一型和二型在胰岛素方面有何区别？",
+    "relevant_source_ids": [
+      "W01"
+    ],
+    "group_id": "types",
+    "split": "dev",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W01": [
+        "What are the different types of diabetes?",
+        "Type 1 diabetes",
+        "Type 2 diabetes"
+      ]
+    },
+    "original_question": "糖尿病的一型和二型在胰岛素方面有何区别？",
+    "english_question": "How do type 1 and type 2 diabetes differ in relation to insulin?",
+    "originally_english": false,
+    "meaning_check": "Compare insulin production and use in the two types; no additional personal facts."
+  },
+  {
+    "id": "depth-002",
+    "question": "What are common symptoms and causes of type 2 diabetes?",
+    "relevant_source_ids": [
+      "W02"
+    ],
+    "group_id": "symptoms",
+    "split": "dev",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W02": [
+        "What are the symptoms of diabetes?",
+        "What causes type 2 diabetes?"
+      ]
+    },
+    "original_question": "What are common symptoms and causes of type 2 diabetes?",
+    "english_question": "What are common symptoms and causes of type 2 diabetes?",
+    "originally_english": true,
+    "meaning_check": "Original English question retained verbatim."
+  },
+  {
+    "id": "depth-003",
+    "question": "哪些人群更容易出现二型糖尿病，体重与风险有什么关系？",
+    "relevant_source_ids": [
+      "W03"
+    ],
+    "group_id": "risk",
+    "split": "dev",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W03": [
+        "What are the risk factors for type 2 diabetes?",
+        "Body mass index"
+      ]
+    },
+    "original_question": "哪些人群更容易出现二型糖尿病，体重与风险有什么关系？",
+    "english_question": "Who is more likely to develop type 2 diabetes, and how is body weight related to the risk?",
+    "originally_english": false,
+    "meaning_check": "Retain population risk and its relationship to weight."
+  },
+  {
+    "id": "depth-004",
+    "question": "得知自己处于糖尿病前期后，应去哪里找降低发病机会的资料？",
+    "relevant_source_ids": [
+      "W04"
+    ],
+    "group_id": "prevention",
+    "split": "dev",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W04": [
+        "How can I lower my chances",
+        "What should I do if"
+      ]
+    },
+    "original_question": "得知自己处于糖尿病前期后，应去哪里找降低发病机会的资料？",
+    "english_question": "After learning that I have prediabetes, where can I find information on lowering my chances of developing diabetes?",
+    "originally_english": false,
+    "meaning_check": "Retain information-seeking after prediabetes; do not assert a diagnosis for a real person."
+  },
+  {
+    "id": "depth-005",
+    "question": "空腹血糖检查与糖化血红蛋白反映的时间范围有什么不同？",
+    "relevant_source_ids": [
+      "W05"
+    ],
+    "group_id": "diagnosis",
+    "split": "dev",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W05": [
+        "Fasting plasma glucose test",
+        "A1C test"
+      ]
+    },
+    "original_question": "空腹血糖检查与糖化血红蛋白反映的时间范围有什么不同？",
+    "english_question": "How do the time periods reflected by fasting blood glucose and A1C tests differ?",
+    "originally_english": false,
+    "meaning_check": "Retain the comparison of time periods, without adding numerical thresholds."
+  },
+  {
+    "id": "depth-006",
+    "question": "糖尿病日常管理中ABCs具体指哪些项目？",
+    "relevant_source_ids": [
+      "W06"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W06": [
+        "What are the diabetes ABCs?",
+        "A is for",
+        "B is for",
+        "C is for",
+        "S is for"
+      ]
+    },
+    "original_question": "糖尿病日常管理中ABCs具体指哪些项目？",
+    "english_question": "What do the ABCs refer to in everyday diabetes management?",
+    "originally_english": false,
+    "meaning_check": "Retain the meaning of ABCs in management."
+  },
+  {
+    "id": "depth-007",
+    "question": "除了普通注射器，胰岛素还有哪些给药装置？",
+    "relevant_source_ids": [
+      "W07"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W07": [
+        "What medicines might I take",
+        "What are the different ways to take insulin?",
+        "Needle and syringe",
+        "Pen",
+        "Pump"
+      ]
+    },
+    "original_question": "除了普通注射器，胰岛素还有哪些给药装置？",
+    "english_question": "Besides a conventional syringe, what other devices can be used to deliver insulin?",
+    "originally_english": false,
+    "meaning_check": "Retain the request for delivery devices other than ordinary syringes."
+  },
+  {
+    "id": "depth-008",
+    "question": "如何规划糖尿病饮食里的食物选择与分量？",
+    "relevant_source_ids": [
+      "W08"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W08": [
+        "Choose healthy foods and drinks",
+        "Plan how much"
+      ]
+    },
+    "original_question": "如何规划糖尿病饮食里的食物选择与分量？",
+    "english_question": "How can someone plan food choices and portion sizes when managing diabetes?",
+    "originally_english": false,
+    "meaning_check": "Retain food selection and amount, without adding a diet prescription."
+  },
+  {
+    "id": "depth-009",
+    "question": "长期高血糖为什么与心脏和血管问题有关？",
+    "relevant_source_ids": [
+      "W09"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W09": [
+        "What is the link between diabetes",
+        "High blood pressure"
+      ]
+    },
+    "original_question": "长期高血糖为什么与心脏和血管问题有关？",
+    "english_question": "Why is long-term high blood glucose related to heart and blood vessel problems?",
+    "originally_english": false,
+    "meaning_check": "Retain the relationship between persistent high glucose and cardiovascular problems."
+  },
+  {
+    "id": "depth-010",
+    "question": "What is peripheral neuropathy and which body parts can it affect?",
+    "relevant_source_ids": [
+      "W10"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W10": [
+        "Peripheral Neuropathy",
+        "What Is Diabetic Neuropathy?"
+      ]
+    },
+    "original_question": "What is peripheral neuropathy and which body parts can it affect?",
+    "english_question": "What is peripheral neuropathy and which body parts can it affect?",
+    "originally_english": true,
+    "meaning_check": "Original English question retained verbatim."
+  },
+  {
+    "id": "depth-011",
+    "question": "脚部感觉减弱的人为什么需要每天查看双脚？",
+    "relevant_source_ids": [
+      "W11"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W11": [
+        "How can diabetes affect my feet?",
+        "Check your feet every day"
+      ]
+    },
+    "original_question": "脚部感觉减弱的人为什么需要每天查看双脚？",
+    "english_question": "Why should people with reduced sensation in their feet check their feet every day?",
+    "originally_english": false,
+    "meaning_check": "Retain reduced sensation and daily foot inspection."
+  },
+  {
+    "id": "depth-012",
+    "question": "糖尿病怎样影响口腔，平时如何维护牙齿和牙龈？",
+    "relevant_source_ids": [
+      "W12"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W12": [
+        "How can diabetes affect my mouth?",
+        "How can I keep my mouth healthy?"
+      ]
+    },
+    "original_question": "糖尿病怎样影响口腔，平时如何维护牙齿和牙龈？",
+    "english_question": "How can diabetes affect the mouth, and how can teeth and gums be cared for in daily life?",
+    "originally_english": false,
+    "meaning_check": "Retain oral effects plus routine tooth and gum care."
+  },
+  {
+    "id": "depth-013",
+    "question": "低血糖是什么意思，哪些服药人群更容易发生？",
+    "relevant_source_ids": [
+      "W13"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W13": [
+        "What is low blood glucose?",
+        "Who is more likely"
+      ]
+    },
+    "original_question": "低血糖是什么意思，哪些服药人群更容易发生？",
+    "english_question": "What does low blood glucose mean, and which people taking medicines are more likely to experience it?",
+    "originally_english": false,
+    "meaning_check": "Retain definition and medication-related susceptible groups, without adding a drug or dose."
+  },
+  {
+    "id": "depth-014",
+    "question": "How can a clinician check whether diabetes has affected the kidneys?",
+    "relevant_source_ids": [
+      "W14"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W14": [
+        "What is diabetic kidney disease?",
+        "How can I tell"
+      ]
+    },
+    "original_question": "How can a clinician check whether diabetes has affected the kidneys?",
+    "english_question": "How can a clinician check whether diabetes has affected the kidneys?",
+    "originally_english": true,
+    "meaning_check": "Original English question retained verbatim."
+  },
+  {
+    "id": "depth-015",
+    "question": "糖尿病眼病包括哪些情况，早期一定有明显症状吗？",
+    "relevant_source_ids": [
+      "W15"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W15": [
+        "What is diabetic eye disease?",
+        "What are the symptoms"
+      ]
+    },
+    "original_question": "糖尿病眼病包括哪些情况，早期一定有明显症状吗？",
+    "english_question": "What conditions are included in diabetic eye disease, and are early symptoms always obvious?",
+    "originally_english": false,
+    "meaning_check": "Retain disease types and whether early symptoms must be noticeable."
+  },
+  {
+    "id": "depth-016",
+    "question": "请分别寻找肾脏损伤检查和糖尿病眼病表现的资料。",
+    "relevant_source_ids": [
+      "W14",
+      "W15"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W14": [
+        "What is diabetic kidney disease?",
+        "How can I tell"
+      ],
+      "W15": [
+        "What is diabetic eye disease?",
+        "What are the symptoms"
+      ]
+    },
+    "original_question": "请分别寻找肾脏损伤检查和糖尿病眼病表现的资料。",
+    "english_question": "Find information separately on tests for kidney damage and on the signs of diabetic eye disease.",
+    "originally_english": false,
+    "meaning_check": "Preserve both requested topics and both original gold sources."
+  },
+  {
+    "id": "depth-017",
+    "question": "想同时了解周围神经损伤与足部日常检查，需要哪些资料？",
+    "relevant_source_ids": [
+      "W10",
+      "W11"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W10": [
+        "Peripheral Neuropathy",
+        "What Is Diabetic Neuropathy?"
+      ],
+      "W11": [
+        "How can diabetes affect my feet?",
+        "Check your feet every day"
+      ]
+    },
+    "original_question": "想同时了解周围神经损伤与足部日常检查，需要哪些资料？",
+    "english_question": "What information is needed to understand both peripheral nerve damage and daily foot checks?",
+    "originally_english": false,
+    "meaning_check": "Preserve the two topics rather than replacing one with the other."
+  },
+  {
+    "id": "depth-018",
+    "question": "我想了解ABCs管理目标和健康食物选择，请给两个方面的依据。",
+    "relevant_source_ids": [
+      "W06",
+      "W08"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W06": [
+        "What are the diabetes ABCs?",
+        "A is for",
+        "B is for",
+        "C is for",
+        "S is for"
+      ],
+      "W08": [
+        "Choose healthy foods and drinks",
+        "Plan how much"
+      ]
+    },
+    "original_question": "我想了解ABCs管理目标和健康食物选择，请给两个方面的依据。",
+    "english_question": "I want to understand both ABCs management goals and healthy food choices. Please provide evidence for both aspects.",
+    "originally_english": false,
+    "meaning_check": "Preserve management targets and food choices, with two sources."
+  },
+  {
+    "id": "depth-019",
+    "question": "查找胰岛素给药方式，以及低血糖易发生人群这两方面的资料。",
+    "relevant_source_ids": [
+      "W07",
+      "W13"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W07": [
+        "What medicines might I take",
+        "What are the different ways to take insulin?",
+        "Needle and syringe",
+        "Pen",
+        "Pump"
+      ],
+      "W13": [
+        "What is low blood glucose?",
+        "Who is more likely"
+      ]
+    },
+    "original_question": "查找胰岛素给药方式，以及低血糖易发生人群这两方面的资料。",
+    "english_question": "Find information on insulin delivery methods and on people who are more likely to have low blood glucose.",
+    "originally_english": false,
+    "meaning_check": "Preserve delivery methods plus low-glucose susceptibility."
+  },
+  {
+    "id": "depth-020",
+    "question": "分别说明足部每日检查和口腔牙齿维护应查看哪些资料。",
+    "relevant_source_ids": [
+      "W11",
+      "W12"
+    ],
+    "group_id": "heldout-management-complications",
+    "split": "test",
+    "label_status": "author_source_grounded_pending_independent_review",
+    "supporting_headings": {
+      "W11": [
+        "How can diabetes affect my feet?",
+        "Check your feet every day"
+      ],
+      "W12": [
+        "How can diabetes affect my mouth?",
+        "How can I keep my mouth healthy?"
+      ]
+    },
+    "original_question": "分别说明足部每日检查和口腔牙齿维护应查看哪些资料。",
+    "english_question": "What information should be consulted for daily foot checks and for oral and dental care, respectively?",
+    "originally_english": false,
+    "meaning_check": "Preserve both daily foot inspection and oral/dental maintenance."
+  }
+]

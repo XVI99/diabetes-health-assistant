@@ -1,0 +1,128 @@
+# 已审核健康仓库元数据；修改后运行 build_metadata.py 重建发布。
+version: 1
+tables:
+- name: wh_date
+  role: dimension
+  description: 筛查队列日期维度
+  columns:
+  - name: day
+    description: 筛查队列日期
+    aliases:
+    - 日期
+    - 每日
+    sync: false
+- name: wh_channel
+  role: dimension
+  description: 筛查渠道维度
+  columns:
+  - name: channel
+    description: 筛查来源渠道
+    aliases:
+    - 渠道
+    - 社区卫生服务
+    sync: true
+- name: wh_age_band
+  role: dimension
+  description: 年龄组维度
+  columns:
+  - name: age_band
+    description: 审核后的年龄分组
+    aliases:
+    - 年龄组
+    - 年龄段
+    sync: true
+- name: wh_screening
+  role: fact
+  description: 按日期、渠道、年龄组的筛查队列事实，粒度唯一
+  columns:
+  - name: day
+    description: 筛查队列日期
+    aliases:
+    - 日期
+    - 每日
+    sync: false
+  - name: channel
+    description: 筛查来源渠道
+    aliases:
+    - 渠道
+    - 社区卫生服务
+    sync: false
+  - name: age_band
+    description: 审核后的年龄分组
+    aliases:
+    - 年龄组
+    - 年龄段
+    sync: false
+  - name: screenings
+    description: 队列筛查人次，不跨天去重
+    aliases:
+    - 筛查量
+    - 测评人次
+    sync: false
+  - name: marked
+    description: 队列待复核标记人次，不是确诊人数
+    aliases:
+    - 标记量
+    - 待复核
+    sync: false
+- name: wh_followup
+  role: fact
+  description: 同粒度筛查队列的累计随访事实，不按随访完成日统计
+  columns:
+  - name: day
+    description: 筛查队列日期
+    aliases:
+    - 日期
+    - 每日
+    sync: false
+  - name: channel
+    description: 筛查来源渠道
+    aliases:
+    - 渠道
+    - 社区卫生服务
+    sync: false
+  - name: age_band
+    description: 审核后的年龄分组
+    aliases:
+    - 年龄组
+    - 年龄段
+    sync: false
+  - name: followups
+    description: 同一筛查队列截至统计日的随访记录人次
+    aliases:
+    - 随访量
+    - 随访记录
+    sync: false
+  - name: data_as_of
+    description: 随访记录统一统计截止日
+    aliases:
+    - 截止日
+    sync: false
+metrics:
+- name: screenings
+  columns:
+  - wh_screening.screenings
+  aliases:
+  - 筛查人次
+- name: marked
+  columns:
+  - wh_screening.marked
+  aliases:
+  - 待复核标记人次
+- name: followups
+  columns:
+  - wh_followup.followups
+  aliases:
+  - 随访记录人次
+- name: mark_rate
+  columns:
+  - wh_screening.marked
+  - wh_screening.screenings
+  aliases:
+  - 待复核标记比例
+- name: followup_rate
+  columns:
+  - wh_followup.followups
+  - wh_screening.marked
+  aliases:
+  - 随访记录比例

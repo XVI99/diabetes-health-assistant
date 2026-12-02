@@ -1,0 +1,10 @@
+待审核教学资料卡：糖尿病相关眼病知识
+
+状态：draft_pending_domain_review
+来源：https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease
+访问核对日期：2026-10-21，不等于原文发布日期。
+性质：作者简短转述，不是原文全文；尚未由医学专业人员审核。
+
+糖尿病相关眼病包括糖尿病视网膜病变等。早期可能没有明显症状，是否存在眼部问题需要专业检查，不能仅凭自觉视力判断。
+
+本卡不提供个人诊断、药物剂量或治疗目标。上传后保留待审核状态，核对原文和适用范围再决定是否发布。

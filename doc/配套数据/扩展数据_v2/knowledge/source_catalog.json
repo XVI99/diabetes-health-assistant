@@ -1,0 +1,68 @@
+[
+  {
+    "id": "diabetes-basics-v2",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+    "final_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes",
+    "http_status": 200,
+    "retrieved_on": "2026-10-21",
+    "upstream_last_reviewed": null,
+    "organization": "NIDDK, NIH",
+    "snapshot_sha256_for_audit": "e3f38c3bac476ca9000fd5b9cd2411384bc229fa1f09a1cfd5b18057743af881",
+    "handling": "Full source not redistributed. Brief author paraphrase must be checked by a domain reviewer."
+  },
+  {
+    "id": "management-v2",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes",
+    "final_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes",
+    "http_status": 200,
+    "retrieved_on": "2026-10-21",
+    "upstream_last_reviewed": null,
+    "organization": "NIDDK, NIH",
+    "snapshot_sha256_for_audit": "08f4b5c6370027b7f367769b492597e762a508ba9e7842656ee822f772b73631",
+    "handling": "Full source not redistributed. Brief author paraphrase must be checked by a domain reviewer."
+  },
+  {
+    "id": "healthy-living-v2",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+    "final_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes",
+    "http_status": 200,
+    "retrieved_on": "2026-10-21",
+    "upstream_last_reviewed": null,
+    "organization": "NIDDK, NIH",
+    "snapshot_sha256_for_audit": "895153e33bff9bc6e9cc961cda7a7c8b3bc39afbf59711fdb419ba507936212d",
+    "handling": "Full source not redistributed. Brief author paraphrase must be checked by a domain reviewer."
+  },
+  {
+    "id": "eye-information-v2",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+    "final_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease",
+    "http_status": 200,
+    "retrieved_on": "2026-10-21",
+    "upstream_last_reviewed": null,
+    "organization": "NIDDK, NIH",
+    "snapshot_sha256_for_audit": "ae17388c77063e9c8a9b7b57f19a817338e46f3089f887c4cf10ecf0f5b51baf",
+    "handling": "Full source not redistributed. Brief author paraphrase must be checked by a domain reviewer."
+  },
+  {
+    "id": "kidney-information-v2",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease",
+    "final_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease",
+    "http_status": 200,
+    "retrieved_on": "2026-10-21",
+    "upstream_last_reviewed": null,
+    "organization": "NIDDK, NIH",
+    "snapshot_sha256_for_audit": "e7d403242b9c58ca4fca9e8f6504e83503f3ca6ffae4f7f0b51dc0c3674d7ae8",
+    "handling": "Full source not redistributed. Brief author paraphrase must be checked by a domain reviewer."
+  },
+  {
+    "id": "foot-information-v2",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems",
+    "final_url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems",
+    "http_status": 200,
+    "retrieved_on": "2026-10-21",
+    "upstream_last_reviewed": null,
+    "organization": "NIDDK, NIH",
+    "snapshot_sha256_for_audit": "229b27e26ee260584e9f967b02cec8a76ecf42017775f666c547bced9195360c",
+    "handling": "Full source not redistributed. Brief author paraphrase must be checked by a domain reviewer."
+  }
+]

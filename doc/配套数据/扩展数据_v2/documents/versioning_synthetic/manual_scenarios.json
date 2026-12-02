@@ -1,0 +1,27 @@
+{
+  "scope": "manual_lifecycle_exercise_not_executed_on_your_database",
+  "scenarios": [
+    {
+      "step": 1,
+      "action": "upload policy_v1 as a new document, review and publish",
+      "expected_current_marker": "ALPHA-V1"
+    },
+    {
+      "step": 2,
+      "action": "upload policy_v2 as a new VERSION OF THE SAME document; review and publish",
+      "expected_current_marker": "ALPHA-V2",
+      "must_not_recall_as_current": "ALPHA-V1"
+    },
+    {
+      "step": 3,
+      "action": "retire the current v2 version/source",
+      "expected_current_marker": null,
+      "must_not_silently_reactivate": "ALPHA-V1"
+    },
+    {
+      "step": 4,
+      "action": "upload/review/publish retired_source separately, then retire it",
+      "must_not_recall_as_current": "RETIRED-ONLY"
+    }
+  ]
+}

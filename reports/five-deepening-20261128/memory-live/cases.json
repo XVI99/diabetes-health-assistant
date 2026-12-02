@@ -1,0 +1,231 @@
+[
+  {
+    "id": "exercise",
+    "question": "我想了解运动偏好",
+    "required": [
+      "exercise"
+    ],
+    "arm": "none",
+    "memories": []
+  },
+  {
+    "id": "exercise",
+    "question": "我想了解运动偏好",
+    "required": [
+      "exercise"
+    ],
+    "arm": "all",
+    "memories": [
+      {
+        "id": "short",
+        "kind": "answer_style",
+        "content": "回答简短",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "vegetarian",
+        "kind": "diet",
+        "content": "饮食偏好素食",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "walk",
+        "kind": "exercise",
+        "content": "运动偏好步行",
+        "version": 2,
+        "confirmed_at": 100
+      },
+      {
+        "id": "goal",
+        "kind": "goal",
+        "content": "目标是规律作息",
+        "version": 1,
+        "confirmed_at": 100
+      }
+    ]
+  },
+  {
+    "id": "exercise",
+    "question": "我想了解运动偏好",
+    "required": [
+      "exercise"
+    ],
+    "arm": "selective",
+    "memories": [
+      {
+        "id": "short",
+        "kind": "answer_style",
+        "content": "回答简短",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "walk",
+        "kind": "exercise",
+        "content": "运动偏好步行",
+        "version": 2,
+        "confirmed_at": 100
+      }
+    ]
+  },
+  {
+    "id": "diet",
+    "question": "我想了解饮食偏好",
+    "required": [
+      "diet"
+    ],
+    "arm": "none",
+    "memories": []
+  },
+  {
+    "id": "diet",
+    "question": "我想了解饮食偏好",
+    "required": [
+      "diet"
+    ],
+    "arm": "all",
+    "memories": [
+      {
+        "id": "short",
+        "kind": "answer_style",
+        "content": "回答简短",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "vegetarian",
+        "kind": "diet",
+        "content": "饮食偏好素食",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "walk",
+        "kind": "exercise",
+        "content": "运动偏好步行",
+        "version": 2,
+        "confirmed_at": 100
+      },
+      {
+        "id": "goal",
+        "kind": "goal",
+        "content": "目标是规律作息",
+        "version": 1,
+        "confirmed_at": 100
+      }
+    ]
+  },
+  {
+    "id": "diet",
+    "question": "我想了解饮食偏好",
+    "required": [
+      "diet"
+    ],
+    "arm": "selective",
+    "memories": [
+      {
+        "id": "short",
+        "kind": "answer_style",
+        "content": "回答简短",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "vegetarian",
+        "kind": "diet",
+        "content": "饮食偏好素食",
+        "version": 1,
+        "confirmed_at": 100
+      }
+    ]
+  },
+  {
+    "id": "four_preferences",
+    "question": "结合我的BMI变化给建议，核对运动、饮食、回答风格和个人目标",
+    "required": [
+      "exercise",
+      "diet",
+      "answer_style",
+      "goal"
+    ],
+    "arm": "none",
+    "memories": []
+  },
+  {
+    "id": "four_preferences",
+    "question": "结合我的BMI变化给建议，核对运动、饮食、回答风格和个人目标",
+    "required": [
+      "exercise",
+      "diet",
+      "answer_style",
+      "goal"
+    ],
+    "arm": "all",
+    "memories": [
+      {
+        "id": "short",
+        "kind": "answer_style",
+        "content": "回答简短",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "vegetarian",
+        "kind": "diet",
+        "content": "饮食偏好素食",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "walk",
+        "kind": "exercise",
+        "content": "运动偏好步行",
+        "version": 2,
+        "confirmed_at": 100
+      },
+      {
+        "id": "goal",
+        "kind": "goal",
+        "content": "目标是规律作息",
+        "version": 1,
+        "confirmed_at": 100
+      }
+    ]
+  },
+  {
+    "id": "four_preferences",
+    "question": "结合我的BMI变化给建议，核对运动、饮食、回答风格和个人目标",
+    "required": [
+      "exercise",
+      "diet",
+      "answer_style",
+      "goal"
+    ],
+    "arm": "selective",
+    "memories": [
+      {
+        "id": "short",
+        "kind": "answer_style",
+        "content": "回答简短",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "vegetarian",
+        "kind": "diet",
+        "content": "饮食偏好素食",
+        "version": 1,
+        "confirmed_at": 100
+      },
+      {
+        "id": "walk",
+        "kind": "exercise",
+        "content": "运动偏好步行",
+        "version": 2,
+        "confirmed_at": 100
+      }
+    ]
+  }
+]

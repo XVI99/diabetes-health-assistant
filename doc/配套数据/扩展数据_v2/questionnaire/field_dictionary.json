@@ -1,0 +1,114 @@
+[
+  {
+    "name": "HighBP",
+    "label": "高血压记录",
+    "minimum": 0,
+    "maximum": 1,
+    "integer_only": true
+  },
+  {
+    "name": "HighChol",
+    "label": "高胆固醇记录",
+    "minimum": 0,
+    "maximum": 1,
+    "integer_only": true
+  },
+  {
+    "name": "BMI",
+    "label": "BMI",
+    "minimum": 1,
+    "maximum": 100,
+    "integer_only": false
+  },
+  {
+    "name": "Smoker",
+    "label": "累计吸烟是否至少100支",
+    "minimum": 0,
+    "maximum": 1,
+    "integer_only": true
+  },
+  {
+    "name": "Stroke",
+    "label": "中风史",
+    "minimum": 0,
+    "maximum": 1,
+    "integer_only": true
+  },
+  {
+    "name": "HeartDiseaseorAttack",
+    "label": "冠心病或心肌梗死史",
+    "minimum": 0,
+    "maximum": 1,
+    "integer_only": true
+  },
+  {
+    "name": "PhysActivity",
+    "label": "近30天是否有休闲身体活动",
+    "minimum": 0,
+    "maximum": 1,
+    "integer_only": true
+  },
+  {
+    "name": "HvyAlcoholConsump",
+    "label": "原调查大量饮酒标记",
+    "minimum": 0,
+    "maximum": 1,
+    "integer_only": true
+  },
+  {
+    "name": "NoDocbcCost",
+    "label": "因费用未能就医记录",
+    "minimum": 0,
+    "maximum": 1,
+    "integer_only": true
+  },
+  {
+    "name": "GenHlth",
+    "label": "总体健康",
+    "minimum": 1,
+    "maximum": 5,
+    "integer_only": true
+  },
+  {
+    "name": "MentHlth",
+    "label": "近30天心理不适天数",
+    "minimum": 0,
+    "maximum": 30,
+    "integer_only": true
+  },
+  {
+    "name": "PhysHlth",
+    "label": "近30天身体不适天数",
+    "minimum": 0,
+    "maximum": 30,
+    "integer_only": true
+  },
+  {
+    "name": "DiffWalk",
+    "label": "行走困难",
+    "minimum": 0,
+    "maximum": 1,
+    "integer_only": true
+  },
+  {
+    "name": "Age",
+    "label": "原调查年龄组",
+    "minimum": 1,
+    "maximum": 13,
+    "integer_only": true
+  },
+  {
+    "name": "Education",
+    "label": "原调查教育分组",
+    "minimum": 1,
+    "maximum": 6,
+    "integer_only": true
+  },
+  {
+    "name": "Income",
+    "label": "原调查美元家庭年收入组",
+    "minimum": 1,
+    "maximum": 8,
+    "integer_only": true
+  }
+]

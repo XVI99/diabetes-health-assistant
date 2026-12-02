@@ -1,0 +1,25 @@
+{
+  "source": "synthetic_demo",
+  "data_as_of": "2026-10-21",
+  "provenance": "handcrafted_random_seed_2026102102_v2_not_real_screening",
+  "start": "2026-01-01",
+  "end": "2026-10-20",
+  "rows": 3516,
+  "channels": [
+    "社区",
+    "线上",
+    "门诊",
+    "体检"
+  ],
+  "age_bands": [
+    "18–39岁",
+    "40–59岁",
+    "60岁及以上"
+  ],
+  "patterns": [
+    "invented online volume reduction from August",
+    "invented community volume increase from September",
+    "invented online followup-record ratio reduction from September"
+  ],
+  "date_semantics": "screening cohort day; followup count as of common data_as_of, not date completed"
+}

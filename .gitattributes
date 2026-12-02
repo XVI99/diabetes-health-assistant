@@ -1,0 +1,10 @@
+# Normalize source text across Windows and Linux.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+# Preserve exact bytes for frozen data and published evidence digests.
+*.csv -text
+reports/** -text
+*.pdf -text
+*.zip -text
+*.png -text
+*.jpg -text

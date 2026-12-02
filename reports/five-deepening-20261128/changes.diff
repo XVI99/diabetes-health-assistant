@@ -1,0 +1,3530 @@
+--- before/config/settings.yaml
++++ after/config/settings.yaml
+@@ -74,6 +74,11 @@
+   rerank_max_length: 512
+   rerank_keep_loaded: false
+   context_max_bytes: 24000
++  context_max_tokens: 8000
++  context_window_tokens: 32768
++  # Local tokenizer must match the served model; empty uses a conservative
++  # byte allowance, never an invented exact Qwen token count.
++  context_tokenizer_dir: ""
+ 
+ web_search:
+   enabled: false
+--- before/diabetes_platform/agents/health_assistant.py
++++ after/diabetes_platform/agents/health_assistant.py
+@@ -6,10 +6,21 @@
+ 
+ from pydantic import ValidationError
+ 
++from diabetes_platform.agents.tool_runtime import (
++    AnalysisArguments,
++    AnalysisOutput,
++    AnswerOutput,
++    MemoryOutput,
++    QuestionArguments,
++    ToolRegistry,
++    ToolRuntime,
++    ToolSpec,
++)
+ from diabetes_platform.core.errors import AppError, ModelUnavailable
+ from diabetes_platform.domain.health.events import publish
+ from diabetes_platform.domain.health.features import SCHEMA_VERSION
+ from diabetes_platform.domain.health.model_consent import permitted
++from diabetes_platform.domain.health.routing import route_question
+ from diabetes_platform.domain.personal.analysis_planning import plan_question
+ from diabetes_platform.infrastructure.observability import traced
+ from diabetes_platform.schemas.assistant import AssistantIntent
+@@ -37,24 +48,15 @@
+             "status": "needs_clarification",
+             "message": "记录写操作和医疗处方不在助手工具范围内；记忆请到“我的记忆”核对后保存。",
+         }
+-    analysis = request.analysis_plan is not None or bool(
+-        re.search(
+-            r"(?:我|本人|最近|历史|本月|上月).*(?:记录|测评|趋势|变化|对比|比较)|最近两次",
+-            question,
+-        )
++    routing = route_question(
++        question, explicit_analysis=request.analysis_plan is not None, intent=intent,
+     )
+-    knowledge = (
+-        bool(re.search(r"知识|建议|关注|应该|如何|怎么|什么|解释|饮食|运动", question))
+-        or not analysis
+-    )
+-    if intent is not None:
+-        if intent.needs_clarification:
+-            return {
+-                "status": "needs_clarification",
+-                "message": "请说明要查询的本人记录或健康知识，不能推断未提供的信息。",
+-            }
+-        analysis = analysis or intent.analysis
+-        knowledge = knowledge or intent.knowledge
++    if routing["route"] == "clarify":
++        return {
++            "status": "needs_clarification", "route": "clarify",
++            "message": "请说明要查询的本人记录或健康知识，不能推断未提供的信息。",
++        }
++    analysis, knowledge = routing["analysis"], routing["knowledge"]
+     parsed = None
+     if analysis:
+         if request.analysis_plan is not None:
+@@ -86,6 +88,8 @@
+         tools.append("answer_with_evidence")
+     return {
+         "status": "planned",
++        "route": routing["route"],
++        "routing": routing,
+         "analysis_plan": parsed,
+         "use_preferences": request.use_preferences,
+         "knowledge": knowledge,
+@@ -286,9 +290,83 @@
+         with suppress(asyncio.CancelledError, Exception):
+             operation.result()
+ 
++    def _tools(self, user_id, row, token, callback, generation):
++        """Every handler closes over server identity, never accepts an owner argument."""
++        async def current():
++            await self._current(user_id, row["id"], token)
++
++        async def analyze(arguments):
++            request = PersonalAnalysisRequest(plan=arguments.plan)
++            return analysis_context(await self.data_agent.run(user_id, request))
++
++        async def recall(arguments):
++            profile = await asyncio.to_thread(
++                self.memory.recall, user_id, arguments.question, include_all=False
++            )
++            return {
++                "revision": profile["revision"],
++                "selection": profile["selection"],
++                "items": [
++                    {key: item[key] for key in ("id", "kind", "content", "version")}
++                    for item in profile["items"]
++                ],
++            }
++
++        async def guarded_callback(event, data):
++            await current()
++            await publish(callback, event, data)
++
++        async def answer(arguments):
++            return await self.health.answer(
++                arguments.question,
++                generation["features"],
++                generation["history"],
++                generation["saved"],
++                model_consent=generation["consent"],
++                personal_context=generation["personal_context"],
++                allow_retrieval_retry=True,
++                callback=guarded_callback if callback else None,
++            )
++
++        registry = ToolRegistry()
++        registry.register(ToolSpec(
++            "analyze_my_records", AnalysisArguments, AnalysisOutput, analyze,
++            timeout_seconds=40, max_attempts=2, retry_safe=True,
++        ))
++        registry.register(ToolSpec(
++            "recall_my_preferences", QuestionArguments, MemoryOutput, recall,
++            timeout_seconds=10, max_attempts=2, retry_safe=True,
++        ))
++        # Generation may cost money or have an unknown remote result. Never
++        # automatically replay it even though it does not write a business table.
++        registry.register(ToolSpec(
++            "answer_with_evidence", QuestionArguments, AnswerOutput, answer,
++            timeout_seconds=90, max_attempts=1,
++        ))
++        return ToolRuntime(
++            registry, max_calls=TOOL_LIMIT, total_seconds=TOTAL_SECONDS,
++            gate=current, observer=self.observer,
++        )
++
++    async def _invoke_tool(self, runtime, name, parameters, user_id, task_id, token, checkpoints):
++        outcome = await runtime.invoke(name, parameters)
++        checkpoints["_tool_runs"] = runtime.journal[-32:]
++        await asyncio.to_thread(
++            self.repository.checkpoint, user_id, task_id, token,
++            checkpoints=checkpoints,
++        )
++        if not outcome.ok:
++            statuses = {"permission_denied": 403, "not_found": 404, "stale_state": 409,
++                        "invalid_arguments": 422, "unknown_tool": 422, "overloaded": 429,
++                        "timeout": 504, "budget_exhausted": 429}
++            raise AppError("工具执行未完成："+outcome.code, statuses.get(outcome.code, 503))
++        return outcome.data
++
+     async def _execute(self, user_id, task_id, token, consent, callback):
+         row = await self._current(user_id, task_id, token)
+         plan, checkpoints = row["plan"], dict(row["checkpoints"])
++        generation = {}
++        runtime = self._tools(user_id, row, token, callback, generation)
+         if (
+             not set(plan["tools"])
+             <= {"analyze_my_records", "recall_my_preferences", "answer_with_evidence"}
+@@ -304,14 +382,14 @@
+                 continue
+             await publish(callback, "progress", {"node": tool, "status": "running"})
+             if tool == "analyze_my_records":
+-                request = PersonalAnalysisRequest.model_validate(
+-                    {"plan": plan["analysis_plan"]}
+-                )
+-                result = await self.data_agent.run(user_id, request)
+-                checkpoints[tool] = analysis_context(result)
++                checkpoints[tool] = await self._invoke_tool(
++                    runtime, tool, {"plan": plan["analysis_plan"]},
++                    user_id, task_id, token, checkpoints,
++                )
+             else:
+-                profile = await asyncio.to_thread(
+-                    self.memory.recall, user_id, row["question"], include_all=True
++                profile = await self._invoke_tool(
++                    runtime, tool, {"question": row["question"]},
++                    user_id, task_id, token, checkpoints,
+                 )
+                 checkpoints["memory_ids"] = [item["id"] for item in profile["items"]]
+                 checkpoints[tool] = [
+@@ -425,15 +503,13 @@
+                 "progress",
+                 {"node": "answer_with_evidence", "status": "running"},
+             )
+-            answer = await self.health.answer(
+-                row["question"],
+-                features,
+-                history["history"],
+-                saved,
+-                model_consent=consent,
+-                personal_context=personal_context,
+-                allow_retrieval_retry=True,
+-                callback=callback,
++            generation.update(
++                features=features, history=history["history"], saved=saved,
++                consent=consent, personal_context=personal_context,
++            )
++            answer = await self._invoke_tool(
++                runtime, "answer_with_evidence", {"question": row["question"]},
++                user_id, task_id, token, checkpoints,
+             )
+             # A failed generation is resumable, never saved as a successful task.
+             if answer["status"] == "unavailable":
+--- before/diabetes_platform/agents/tool_runtime.py
++++ after/diabetes_platform/agents/tool_runtime.py
+@@ -0,0 +1,298 @@
++"""Typed, bounded tools. Identity and granted scopes stay in trusted closures."""
++
++import asyncio
++import copy
++import hashlib
++import json
++import time
++from collections.abc import Awaitable, Callable
++from contextlib import suppress
++from dataclasses import dataclass
++from typing import Any, Literal
++
++from pydantic import BaseModel, ConfigDict, Field, ValidationError
++
++from diabetes_platform.core.errors import AppError
++from diabetes_platform.schemas.personal_analytics import PersonalAnalysisPlan
++
++
++class AnalysisArguments(BaseModel):
++    model_config = ConfigDict(extra="forbid")
++    plan: PersonalAnalysisPlan
++
++
++class QuestionArguments(BaseModel):
++    model_config = ConfigDict(extra="forbid", strict=True)
++    question: str = Field(min_length=1, max_length=500)
++
++
++class AnalysisOutput(BaseModel):
++    model_config = ConfigDict(extra="forbid")
++    summary: str
++    record_count: int = Field(ge=0, strict=True)
++    metric: str | None
++    plan: dict | None
++    groups: list
++    comparison: dict | None
++    basis: Literal["validated_personal_records_not_medical_causality"]
++
++
++class MemoryItem(BaseModel):
++    model_config = ConfigDict(extra="forbid", strict=True)
++    id: str
++    kind: Literal["exercise", "diet", "answer_style", "goal"]
++    content: str
++    version: int = Field(ge=1)
++
++
++class MemoryOutput(BaseModel):
++    model_config = ConfigDict(extra="forbid")
++    revision: int = Field(ge=0, strict=True)
++    items: list[MemoryItem]
++    selection: dict
++
++
++class AnswerOutput(BaseModel):
++    model_config = ConfigDict(extra="allow")
++    status: Literal[
++        "available",
++        "demo_excerpt",
++        "needs_clarification",
++        "insufficient_evidence",
++        "unavailable",
++    ]
++    answer: str
++    evidence: list
++
++
++@dataclass(frozen=True)
++class ToolSpec:
++    name: str
++    arguments: type[BaseModel]
++    output: type[BaseModel]
++    handler: Callable[[BaseModel], Awaitable[Any]]
++    timeout_seconds: float = 30
++    max_attempts: int = 1
++    retry_safe: bool = False
++
++    def __post_init__(self):
++        if self.timeout_seconds <= 0 or not 1 <= self.max_attempts <= 3:
++            raise ValueError("Invalid tool policy")
++        if self.max_attempts > 1 and not self.retry_safe:
++            raise ValueError("Retries require an explicit idempotent/read-only policy")
++
++
++@dataclass
++class ToolResult:
++    ok: bool
++    data: dict | None
++    code: str
++    attempts: int
++    elapsed_ms: float
++    reused: bool = False
++    retryable: bool = False
++
++    def metadata(self, name):
++        return {
++            "tool": name,
++            "ok": self.ok,
++            "code": self.code,
++            "attempts": self.attempts,
++            "elapsed_ms": self.elapsed_ms,
++            "reused": self.reused,
++            "retryable": self.retryable,
++        }
++
++
++class ToolRegistry:
++    def __init__(self):
++        self.tools = {}
++
++    def register(self, spec):
++        if spec.name in self.tools:
++            raise ValueError("Duplicate tool name")
++        self.tools[spec.name] = spec
++
++    def schemas(self):
++        return [
++            {"name": name, "parameters": spec.arguments.model_json_schema()}
++            for name, spec in self.tools.items()
++        ]
++
++
++class ToolRuntime:
++    """One execution's budget/cache; never shared between owners or tasks.
++
++    A local timeout does not prove a remote operation stopped. Paid generation
++    has no automatic retry. Late tasks are drained and cannot commit because
++    the caller revalidates its execution token before using returned data.
++    """
++
++    def __init__(
++        self, registry, *, max_calls=6, total_seconds=100, gate=None, observer=None
++    ):
++        if max_calls < 1 or total_seconds <= 0:
++            raise ValueError("Invalid execution budget")
++        self.registry, self.max_calls = registry, max_calls
++        self.deadline = time.monotonic() + total_seconds
++        self.gate, self.observer = gate, observer
++        self.calls = 0
++        self.cache, self.call_ids, self.journal = {}, {}, []
++        self.draining = set()
++        self._invoke_lock = asyncio.Lock()
++
++    def _drain(self, task):
++        self.draining.discard(task)
++        with suppress(BaseException):
++            task.result()
++
++    async def _bounded(self, operation, seconds):
++        task = asyncio.create_task(operation)
++        try:
++            done, _ = await asyncio.wait({task}, timeout=seconds)
++            if not done:
++                raise TimeoutError
++            return task.result()
++        finally:
++            if not task.done():
++                task.cancel()
++                self.draining.add(task)
++                task.add_done_callback(self._drain)
++
++    async def _check_gate(self):
++        if self.gate:
++            remaining = self.deadline - time.monotonic()
++            if remaining <= 0:
++                raise TimeoutError
++            await self._bounded(self.gate(), remaining)
++
++    async def invoke(self, name, parameters, *, call_id=None):
++        # These three owner-scoped tools run serially. Concurrent duplicate
++        # submissions must not both pass the cache check before either finishes.
++        async with self._invoke_lock:
++            try:
++                return await self._invoke(name, parameters, call_id=call_id)
++            except asyncio.CancelledError:
++                result = ToolResult(False, None, "canceled", 0, 0.0, False, False)
++                self.journal.append(result.metadata(name))
++                raise
++            except TimeoutError:
++                result = ToolResult(
++                    False, None, "budget_exhausted", 0, 0.0, False, False
++                )
++                self.journal.append(result.metadata(name))
++                return result
++            except AppError as error:
++                code = {
++                    403: "permission_denied",
++                    404: "not_found",
++                    409: "stale_state",
++                    422: "invalid_arguments",
++                    429: "overloaded",
++                    504: "timeout",
++                }.get(error.status, "dependency_unavailable")
++                result = ToolResult(False, None, code, 0, 0.0, False, False)
++                self.journal.append(result.metadata(name))
++                return result
++
++    async def _invoke(self, name, parameters, *, call_id=None):
++        started = time.monotonic()
++
++        def finish(ok, code, *, data=None, attempts=0, reused=False, retryable=False):
++            value = ToolResult(
++                ok,
++                data,
++                code,
++                attempts,
++                round((time.monotonic() - started) * 1000, 3),
++                reused,
++                retryable,
++            )
++            self.journal.append(value.metadata(name))
++            return value
++
++        spec = self.registry.tools.get(name)
++        if spec is None:
++            return finish(False, "unknown_tool")
++        try:
++            arguments = spec.arguments.model_validate(parameters)
++        except ValidationError:
++            return finish(False, "invalid_arguments")
++        key = (
++            name
++            + ":"
++            + hashlib.sha256(
++                json.dumps(
++                    arguments.model_dump(mode="json"),
++                    sort_keys=True,
++                    ensure_ascii=False,
++                ).encode()
++            ).hexdigest()
++        )
++        if call_id is not None:
++            if call_id in self.call_ids and self.call_ids[call_id] != key:
++                return finish(False, "call_id_conflict")
++            self.call_ids[call_id] = key
++        if time.monotonic() >= self.deadline:
++            return finish(False, "budget_exhausted")
++        await self._check_gate()
++        if key in self.cache:
++            # Serialize/validate again to avoid returning a mutable cached object.
++            data = spec.output.model_validate(self.cache[key]).model_dump(mode="json")
++            return finish(True, "completed", data=data, reused=True)
++        for attempt in range(1, spec.max_attempts + 1):
++            remaining = self.deadline - time.monotonic()
++            if remaining <= 0 or self.calls >= self.max_calls:
++                return finish(False, "budget_exhausted", attempts=attempt - 1)
++            await self._check_gate()
++            remaining = self.deadline - time.monotonic()
++            if remaining <= 0:
++                return finish(False, "budget_exhausted", attempts=attempt - 1)
++            self.calls += 1
++            manager = (
++                self.observer.span("qa.tool." + name, attempt=attempt)
++                if self.observer
++                else None
++            )
++            observation = manager.__enter__() if manager else None
++            try:
++                data = await self._bounded(
++                    spec.handler(arguments), min(remaining, spec.timeout_seconds)
++                )
++                data = spec.output.model_validate(data).model_dump(mode="json")
++                await self._check_gate()
++                self.cache[key] = copy.deepcopy(data)
++                if observation:
++                    observation.update(status="completed")
++                return finish(True, "completed", data=data, attempts=attempt)
++            except asyncio.CancelledError:
++                if observation:
++                    observation.update(status="canceled")
++                raise
++            except (TimeoutError, AppError) as error:
++                status = getattr(error, "status", 504)
++                code = {
++                    403: "permission_denied",
++                    404: "not_found",
++                    409: "stale_state",
++                    422: "invalid_arguments",
++                    429: "overloaded",
++                    504: "timeout",
++                }.get(status, "dependency_unavailable")
++                retryable = spec.retry_safe and status in {503, 504}
++                if observation:
++                    observation.update(status="failed", error_type=code)
++                if not retryable or attempt == spec.max_attempts:
++                    return finish(False, code, attempts=attempt, retryable=retryable)
++            except ValidationError:
++                if observation:
++                    observation.update(status="failed", error_type="invalid_output")
++                return finish(False, "invalid_output", attempts=attempt)
++            except Exception:  # noqa: BLE001 - isolate tool/plugin errors without exporting their body
++                if observation:
++                    observation.update(status="failed", error_type="internal_error")
++                return finish(False, "internal_error", attempts=attempt)
++            finally:
++                if manager:
++                    manager.__exit__(None, None, None)
++        raise AssertionError("unreachable")
+--- before/diabetes_platform/core/config.py
++++ after/diabetes_platform/core/config.py
+@@ -227,8 +227,13 @@
+             "rerank_max_length",
+             "rerank_keep_loaded",
+             "context_max_bytes",
++            "context_max_tokens",
++            "context_window_tokens",
++            "context_tokenizer_dir",
+         ):
+             setattr(self, name, getattr(config.retrieval, name))
++        if self.context_tokenizer_dir:
++            self.context_tokenizer_dir = project_path(ROOT, self.context_tokenizer_dir).as_posix()
+         self.web_search_enabled = config.web_search.enabled
+         self.web_search_url = config.web_search.url
+         self.web_search_transport = config.web_search.transport
+--- before/diabetes_platform/core/config_loader.py
++++ after/diabetes_platform/core/config_loader.py
+@@ -61,6 +61,9 @@
+     "RERANK_MIN_SCORE": "retrieval.rerank_min_score",
+     "RERANK_KEEP_LOADED": "retrieval.rerank_keep_loaded",
+     "QA_CONTEXT_MAX_BYTES": "retrieval.context_max_bytes",
++    "QA_CONTEXT_MAX_TOKENS": "retrieval.context_max_tokens",
++    "QA_CONTEXT_WINDOW_TOKENS": "retrieval.context_window_tokens",
++    "QA_CONTEXT_TOKENIZER_DIR": "retrieval.context_tokenizer_dir",
+     "WEB_SEARCH_ENABLED": "web_search.enabled",
+     "WEB_SEARCH_MCP_URL": "web_search.url",
+     "WEB_SEARCH_TRANSPORT": "web_search.transport",
+@@ -189,6 +192,8 @@
+         "retrieval.rerank_batch_size": (1, 16),
+         "retrieval.rerank_max_length": (32, 512),
+         "retrieval.context_max_bytes": (4000, 200000),
++        "retrieval.context_max_tokens": (128, 131072),
++        "retrieval.context_window_tokens": (256, 262144),
+         "web_search.limit": (1, 10),
+         "analytics.tei_batch_size": (1, 32),
+         "analytics.keyword_limit": (1, 12),
+@@ -222,6 +227,8 @@
+             raise ConfigurationError("总超时不能小于单次请求超时")
+     if config.llm.queue_timeout_seconds > 60:
+         raise ConfigurationError("llm.queue_timeout_seconds不能超过60秒")
++    if config.retrieval.context_window_tokens <= config.llm.max_tokens:
++        raise ConfigurationError("模型上下文窗口必须大于预留的输出Token上限")
+     if config.mcp.model_timeout_seconds < config.mcp.request_timeout_seconds:
+         raise ConfigurationError("MCP模型等待时间不能小于普通请求超时")
+     if config.retrieval.rerank_min_top_k > config.retrieval.rerank_max_top_k:
+--- before/diabetes_platform/core/config_schema.py
++++ after/diabetes_platform/core/config_schema.py
+@@ -77,6 +77,9 @@
+     rerank_max_length: int = 512
+     rerank_keep_loaded: bool = False
+     context_max_bytes: int = 24000
++    context_max_tokens: int = 8000
++    context_window_tokens: int = 32768
++    context_tokenizer_dir: str = ""
+ 
+ 
+ @dataclass
+--- before/diabetes_platform/domain/health/context.py
++++ after/diabetes_platform/domain/health/context.py
+@@ -1,87 +1,222 @@
+-"""Budget the complete UTF-8 message payload, retaining confirmed questionnaire data."""
++"""Gather, rank and fit evidence/history/preferences without altering known facts."""
+ 
+ import copy
+ import json
++import re
+ 
+ from diabetes_platform.core.errors import ModelUnavailable
+-
+-
+-def payload_size(system, question, context, sources):
++from diabetes_platform.domain.personal.memory_selection import select_memories
++
++
++def payload_messages(system, question, context, sources):
+     payload = json.dumps(
+         {"question": question, "context": context, "evidence": sources},
+         ensure_ascii=False,
+     )
+-    messages = [
+-        {"role": "system", "content": system},
+-        {"role": "user", "content": payload},
++    return [{"role": "system", "content": system}, {"role": "user", "content": payload}]
++
++
++def payload_size(system, question, context, sources):
++    return len(
++        json.dumps(
++            payload_messages(system, question, context, sources), ensure_ascii=False
++        ).encode("utf-8")
++    )
++
++
++def _terms(text):
++    words = set(re.findall(r"[a-z0-9_]+", text.lower()))
++    for run in re.findall(r"[\u4e00-\u9fff]+", text):
++        words.update(run[i : i + 2] for i in range(len(run) - 1))
++    return words - {"我的", "什么", "这个", "那个", "如何", "是否", "一下"}
++
++
++def _relevance(question, text):
++    query = _terms(question)
++    return len(query & _terms(text)) / max(1, len(query))
++
++
++def _evidence_options(row, question):
++    """Keep whole sentences/rows, anchored on the retrieved small chunk.
++
++    Character windows are a labelled last resort for unpunctuated text. An
++    explicit retrieved_text is indivisible; omit the source if it cannot fit.
++    """
++    text = row.get("text", "")
++    anchor = row.get("retrieved_text", "")
++    if anchor and anchor not in text:
++        text = anchor + "\n" + text
++    yield {**row, "text": text}
++    units = [
++        m.group() for m in re.finditer(r"[^。！？\n]+[。！？\n]*|[。！？\n]+", text)
+     ]
+-    return len(json.dumps(messages, ensure_ascii=False).encode("utf-8"))
+-
+-
+-def fit_context(system, question, context, sources, max_bytes):
+-    # 字节预算可直接核对，不把其他模型的分词器估算宣称为Qwen的精确token数。
+-    # 已确认问卷和本轮问题不可悄悄裁剪；先保留证据，再容纳最近的完整历史消息。
++    if anchor:
++        extras = [
++            u
++            for u in units
++            if u.strip() and u.strip() not in anchor and anchor not in u
++        ]
++        extras.sort(key=lambda u: -_relevance(question, u))
++        for count in range(min(4, len(extras)), -1, -1):
++            yield {
++                **row,
++                "text": anchor + ("\n" + "".join(extras[:count]) if count else ""),
++                "truncated": True,
++                "selection": "matched_chunk_plus_sentences",
++            }
++        return
++    ranked = sorted(
++        enumerate(units), key=lambda pair: (-_relevance(question, pair[1]), pair[0])
++    )
++    for count in range(min(8, len(units)), 0, -1):
++        yield {
++            **row,
++            "text": "".join(u for _, u in sorted(ranked[:count])),
++            "truncated": True,
++            "selection": "whole_sentences_or_rows",
++        }
++    if len(units) == 1 and len(text) > 128:
++        # No sentence guarantee: explicitly record this limited fallback.
++        for length in (1024, 512, 256, 128):
++            if length < len(text):
++                yield {
++                    **row,
++                    "text": text[:length],
++                    "truncated": True,
++                    "selection": "character_window",
++                }
++
++
++def fit_context(
++    system,
++    question,
++    context,
++    sources,
++    max_bytes,
++    *,
++    max_tokens=None,
++    token_counter=None,
++):
++    """Authorization precedes fitting. Budget covers rendered messages, not output."""
+     fitted = copy.deepcopy(context)
+     history = fitted.pop("history", [])
++    preferences = fitted.pop("preferences", [])
++    summary = fitted.pop("conversation_summary", None)
+     fitted["history"] = []
+-    if payload_size(system, question, fitted, []) > max_bytes:
++    selected_preferences, preference_report = select_memories(preferences, question)
++    if max_tokens is not None and token_counter is None:
++        from diabetes_platform.infrastructure.llm.token_budget import ByteUpperBound
++
++        token_counter = ByteUpperBound()
++
++    def fits(ctx, evidence):
++        return payload_size(system, question, ctx, evidence) <= max_bytes and (
++            max_tokens is None
++            or token_counter(payload_messages(system, question, ctx, evidence))
++            <= max_tokens
++        )
++
++    if not fits(fitted, []):
+         raise ModelUnavailable("已确认信息超过输入预算，请缩短本轮问题；系统未裁剪问卷")
+-    kept = []
+-    for source in sources:
+-        row = {
+-            key: source[key]
+-            for key in (
+-                "id",
+-                "title",
+-                "url",
+-                "text",
+-                "source_type",
+-                "review_status",
+-                "retrieved_at",
+-            )
+-            if key in source
++    kept, decisions = [], []
++    projection = (
++        "id",
++        "title",
++        "url",
++        "text",
++        "source_type",
++        "review_status",
++        "retrieved_at",
++        "page",
++        "page_number",
++        "pages",
++        "section",
++        "section_path",
++        "version",
++        "retrieved_text",
++    )
++    for source in sources:  # Preserve the trusted reranker order.
++        row = {key: copy.deepcopy(source[key]) for key in projection if key in source}
++        chosen = next(
++            (
++                option
++                for option in _evidence_options(row, question)
++                if option.get("text") and fits(fitted, kept + [option])
++            ),
++            None,
++        )
++        if chosen:
++            kept.append(chosen)
++        decisions.append(
++            {
++                "id": row.get("id"),
++                "kept": chosen is not None,
++                "selection": (chosen or {}).get(
++                    "selection", "full" if chosen else "budget_excluded"
++                ),
++                "matched_chunk_preserved": bool(
++                    chosen
++                    and (
++                        not row.get("retrieved_text")
++                        or row["retrieved_text"] in chosen["text"]
++                    )
++                ),
++            }
++        )
++
++    # Immutable facts and evidence precede optional preference/conversation data.
++    kept_preferences = []
++    for item in selected_preferences:
++        trial = kept_preferences + [item]
++        if fits({**fitted, "preferences": trial}, kept):
++            kept_preferences = trial
++    if kept_preferences:
++        fitted["preferences"] = kept_preferences
++    if summary and fits({**fitted, "conversation_summary": summary}, kept):
++        fitted["conversation_summary"] = summary
++    ranked_history = sorted(
++        enumerate(history),
++        key=lambda pair: (
++            -(
++                _relevance(question, str(pair[1].get("text", "")))
++                + 0.05 * (pair[0] + 1) / max(1, len(history))
++            ),
++            -pair[0],
++        ),
++    )
++    chosen_history = []
++    for index, message in ranked_history:
++        trial = sorted(chosen_history + [(index, message)])
++        messages = [m for _, m in trial]
++        if fits({**fitted, "history": messages}, kept):
++            chosen_history = trial
++    fitted["history"] = [m for _, m in sorted(chosen_history)]
++    report = {
++        "policy": "sectioned_relevance_v2",
++        "unit": "utf8_bytes",
++        "limit": max_bytes,
++        "used": payload_size(system, question, fitted, kept),
++        "source_ids": [item["id"] for item in kept],
++        "history_messages": len(chosen_history),
++        "history_indices": [i for i, _ in sorted(chosen_history)],
++        "preferences": {
++            **preference_report,
++            "kept_after_budget": len(kept_preferences),
++        },
++        "evidence_selection": decisions,
++        "trimmed": len(kept) != len(sources)
++        or len(chosen_history) != len(history)
++        or len(kept_preferences) != len(preferences)
++        or (summary is not None and "conversation_summary" not in fitted)
++        or any(item.get("truncated") for item in kept),
++    }
++    if max_tokens is not None:
++        report["tokens"] = {
++            "limit": max_tokens,
++            "used": token_counter(payload_messages(system, question, fitted, kept)),
++            "counter": getattr(token_counter, "name", "injected_counter"),
++            "exact_for_configured_template": getattr(token_counter, "exact", False),
++            "scope": "system_and_json_user_messages_with_generation_prompt",
+         }
+-        if payload_size(system, question, fitted, kept + [row]) <= max_bytes:
+-            kept.append(row)
+-            continue
+-        text = row.get("text", "")
+-        lower, upper = 0, len(text)
+-        while lower < upper:
+-            middle = (lower + upper + 1) // 2
+-            if (
+-                payload_size(
+-                    system, question, fitted, kept + [{**row, "text": text[:middle]}]
+-                )
+-                <= max_bytes
+-            ):
+-                lower = middle
+-            else:
+-                upper = middle - 1
+-        if lower >= min(128, len(text)) and lower:
+-            kept.append({**row, "text": text[:lower]})
+-    for message in reversed(history):
+-        trial = [message] + fitted["history"]
+-        if (
+-            payload_size(system, question, {**fitted, "history": trial}, kept)
+-            <= max_bytes
+-        ):
+-            fitted["history"] = trial
+-        else:
+-            break
+-    return (
+-        fitted,
+-        kept,
+-        {
+-            "unit": "utf8_bytes",
+-            "limit": max_bytes,
+-            "used": payload_size(system, question, fitted, kept),
+-            "source_ids": [item["id"] for item in kept],
+-            "history_messages": len(fitted["history"]),
+-            "trimmed": len(kept) != len(sources)
+-            or len(fitted["history"]) != len(history)
+-            or any(
+-                item.get("text") != source.get("text")
+-                for item, source in zip(kept, sources)
+-            ),
+-        },
+-    )
++    assert fits(fitted, kept)
++    return fitted, kept, report
+--- before/diabetes_platform/domain/health/query.py
++++ after/diabetes_platform/domain/health/query.py
+@@ -10,7 +10,7 @@
+ from diabetes_platform.domain.health.concepts import BY_ID, REFERENCE, understand
+ from diabetes_platform.domain.health.events import publish
+ from diabetes_platform.domain.health.features import describe_features
+-from diabetes_platform.domain.health.rewriting import preserves_user_numbers
++from diabetes_platform.domain.health.rewriting import rewrite_verdict
+ from diabetes_platform.infrastructure.observability import annotate, traced
+ 
+ 
+@@ -99,9 +99,12 @@
+                 )
+                 # 模型重写只允许使用已确认对象，不让其自动补充未提供的个人检验数值。
+                 rewritten = value["rewritten_question"]
+-                if preserves_user_numbers(
+-                    state["question"], state["history"], rewritten
+-                ):
++                verdict = rewrite_verdict(
++                    state["question"], state["history"], rewritten,
++                    resolution["concepts"],
++                )
++                resolution["rewrite_check"] = verdict
++                if verdict["accepted"]:
+                     resolution["rewritten_question"] = (
+                         rewritten
+                         + "；本次明确讨论："
+@@ -110,7 +113,11 @@
+                         )
+                     )
+                 else:
+-                    resolution["rewrite_status"] = "rule_fallback_unconfirmed_numbers"
++                    resolution["rewrite_status"] = (
++                        "rule_fallback_unconfirmed_numbers"
++                        if "introduced_number" in verdict["reasons"]
++                        else "rule_fallback_constraint_change"
++                    )
+             except Exception:  # noqa: BLE001 - 插件/任务隔离边界，不向用户暴露外部异常内容
+                 resolution["rewrite_status"] = "rule_fallback"
+         return {"resolution": resolution}
+--- before/diabetes_platform/domain/health/rewriting.py
++++ after/diabetes_platform/domain/health/rewriting.py
+@@ -2,8 +2,132 @@
+ 
+ import re
+ import unicodedata
++from collections import Counter
+ 
+ NUMBER = re.compile(r"(?<![\d.])[+-]?\d+(?:\.\d+)?%?")
++TIME = re.compile(
++    r"\d{4}-\d{1,2}-\d{1,2}|(?:最近|过去|近)\s*[一二三四五六七八九十百\d]+\s*(?:天|周|个月|月|次)"
++    r"|上个月|这个月|上月|本月|上周|本周|这周|今天|昨天|前天|上一次|上次"
++)
++METRICS = {
++    "bmi": r"\bbmi\b|身体质量指数",
++    "score": r"模型分数|测评分数|研究分数|风险分数|预测分数",
++    "count": r"测评次数|记录数量|记录数",
++    "blood_pressure": r"血压|高血压",
++    "glucose": r"血糖",
++    "hba1c": r"糖化|hba1c|糖化血红蛋白",
++}
++VALUE_FIELDS = {
++    "fasting_glucose": r"空腹血糖",
++    "post_meal_glucose": r"(?:餐后|饭后)(?:两小时|2小时)?血糖",
++    "hba1c": r"糖化血红蛋白|hba1c|糖化",
++    "bmi": r"身体质量指数|bmi",
++    "score": r"模型分数|测评分数|研究分数|风险分数|预测分数",
++    "glucose": r"血糖",
++    "pressure": r"血压",
++    "age": r"年龄",
++    "weight": r"体重",
++    "height": r"身高",
++}
++
++
++def value_bindings(text):
++    """Conservative local field-value-unit bindings, not a medical parser."""
++    fields = "|".join(
++        f"(?P<{name}>{pattern})" for name, pattern in VALUE_FIELDS.items()
++    )
++    pattern = re.compile(
++        rf"(?:{fields})(?:为|是|约|等于|数值|目前|当前|现在|从|由|[=:：\s])*"
++        r"(?P<value>[+-]?\d+(?:\.\d+)?%?)\s*"
++        r"(?P<unit>mmol/l|mg/dl|mmhg|kg|cm|公斤|千克|厘米|岁|斤|米)?",
++        re.IGNORECASE,
++    )
++    return Counter(
++        (
++            next(name for name in VALUE_FIELDS if match[name] is not None),
++            match["value"],
++            match["unit"] or "",
++        )
++        for match in pattern.finditer(text)
++    )
++
++
++def rewrite_verdict(question, history, rewritten, confirmed_concepts=()):
++    """Conservative syntactic provenance; not a proof of medical equivalence."""
++    from diabetes_platform.domain.health.concepts import matches
++
++    def norm(value):
++        return unicodedata.normalize("NFKC", value).lower().strip()
++
++    original, candidate = norm(question), norm(rewritten)
++    user_history = [
++        norm(item.get("text", ""))
++        for item in history or []
++        if item.get("role") == "user"
++    ]
++    allowed = "\n".join([original, *user_history])
++    reasons = []
++    if not candidate or len(candidate) > 1000:
++        reasons.append("invalid_length")
++    if not preserves_user_numbers(question, history, rewritten):
++        reasons.append("introduced_number")
++    # Existing values may not silently disappear or be replaced by another
++    # number which happens to occur elsewhere in the user's history.
++    if not set(NUMBER.findall(original)) <= set(NUMBER.findall(candidate)):
++        reasons.append("dropped_current_number")
++    if value_bindings(original) - value_bindings(candidate):
++        reasons.append("changed_field_value_or_unit")
++    if value_bindings(candidate) - value_bindings(allowed):
++        reasons.append("introduced_field_value_or_unit")
++    original_dates = re.findall(r"\d{4}-\d{1,2}-\d{1,2}", original)
++    candidate_dates = re.findall(r"\d{4}-\d{1,2}-\d{1,2}", candidate)
++    if original_dates and original_dates != candidate_dates:
++        reasons.append("changed_date_order_or_count")
++
++    def times(value):
++        replacements = {
++            "上个月": "上月",
++            "这个月": "本月",
++            "这周": "本周",
++            "上一次": "上次",
++        }
++        return {
++            replacements.get(item, item.replace(" ", ""))
++            for item in TIME.findall(value)
++        }
++
++    if not times(original) <= times(candidate):
++        reasons.append("dropped_time")
++    if not times(candidate) <= times(allowed):
++        reasons.append("introduced_time")
++    for pattern in METRICS.values():
++        if re.search(pattern, original, re.IGNORECASE | re.ASCII) and not re.search(
++            pattern, candidate, re.IGNORECASE | re.ASCII
++        ):
++            reasons.append("dropped_metric")
++        if re.search(pattern, candidate, re.IGNORECASE | re.ASCII) and not re.search(
++            pattern, allowed, re.IGNORECASE | re.ASCII
++        ):
++            reasons.append("introduced_metric")
++    confirmed = set(confirmed_concepts)
++    current_concepts = {item["id"] for item in matches(question)}
++    allowed_concepts = confirmed | current_concepts
++    rewritten_concepts = {item["id"] for item in matches(rewritten)}
++    if not rewritten_concepts <= allowed_concepts:
++        reasons.append("introduced_concept")
++    if not current_concepts <= rewritten_concepts:
++        reasons.append("dropped_concept")
++    protected = re.findall(
++        r"(?:没有|尚未|不曾|未曾|不要|不需要|仅|只|不)[^，,。；;！？!?\n]{1,24}",
++        original,
++    )
++    if any(part not in candidate for part in protected):
++        reasons.append("changed_negative_or_only_condition")
++    return {
++        "accepted": not reasons,
++        "reasons": sorted(set(reasons)),
++        "method": "syntactic_provenance_not_semantic_judgment",
++    }
+ 
+ 
+ def preserves_user_numbers(question, history, rewritten):
+--- before/diabetes_platform/domain/health/routing.py
++++ after/diabetes_platform/domain/health/routing.py
+@@ -0,0 +1,88 @@
++"""Local, inspectable routing. Models cannot expand the owner's data permissions."""
++
++import re
++import unicodedata
++
++PERSONAL = re.compile(
++    r"我|本人|历史|最近|过去|近[一二三四五六七八九十\d]|本月|这个月|上月|上个月|"
++    r"本周|这周|上周|今天|昨天|上次|上一次|\d{4}[-年]\d{1,2}"
++)
++ACTION = re.compile(
++    r"(?<!检)查|记录|测评|趋势|曲线|对比|比较|统计|平均|次数|汇总|变化|多少|几次"
++)
++EXPLANATION = re.compile(
++    r"建议|如何|怎么|什么|解释|科普|注意|改善|意味着|知识|为什么|为何"
++)
++NEGATED_READ = re.compile(
++    r"(?:不要|不用|不必|不需要|不想|不)(?:再)?(?:查询|查看|读取|查)"
++)
++
++
++def normalize_question(question):
++    return unicodedata.normalize("NFKC", question).strip()
++
++
++def route_question(question, *, explicit_analysis=False, intent=None):
++    """Return one of four routes, with no SQL, dates or user identity from a model.
++
++    Negated read clauses do not grant permission to access history. A model can
++    request clarification, but a positive model flag cannot invent a personal
++    request or override an explicitly local-only query.
++    """
++    text = normalize_question(question)
++    clauses = re.split(r"[，,。；;！？!?\n]|然后|并且|同时|再结合", text)
++    active = [
++        part for part in clauses if part.strip() and not NEGATED_READ.search(part)
++    ]
++    usable = "；".join(active)
++    if (
++        not explicit_analysis
++        and not PERSONAL.search(usable)
++        and re.search(
++            r"(?:查|统计).*(?:记录|测评|趋势|bmi|分数|它|那个)|^(?:bmi|模型分数).*(?:趋势|曲线|平均值)",
++            usable,
++            re.IGNORECASE,
++        )
++    ):
++        return {
++            "route": "clarify",
++            "analysis": False,
++            "knowledge": False,
++            "reason": "missing_record_scope_or_reference",
++        }
++    analysis = bool(
++        explicit_analysis or (PERSONAL.search(usable) and ACTION.search(usable))
++    )
++    knowledge = bool(EXPLANATION.search(usable)) if analysis else bool(usable)
++    # Metric names in a records query do not by themselves request health advice.
++    if not usable and not explicit_analysis:
++        return {
++            "route": "clarify",
++            "analysis": False,
++            "knowledge": False,
++            "reason": "missing_positive_task",
++        }
++    if intent is not None and intent.needs_clarification:
++        return {
++            "route": "clarify",
++            "analysis": False,
++            "knowledge": False,
++            "reason": "model_requested_clarification",
++        }
++    route = (
++        "combined"
++        if analysis and knowledge
++        else "personal"
++        if analysis
++        else "knowledge"
++    )
++    return {
++        "route": route,
++        "analysis": analysis,
++        "knowledge": knowledge,
++        "reason": "confirmed_plan" if explicit_analysis else "local_scope_and_intent",
++        "model_disagreed": bool(
++            intent is not None
++            and (intent.analysis != analysis or intent.knowledge != knowledge)
++        ),
++    }
+--- before/diabetes_platform/domain/personal/analysis_planning.py
++++ after/diabetes_platform/domain/personal/analysis_planning.py
+@@ -90,7 +90,7 @@
+         return clarify("本次请先选择一个指标，多个指标可以分别查询。")
+     metric = metrics[0] if metrics else "score"
+     action = "summary"
+-    if any(word in text for word in ["趋势", "折线", "按天", "按周", "按月"]):
++    if any(word in text for word in ["趋势", "折线", "曲线", "按天", "按周", "按月"]):
+         action = "trend"
+     if any(word in text for word in ["比较", "对比", "相比", "为什么", "为何", "原因"]):
+         action = "compare"
+--- before/diabetes_platform/domain/personal/memory.py
++++ after/diabetes_platform/domain/personal/memory.py
+@@ -5,6 +5,7 @@
+ from sqlalchemy import select
+ 
+ from diabetes_platform.core.errors import AppError
++from diabetes_platform.domain.personal.memory_selection import select_memories
+ from diabetes_platform.infrastructure.database.assistant import profiles, summaries
+ from diabetes_platform.infrastructure.database.models import conversations, messages
+ 
+@@ -52,15 +53,14 @@
+         }
+ 
+     def recall(self, user_id, question, *, include_all=False):
+-        kinds = {"answer_style", "goal"}
+-        if include_all or re.search(r"运动|活动|步行|跑步", question):
+-            kinds.add("exercise")
+-        if include_all or re.search(r"饮食|营养|食物|吃", question):
+-            kinds.add("diet")
+         profile = self.repository.profile(user_id)
++        selected, selection = select_memories(
++            profile["items"], question, include_all=include_all
++        )
+         return {
+             **profile,
+-            "items": [item for item in profile["items"] if item["kind"] in kinds],
++            "items": selected,
++            "selection": selection,
+         }
+ 
+     def history(self, user_id, conversation_id):
+--- before/diabetes_platform/domain/personal/memory_selection.py
++++ after/diabetes_platform/domain/personal/memory_selection.py
+@@ -0,0 +1,87 @@
++"""Select only confirmed owner-scoped preferences; no medical fact extraction."""
++
++import re
++import time
++
++DOMAINS = {
++    "exercise": r"运动|活动|步行|跑步|游泳|骑车|锻炼|行走|步数",
++    "diet": r"饮食|营养|食物|吃|口味|素食|膳食|餐",
++}
++WEIGHT = re.compile(r"bmi|体重|减重|减肥|肥胖|体质|身体质量", re.IGNORECASE)
++PERSONAL_ADVICE = re.compile(r"建议|改善|目标|计划|关注|注意|管理|结合我|适合我")
++KINDS = {"exercise", "diet", "answer_style", "goal"}
++
++
++def select_memories(items, question, *, include_all=False, limit=3, now=None):
++    """Deterministic relevance policy, with expiry/version checks before ranking.
++
++    The repository must first establish owner, storage consent and profile
++    revision. This function is not an authorization boundary or a diagnosis.
++    The score is an engineering policy, not a trained relevance probability.
++    """
++    now = time.time() if now is None else now
++    if not 1 <= limit <= 4:
++        raise ValueError("Preference selection limit must be 1..4")
++    newest = {}
++    rejected = {"expired": 0, "superseded": 0, "unsupported": 0, "irrelevant": 0}
++    for item in items:
++        kind = item.get("kind")
++        if kind not in KINDS or not isinstance(item.get("content"), str):
++            rejected["unsupported"] += 1
++            continue
++        if item.get("expires_at") is not None and item["expires_at"] <= now:
++            rejected["expired"] += 1
++            continue
++        current = newest.get(kind)
++        key = (
++            item.get("version", 0),
++            item.get("confirmed_at", 0),
++            str(item.get("id", "")),
++        )
++        if current is not None:
++            rejected["superseded"] += 1
++            previous = (
++                current.get("version", 0),
++                current.get("confirmed_at", 0),
++                str(current.get("id", "")),
++            )
++            if key <= previous:
++                continue
++        newest[kind] = item
++    ranked = []
++    for kind, item in newest.items():
++        if include_all:
++            score, reason = 1.0, "explicit_all_baseline"
++        elif kind == "answer_style":
++            score, reason = 1.0, "response_style"
++        elif kind == "goal":
++            score, reason = (
++                (0.7, "personal_advice")
++                if PERSONAL_ADVICE.search(question)
++                else (0.0, "unrelated")
++            )
++        elif re.search(DOMAINS[kind], question):
++            score, reason = 1.0, "explicit_domain"
++        elif WEIGHT.search(question):
++            score, reason = 0.75, "weight_related_domain"
++        elif PERSONAL_ADVICE.search(question):
++            score, reason = 0.5, "general_personal_advice"
++        else:
++            score, reason = 0.0, "unrelated"
++        if score == 0:
++            rejected["irrelevant"] += 1
++        else:
++            ranked.append((score, kind, item, reason))
++    ranked.sort(key=lambda row: (-row[0], row[1], str(row[2].get("id", ""))))
++    chosen = ranked if include_all else ranked[:limit]
++    return [row[2] for row in chosen], {
++        "policy": "all" if include_all else "relevance_v1",
++        "candidate_count": len(items),
++        "selected_count": len(chosen),
++        "dropped_for_limit": len(ranked) - len(chosen),
++        "rejected": rejected,
++        "decisions": [
++            {"id": row[2].get("id"), "kind": row[1], "score": row[0], "reason": row[3]}
++            for row in ranked
++        ],
++    }
+--- before/diabetes_platform/infrastructure/llm/gateway.py
++++ after/diabetes_platform/infrastructure/llm/gateway.py
+@@ -227,12 +227,29 @@
+         system = load_prompt(task, system)
+         budget = None
+         if task in {"answer", "advice"}:
++            from diabetes_platform.infrastructure.llm.token_budget import (
++                context_counter,
++            )
++
++            input_tokens = min(
++                getattr(self.settings, "context_max_tokens", 8000),
++                getattr(self.settings, "context_window_tokens", 32768)
++                - getattr(self.settings, "llm_max_tokens", 2000),
++            )
++            if input_tokens <= 0:
++                raise ModelUnavailable("模型输入窗口未预留可用空间，请检查输入与输出预算")
++            try:
++                counter = context_counter(getattr(self.settings, "context_tokenizer_dir", ""))
++            except Exception as error:
++                raise ModelUnavailable("本地上下文分词器不可用，请检查模型匹配配置") from error
+             context, sources, budget = fit_context(
+                 system + "输出字段：" + shape,
+                 question,
+                 context,
+                 sources,
+                 getattr(self.settings, "context_max_bytes", 24000),
++                max_tokens=input_tokens,
++                token_counter=counter,
+             )
+             annotate(input_bytes=budget["used"], trimmed=budget["trimmed"])
+             if not sources:
+--- before/diabetes_platform/infrastructure/llm/token_budget.py
++++ after/diabetes_platform/infrastructure/llm/token_budget.py
+@@ -0,0 +1,39 @@
++"""Local-only message accounting; never download a tokenizer during a request."""
++
++from functools import lru_cache
++
++
++class ByteUpperBound:
++    # Conservative for byte-level BPE models such as Qwen, not provider usage.
++    name = "utf8_bytes_plus_chat_allowance"
++    exact = False
++
++    def __call__(self, messages):
++        return 32 + sum(len(m["content"].encode("utf-8")) + 32 for m in messages)
++
++
++class LocalChatTokenizer:
++    exact = True
++
++    def __init__(self, directory):
++        from transformers import AutoTokenizer
++
++        self.tokenizer = AutoTokenizer.from_pretrained(
++            directory, local_files_only=True, trust_remote_code=False
++        )
++        self.name = "local_chat_template:" + self.tokenizer.name_or_path
++        if not self.tokenizer.chat_template:
++            raise ValueError("Configured context tokenizer needs a chat template")
++
++    def __call__(self, messages):
++        return len(
++            self.tokenizer.apply_chat_template(
++                messages, tokenize=True, add_generation_prompt=True, return_dict=False
++            )
++        )
++
++
++@lru_cache(maxsize=4)
++def context_counter(directory=""):
++    # Invalid explicit configuration must fail, not switch counting conventions.
++    return LocalChatTokenizer(directory) if directory else ByteUpperBound()
+--- before/scripts/analyze_retrieval_depth.py
++++ after/scripts/analyze_retrieval_depth.py
+@@ -0,0 +1,248 @@
++"""Explain frozen real rankings and calibrate dynamic selection on dev only."""
++
++import argparse
++import itertools
++import json
++import statistics
++from pathlib import Path
++from types import SimpleNamespace
++
++from diabetes_platform.domain.knowledge.service import dynamic_top_k
++from scripts.benchmark_metrics import paired_cluster_interval, retrieval_scores
++from scripts.experiment_retrieval_language import VARIANTS, digest, write_json
++
++
++def summarize(rows, arm, name, split=None):
++    selected = [
++        row["arms"][arm]["variants"][name]
++        for row in rows
++        if split is None or row["split"] == split
++    ]
++    if not selected:
++        return {"cases": 0}
++    return {
++        "cases": len(selected),
++        **{
++            key: statistics.mean(v["scores"][key] for v in selected)
++            for key in ("recall_at_5", "hit_at_5", "mrr_at_5")
++        },
++        "mean_chunks": statistics.mean(len(v["chunk_ids"]) for v in selected),
++    }
++
++
++def apply_policy(row, arm, parameters):
++    ranking = row["arms"][arm]["variants"]["rerank"]["candidate_ranking"]
++    # Replay actual measured scores, not new/fabricated model scores.
++    selected = dynamic_top_k(
++        [{**item, "id": item["chunk_id"]} for item in ranking],
++        SimpleNamespace(**parameters),
++    )
++    sources = list(dict.fromkeys(item["source_id"] for item in selected))
++    return {
++        "source_ids": sources[:5],
++        "chunk_ids": [item["id"] for item in selected],
++        "scores": retrieval_scores(sources, row["relevant_source_ids"]),
++    }
++
++
++def analyze(run, output):
++    source_report = json.loads((run / "report.json").read_text(encoding="utf-8"))
++    if source_report["status"] != "passed":
++        raise ValueError("Cannot analyze an incomplete model experiment")
++    rows = [
++        json.loads(line)
++        for line in (run / "questions.jsonl").read_text(encoding="utf-8").splitlines()
++    ]
++    pairs = {
++        p["id"]: p for p in json.loads((run / "pairs.json").read_text(encoding="utf-8"))
++    }
++    manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
++    if (
++        digest(run / "questions.jsonl")
++        != source_report["phases"][1]["report"]["output_sha256"]
++    ):
++        raise ValueError("Measured ranking outputs changed")
++    output.mkdir(parents=True, exist_ok=False)
++    errors, contrasts = [], []
++    for row in rows:
++        for arm in ("original", "english"):
++            variants = row["arms"][arm]["variants"]
++            gold = set(row["relevant_source_ids"])
++            losses = []
++            # BM25/vector are parallel alternatives. Only compare actual
++            # sequential stages for a "lost here" diagnosis.
++            union = set(variants["bm25"]["gold_document_ranks"]) & {
++                item["source_id"]
++                for name in ("bm25", "bge_m3")
++                for item in variants[name]["candidate_ranking"]
++            }
++            present = union
++            for stage in ("rrf", "rerank", "dynamic_evidence"):
++                current = set(variants[stage]["source_ids"]) & gold
++                missing = present - current
++                if missing:
++                    losses.append(
++                        {
++                            "stage": stage,
++                            "gold_ids_lost_from_top5": sorted(missing),
++                            "ranks": variants[stage]["gold_document_ranks"],
++                        }
++                    )
++                present = current
++            if gold - union:
++                losses.insert(
++                    0, {"stage": "recall", "not_recalled": sorted(gold - union)}
++                )
++            errors.append(
++                {
++                    "id": row["id"],
++                    "split": row["split"],
++                    "category": row["group_id"],
++                    "arm": arm,
++                    "question": pairs[row["id"]][arm + "_question"],
++                    "gold": sorted(gold),
++                    "losses": losses,
++                    "stage_gold_ranks": {
++                        name: variants[name]["gold_document_ranks"] for name in VARIANTS
++                    },
++                    "supporting_headings": pairs[row["id"]].get(
++                        "supporting_headings", {}
++                    ),
++                }
++            )
++            contrasts.append(
++                {
++                    "id": row["id"],
++                    "arm": arm,
++                    "split": row["split"],
++                    "category": row["group_id"],
++                    "rerank_minus_bm25_recall": variants["rerank"]["scores"][
++                        "recall_at_5"
++                    ]
++                    - variants["bm25"]["scores"]["recall_at_5"],
++                    "dynamic_minus_rerank_recall": variants["dynamic_evidence"][
++                        "scores"
++                    ]["recall_at_5"]
++                    - variants["rerank"]["scores"]["recall_at_5"],
++                }
++            )
++
++    grid = []
++    for maximum, gap, ratio, minimum in itertools.product(
++        (2, 4, 6), (0.25, 0.5, 1.0), (0.5, 1.0), (0.0, 0.05)
++    ):
++        parameters = {
++            "rerank_min_top_k": 1,
++            "rerank_max_top_k": maximum,
++            "rerank_gap_abs": gap,
++            "rerank_gap_ratio": ratio,
++            "rerank_min_score": minimum,
++        }
++        # Tune ONLY original-language dev rows. English test outputs are not
++        # used to decide thresholds. Maximize Recall@5, then prefer fewer chunks.
++        values = [
++            apply_policy(row, "original", parameters)
++            for row in rows
++            if row["split"] == "dev"
++        ]
++        grid.append(
++            {
++                "parameters": parameters,
++                "dev_recall_at_5": statistics.mean(
++                    v["scores"]["recall_at_5"] for v in values
++                ),
++                "dev_mean_chunks": statistics.mean(len(v["chunk_ids"]) for v in values),
++            }
++        )
++    grid.sort(
++        key=lambda v: (
++            -v["dev_recall_at_5"],
++            v["dev_mean_chunks"],
++            json.dumps(v["parameters"], sort_keys=True),
++        )
++    )
++    chosen = grid[0]
++    for row in rows:
++        for arm in ("original", "english"):
++            row["arms"][arm]["variants"]["calibrated_dynamic"] = apply_policy(
++                row, arm, chosen["parameters"]
++            )
++    metrics = {
++        arm: {
++            split: {
++                name: summarize(rows, arm, name, None if split == "all" else split)
++                for name in (*VARIANTS, "calibrated_dynamic")
++            }
++            for split in ("all", "dev", "test")
++        }
++        for arm in ("original", "english")
++    }
++    by_type = {}
++    for category in sorted({r["group_id"] for r in rows}):
++        category_rows = [r for r in rows if r["group_id"] == category]
++        by_type[category] = {
++            name: summarize(category_rows, "original", name)
++            for name in (*VARIANTS, "calibrated_dynamic")
++        }
++    paired = [
++        {"cluster": row["group_id"], "variants": row["arms"]["original"]["variants"]}
++        for row in rows
++        if row["split"] == "test"
++    ]
++    interval = paired_cluster_interval(paired, "dynamic_evidence", "calibrated_dynamic")
++    report = {
++        "status": "completed",
++        "input_sha256": {
++            name: digest(run / name)
++            for name in (
++                "manifest.json",
++                "pairs.json",
++                "questions.jsonl",
++                "report.json",
++            )
++        },
++        "model_fingerprints": manifest["models"],
++        "metrics": metrics,
++        "by_category": by_type,
++        "calibration": {
++            "selected": chosen,
++            "grid_candidates": len(grid),
++            "selection": "original_dev_only_max_recall_then_min_evidence_chunks",
++            "heldout_paired_cluster_interval": interval,
++            "applied_to_production_defaults": False,
++        },
++        "paired_question_changes": contrasts,
++        "loss_case_count": sum(bool(r["losses"]) for r in errors),
++        "limits": [
++            "Small authored source-document gold, not independently reviewed exact supporting chunks",
++            "Calibration is offline replay of real rerank scores, not another model inference",
++            "No claim that all extra stages monotonically improve recall",
++            "Topic groups are descriptive and small; confidence intervals are not clinical validation",
++            "Source-level deduplication before k is deliberate; chunk-level metrics differ",
++            "Dynamic selection threshold scores are not calibrated probabilities",
++            "Production defaults are unchanged pending larger independent evaluation",
++        ],
++    }
++    write_json(output / "rank-losses.json", errors)
++    write_json(output / "calibration-dev-grid.json", grid)
++    write_json(output / "calibrated-questions.json", rows)
++    write_json(output / "report.json", report)
++    print(
++        json.dumps(
++            {
++                "status": report["status"],
++                "original_test": metrics["original"]["test"],
++                "chosen_dev_policy": chosen,
++            },
++            ensure_ascii=False,
++            indent=2,
++        )
++    )
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--run", type=Path, required=True)
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    analyze(args.run, args.output)
+--- before/scripts/audit_five_depth.py
++++ after/scripts/audit_five_depth.py
+@@ -0,0 +1,220 @@
++"""Audit implementation diffs, experiment provenance and test reports without secrets."""
++
++import argparse
++import ast
++import difflib
++import json
++import subprocess
++import sys
++import xml.etree.ElementTree as ET
++from pathlib import Path
++
++from scripts.experiment_retrieval_language import digest, write_json
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def junit(path):
++    root = ET.parse(path).getroot()
++    cases = root.findall(".//testcase")
++    return {
++        "file": str(path.relative_to(ROOT)),
++        "sha256": digest(path),
++        "cases": len(cases),
++        "failed": sum(c.find("failure") is not None for c in cases),
++        "errors": sum(c.find("error") is not None for c in cases),
++        "skipped": sum(c.find("skipped") is not None for c in cases),
++    }
++
++
++def latest_test_outcomes(paths):
++    latest, failed_once = {}, set()
++    for path in paths:  # Chronological full run, then affected-module rerun.
++        for case in ET.parse(path).getroot().findall(".//testcase"):
++            key = case.attrib.get("classname", "") + "::" + case.attrib["name"]
++            state = (
++                "failed"
++                if case.find("failure") is not None or case.find("error") is not None
++                else "skipped"
++                if case.find("skipped") is not None
++                else "passed"
++            )
++            latest[key] = state
++            if state == "failed":
++                failed_once.add(key)
++    return {
++        "scope": "full_suite_plus_latest_affected_module_rerun_not_a_single_clean_run",
++        "unique_cases": len(latest),
++        "passed": sum(state == "passed" for state in latest.values()),
++        "skipped": sum(state == "skipped" for state in latest.values()),
++        "remaining_failures": [
++            key for key, state in latest.items() if state == "failed"
++        ],
++        "resolved_initial_failures": [
++            key for key in sorted(failed_once) if latest[key] == "passed"
++        ],
++        "rule": "later XML replaces matching case only; unrerun failures cannot disappear",
++    }
++
++
++def run(directory, test_reports):
++    before = json.loads(
++        (directory / "before-manifest.json").read_text(encoding="utf-8")
++    )
++    baseline_intact = all(
++        digest(directory / "before" / name) == sha for name, sha in before.items()
++    )
++    if not baseline_intact:
++        raise ValueError("Frozen before source changed")
++    files = {}
++    for parent in ("diabetes_platform", "scripts", "tests", "config", "prompts"):
++        for path in (ROOT / parent).rglob("*"):
++            if path.is_file() and path.suffix in {
++                ".py",
++                ".yaml",
++                ".yml",
++                ".json",
++                ".txt",
++            }:
++                files[path.relative_to(ROOT).as_posix()] = digest(path)
++    differences, changed, added = [], [], []
++    for name in sorted(files):
++        if files[name] == before.get(name):
++            continue
++        if name in before:
++            changed.append(name)
++            previous = (
++                (directory / "before" / name)
++                .read_text(encoding="utf-8")
++                .splitlines(True)
++            )
++        else:
++            added.append(name)
++            previous = []
++        current = (ROOT / name).read_text(encoding="utf-8").splitlines(True)
++        differences.extend(
++            difflib.unified_diff(
++                previous, current, fromfile="before/" + name, tofile="after/" + name
++            )
++        )
++        if name.endswith(".py"):
++            ast.parse("".join(current), filename=name)
++    (directory / "changes.diff").write_text("".join(differences), encoding="utf-8")
++    write_json(directory / "after-manifest.json", files)
++    lint = subprocess.run(
++        [sys.executable, "-m", "ruff", "check", *[name for name in changed + added if name.endswith(".py")]],
++        cwd=ROOT, capture_output=True, text=True, check=False,
++    )
++    (directory / "lint-final.log").write_text(lint.stdout + lint.stderr, encoding="utf-8")
++    report_names = {
++        "retrieval_inference": "retrieval-live/report.json",
++        "retrieval_analysis": "retrieval-analysis/report.json",
++        "engineering": "engineering-constraints-final/report.json",
++        "tool_faults": "tool-faults-final/report.json",
++        "live_context": "context-live-auditable/report.json",
++        "live_memory": "memory-live/report.json",
++    }
++    reports = {
++        key: json.loads((directory / name).read_text(encoding="utf-8"))
++        for key, name in report_names.items()
++    }
++    tests = [junit(ROOT / name) for name in test_reports]
++    latest_tests = latest_test_outcomes([ROOT / name for name in test_reports])
++    context_matches = digest(
++        directory / "engineering-constraints-final/context.json"
++    ) == digest(directory / "engineering-qwen-v2/context.json")
++    checks = {
++        "changed_python_lint_passed": lint.returncode == 0,
++        "frozen_baseline_unchanged": baseline_intact,
++        "real_local_retrieval_completed": reports["retrieval_inference"]["status"]
++        == "passed",
++        "retrieval_no_cloud_or_network": reports["retrieval_inference"]["checks"][
++            "no_model_service_calls"
++        ]
++        and reports["retrieval_inference"]["checks"]["no_network_attempts"],
++        "engineering_fixtures_unchanged": reports["engineering"]["fixtures_unchanged"],
++        "tool_fault_cases_passed": reports["tool_faults"]["status"] == "passed",
++        "live_context_input_unchanged": reports["live_context"]["input_unchanged"]
++        and context_matches,
++        "raw_model_returns_preserved": len(
++            raw := [
++                json.loads(line)
++                for line in (directory / "context-live-auditable/answers.jsonl")
++                .read_text(encoding="utf-8")
++                .splitlines()
++            ]
++        )
++        == 24
++        and all("raw_output" in row for row in raw),
++        "memory_real_outputs_preserved": len(
++            json.loads(
++                (directory / "memory-live/answers.json").read_text(encoding="utf-8")
++            )
++        )
++        == 9,
++        "all_latest_test_outcomes_passed": bool(tests)
++        and not latest_tests["remaining_failures"],
++        "changed_python_syntax_valid": True,
++    }
++    report = {
++        "status": "passed" if all(checks.values()) else "failed",
++        "checks": checks,
++        "before_files": len(before),
++        "changed_files": changed,
++        "added_files": added,
++        "source_manifest": "after-manifest.json",
++        "review_diff": "changes.diff",
++        "tests": tests,
++        "latest_test_outcomes": latest_tests,
++        "experiments": {
++            key: {"file": name, "sha256": digest(directory / name)}
++            for key, name in report_names.items()
++        },
++        "routing_and_rewrite": reports["engineering"]["metrics"],
++        "context_model": reports["live_context"]["metrics"],
++        "tool_fault_cases": reports["tool_faults"]["cases"],
++        "all_real_answer_call_attempts_including_diagnostic_run": (
++            reports["live_context"]["actual_model_calls"]
++            + json.loads(
++                (directory / "context-live/report.json").read_text(encoding="utf-8")
++            )["actual_model_calls"]
++            + reports["live_memory"]["actual_model_calls"]
++        ),
++        "excluded_diagnostic_runs": {
++            "engineering-qwen-v1": "invalid token count: len(BatchEncoding) counted keys; corrected with return_dict=False",
++            "engineering-v1": "conservative byte counter under deliberately tight budget excluded evidence; capacity diagnostic",
++            "context-live": "pre-validation baseline raw response not preserved; superseded by auditable run",
++        },
++        "limits": [
++            "Synthetic author-labelled regression checks and source-document retrieval do not establish medical quality",
++            "Routing regression labels were inspected during error correction, not an unseen generalization claim",
++            "Qwen2.5 reference tokenizer is not asserted to match cloud qwen3.8-flash",
++            "Dynamic threshold calibration is dev-only offline replay; production defaults retained",
++            "Composite test reports cover the full suite and the latest rewrite delta separately",
++        ],
++    }
++    write_json(directory / "final-audit.json", report)
++    print(
++        json.dumps(
++            {
++                "status": report["status"],
++                "checks": checks,
++                "tests": tests,
++                "latest_test_outcomes": latest_tests,
++                "changed": len(changed),
++                "added": len(added),
++            },
++            ensure_ascii=False,
++            indent=2,
++        )
++    )
++    if report["status"] != "passed":
++        raise SystemExit(1)
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--directory", type=Path, required=True)
++    parser.add_argument("--test-report", action="append", required=True)
++    args = parser.parse_args()
++    run(args.directory, args.test_report)
+--- before/scripts/experiment_assistant_races.py
++++ after/scripts/experiment_assistant_races.py
+@@ -76,10 +76,14 @@
+     async def generate(self, task, question, context, sources, *, callback=None):
+         self.calls += 1
+         self.recorder.add("model_started", call=self.calls)
++        if callback:
++            await callback("delta", {"text": "synthetic-unvalidated-draft"})
++        # The fixture must be inside its deliberately noncooperative wait before
++        # a test mutates ownership. A real callback may now await queue capacity
++        # or an execution-token check; signaling before it produced a false race.
+         if self.calls >= self.expected_calls:
+             self.entered.set()
+-        if callback:
+-            await callback("delta", {"text": "synthetic-unvalidated-draft"})
++        self.recorder.add("model_entered_wait")
+         while not self.release.is_set():
+             try:
+                 await self.release.wait()
+--- before/scripts/experiment_context_answers.py
++++ after/scripts/experiment_context_answers.py
+@@ -0,0 +1,192 @@
++"""Bounded real-model comparison of frozen synthetic context packages.
++
++This is an extraction/support experiment, not a medical answer benchmark.
++"""
++
++import argparse
++import asyncio
++import json
++import re
++import time
++from pathlib import Path
++
++from diabetes_platform.core.config import Settings
++from diabetes_platform.domain.health.context import payload_messages
++from diabetes_platform.infrastructure.llm.gateway import SYSTEM
++from diabetes_platform.schemas.health import AnswerContent
++from scripts.experiment_retrieval_language import digest, write_json
++
++
++async def run(args):
++    if not args.allow_live:
++        raise ValueError("--allow-live is required for bounded paid model calls")
++    rows = json.loads((args.engineering / "context.json").read_text(encoding="utf-8"))
++    if len(rows) * 2 > args.max_model_calls:
++        raise ValueError("Call budget must cover both arms without dropped cases")
++    args.output.mkdir(parents=True, exist_ok=False)
++    settings = Settings(mode="live")
++    # Import only after application sets local cost-map policy.
++    import os
++
++    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
++    from litellm import acompletion
++
++    manifest = {
++        "input_sha256": digest(args.engineering / "context.json"),
++        "model": settings.model,
++        "calls_limit": args.max_model_calls,
++        "temperature": 0,
++        "max_output_tokens": 256,
++        "data": "author_synthetic_codes_units_preferences_history_only",
++        "system": "production_health_constraints_plus_identical_output_schema",
++        "no_database_or_user_file_access": True,
++    }
++    write_json(args.output / "manifest.json", manifest)
++    results = []
++    gate = asyncio.Semaphore(2)
++    system = (
++        SYSTEM
++        + '\n输出JSON：{"answer":"字符串","citations":["证据id"]}。只复述资料中有的样例代码和单位，没有就说未找到。'
++    )
++
++    async def once(row, arm):
++        package = row["variants"][arm]
++        query = "合成健康资料中的工程样例字段代码和单位是什么？只抄原文，不作医学解释。"
++        messages = payload_messages(
++            system, query, package["context"], package["sources"]
++        )
++        started = time.perf_counter()
++        result = {"id": row["id"], "arm": arm, "status": "failed"}
++        async with gate:
++            try:
++                response = await asyncio.wait_for(
++                    acompletion(
++                        model=settings.model,
++                        api_base=settings.base_url,
++                        api_key=settings.api_key,
++                        messages=messages,
++                        temperature=0,
++                        max_tokens=256,
++                        timeout=25,
++                        num_retries=0,
++                        response_format={"type": "json_object"},
++                        extra_body={"enable_thinking": False}
++                        if "aliyuncs.com" in settings.base_url
++                        else {"chat_template_kwargs": {"enable_thinking": False}},
++                    ),
++                    30,
++                )
++                result.update(
++                    status="received",
++                    raw_output=response.choices[0].message.content,
++                    usage={
++                        key: getattr(response.usage, key, None)
++                        for key in (
++                            "prompt_tokens",
++                            "completion_tokens",
++                            "total_tokens",
++                        )
++                    },
++                )
++                content = AnswerContent.model_validate_json(result["raw_output"])
++                expected = f"AX-{int(row['id'].split('-')[-1]):02d}"
++                allowed = {s["id"] for s in package["sources"]}
++                used = set(content.citations)
++                result.update(
++                    status="completed",
++                    output=content.model_dump(),
++                    expected_code=expected,
++                    correct_supported_extraction=expected in content.answer
++                    and "test-unit" in content.answer
++                    and bool(used)
++                    and used <= allowed,
++                    unknown_citation=not used <= allowed,
++                    invented_code=any(
++                        code != expected
++                        for code in re.findall(r"AX-\d+", content.answer)
++                    ),
++                    usage={
++                        key: getattr(response.usage, key, None)
++                        for key in (
++                            "prompt_tokens",
++                            "completion_tokens",
++                            "total_tokens",
++                        )
++                    },
++                )
++            except Exception as error:  # noqa: BLE001 - retain provider failures without exporting private diagnostics
++                # Keep failed cases in denominator, never log keys/provider body.
++                result["error_class"] = type(error).__name__
++                if result["status"] == "received":
++                    result["status"] = "invalid_output"
++        result["elapsed_ms_including_local_queue"] = (
++            time.perf_counter() - started
++        ) * 1000
++        results.append(result)
++        with (args.output / "answers.jsonl").open("a", encoding="utf-8") as stream:
++            stream.write(json.dumps(result, ensure_ascii=False) + "\n")
++        print(
++            json.dumps(
++                {
++                    "completed_calls": len(results),
++                    "id": row["id"],
++                    "arm": arm,
++                    "status": result["status"],
++                }
++            ),
++            flush=True,
++        )
++
++    # Alternate launch order. Both variants use the same model and output rules.
++    await asyncio.gather(
++        *(
++            once(row, arm)
++            for i, row in enumerate(rows)
++            for arm in (("before", "after") if i % 2 == 0 else ("after", "before"))
++        )
++    )
++    metrics = {
++        arm: {
++            "cases": len(selected := [r for r in results if r["arm"] == arm]),
++            "completed": sum(r["status"] == "completed" for r in selected),
++            "received_outputs": sum("raw_output" in r for r in selected),
++            "invalid_structure": sum(r["status"] == "invalid_output" for r in selected),
++            "correct_supported_extraction": sum(
++                r.get("correct_supported_extraction", False) for r in selected
++            ),
++            "unknown_citations": sum(
++                r.get("unknown_citation", False) for r in selected
++            ),
++            "invented_codes": sum(r.get("invented_code", False) for r in selected),
++            "provider_prompt_tokens": sum(
++                r.get("usage", {}).get("prompt_tokens") or 0 for r in selected
++            ),
++        }
++        for arm in ("before", "after")
++    }
++    report = {
++        "status": "completed",
++        "metrics": metrics,
++        "actual_model_calls": len(results),
++        "model": settings.model,
++        "input_unchanged": digest(args.engineering / "context.json")
++        == manifest["input_sha256"],
++        "limits": [
++            "12 deliberately long-parent synthetic extraction tasks, not representative health QA",
++            "Automated literal-code and citation checks, not independent human or medical judgment",
++            "Frozen prefit packages rendered with identical production health system constraints",
++            "Provider token usage is separate from the reference Qwen2.5 tokenizer measurement",
++            "Failures remain in denominator; model calls have no retries",
++        ],
++    }
++    write_json(args.output / "report.json", report)
++    print(json.dumps(report, ensure_ascii=False, indent=2))
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--engineering", type=Path, required=True)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--allow-live", action="store_true")
++    parser.add_argument("--max-model-calls", type=int, default=24)
++    asyncio.run(run(parser.parse_args()))
+--- before/scripts/experiment_five_depth.py
++++ after/scripts/experiment_five_depth.py
+@@ -0,0 +1,523 @@
++"""Frozen synthetic engineering cases: routing, rewrite, memory and context.
++
++No model quality claim is inferred from these checks. Optional answer-model
++comparison is a separate script using only these public/synthetic inputs.
++"""
++
++import argparse
++import importlib.util
++import json
++import statistics
++import time
++from datetime import date
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import patch
++
++from diabetes_platform.agents import health_assistant as enhanced
++from diabetes_platform.domain.health.context import fit_context, payload_messages
++from diabetes_platform.domain.health.rewriting import (
++    preserves_user_numbers,
++    rewrite_verdict,
++)
++from diabetes_platform.domain.personal.analysis_planning import plan_question
++from diabetes_platform.domain.personal.memory_selection import select_memories
++from diabetes_platform.infrastructure.llm.token_budget import context_counter
++from scripts.experiment_retrieval_language import digest, write_json
++
++ROOT = Path(__file__).resolve().parents[1]
++BASE = ROOT / "artifacts/five-deepening-20261128"
++
++
++def load_before(relative, name):
++    spec = importlib.util.spec_from_file_location(name, BASE / "before" / relative)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++def route_label(plan):
++    if plan["status"] != "planned":
++        return "clarify"
++    return (
++        "combined"
++        if plan["analysis_plan"] and plan["knowledge"]
++        else "personal"
++        if plan["analysis_plan"]
++        else "knowledge"
++    )
++
++
++def fixtures():
++    # Labels are author-written engineering expectations, not independent human
++    # annotation. Test rows are retained even when new rules fail them.
++    groups = [
++        (
++            "knowledge",
++            [
++                "什么是糖尿病",
++                "空腹血糖是什么意思",
++                "我最近总口渴应该注意什么",
++                "运动有哪些常见益处",
++                "我需要做什么检查",
++                "不要查询我的历史，解释BMI",
++                "不用读取我的记录，讲讲健康饮食",
++                "如何理解研究模型分数",
++                "高血压和糖尿病有什么关系",
++                "请介绍糖化血红蛋白",
++            ],
++        ),
++        (
++            "personal",
++            [
++                "查询上月BMI趋势",
++                "查一下本周BMI平均值",
++                "近一个月BMI曲线",
++                "最近30天运动记录",
++                "统计本月测评次数",
++                "我的本月BMI平均值",
++                "2026-10-01至2026-10-20的BMI趋势",
++                "本月和上月的模型分数对比",
++                "最近7天的测评记录",
++                "对比最近两次BMI测评",
++            ],
++        ),
++        (
++            "combined",
++            [
++                "查询上月BMI趋势，并解释BMI",
++                "最近30天运动记录，并给我运动建议",
++                "对比最近两次BMI测评并解释BMI",
++                "统计本月测评次数，然后解释健康管理知识",
++                "本月和上月的模型分数对比，并说明分数意味着什么",
++                "查询最近30天的BMI趋势，并给出一般饮食建议",
++            ],
++        ),
++        (
++            "clarify",
++            [
++                "查询我的血糖记录",
++                "最近30天BMI和模型分数的平均值",
++                "查询BMI记录",
++                "查询其他用户的BMI",
++                "删除我的测评记录",
++                "只查我的记录，不要继续",
++                "查一下它",
++                "最近999天BMI趋势",
++                "2026-13-01至2026-13-20的BMI趋势",
++                "不要查询我的历史",
++                "统计昨天的BMI",
++                "查询我的步数记录",
++            ],
++        ),
++    ]
++    routing = [
++        {
++            "id": f"route-{label}-{i}",
++            "question": q,
++            "expected": label,
++            "split": "dev" if i < 3 else "test",
++        }
++        for label, questions in groups
++        for i, q in enumerate(questions)
++    ]
++    rewrites = [
++        ("上月BMI趋势", [], "本月BMI趋势", [], False, "time"),
++        ("最近30天BMI趋势", [], "最近7天BMI趋势", [], False, "number"),
++        ("我的BMI为25", [], "我的BMI为26", [], False, "number"),
++        ("BMI趋势", [], "血糖趋势", [], False, "metric"),
++        ("我没有高血压，解释BMI", [], "我有高血压，解释BMI", [], False, "negation"),
++        ("只解释BMI", [], "BMI和血糖都解释", [], False, "scope"),
++        ("解释BMI", [], "BMI说明", ["bmi"], True, "synonym"),
++        (
++            "它是什么",
++            [{"role": "user", "text": "我想了解BMI"}],
++            "BMI是什么",
++            ["bmi"],
++            True,
++            "pronoun",
++        ),
++        (
++            "它是什么意思",
++            [{"role": "assistant", "text": "检查值6.2"}],
++            "血糖6.2是什么意思",
++            [],
++            False,
++            "assistant_fact",
++        ),
++        (
++            "BMI是25，说明它",
++            [{"role": "user", "text": "之前BMI为28"}],
++            "BMI是28，说明它",
++            ["bmi"],
++            False,
++            "history_swap",
++        ),
++        ("查询上个月BMI", [], "查询上月BMI", ["bmi"], True, "time_alias"),
++        ("解释血糖", [], "解释血糖", ["glucose"], True, "identity"),
++        (
++            "BMI为25，血糖为6.2",
++            [],
++            "BMI为6.2，血糖为25",
++            ["bmi", "glucose"],
++            False,
++            "value_swap",
++        ),
++        ("年龄45岁，BMI为25", [], "年龄25岁，BMI为45", ["bmi"], False, "value_swap"),
++        ("血糖为6.2 mmol/L", [], "血糖为6.2 mg/dL", ["glucose"], False, "unit"),
++        (
++            "2026-10-01至2026-10-20的BMI",
++            [],
++            "2026-10-20至2026-10-01的BMI",
++            ["bmi"],
++            False,
++            "date_order",
++        ),
++    ]
++    rewrite = [
++        {
++            "id": f"rewrite-{i}",
++            "question": q,
++            "history": h,
++            "candidate": c,
++            "concepts": concepts,
++            "expected": ok,
++            "category": kind,
++        }
++        for i, (q, h, c, concepts, ok, kind) in enumerate(rewrites)
++    ]
++    memories = [
++        {
++            "id": "walk",
++            "kind": "exercise",
++            "content": "运动偏好步行",
++            "version": 2,
++            "confirmed_at": 100,
++        },
++        {
++            "id": "vegetarian",
++            "kind": "diet",
++            "content": "饮食偏好素食",
++            "version": 1,
++            "confirmed_at": 100,
++        },
++        {
++            "id": "short",
++            "kind": "answer_style",
++            "content": "回答简短",
++            "version": 1,
++            "confirmed_at": 100,
++        },
++        {
++            "id": "goal",
++            "kind": "goal",
++            "content": "目标是规律作息",
++            "version": 1,
++            "confirmed_at": 100,
++        },
++    ]
++    memory_questions = [
++        ("运动有哪些类型", ["walk", "short"]),
++        ("步行怎样安排", ["walk", "short"]),
++        ("饮食有哪些原则", ["vegetarian", "short"]),
++        ("营养知识简介", ["vegetarian", "short"]),
++        ("什么是空腹血糖", ["short"]),
++        ("糖化指标含义", ["short"]),
++        ("结合我给运动建议", ["walk", "short", "goal"]),
++        ("结合我给饮食建议", ["vegetarian", "short", "goal"]),
++        ("BMI变化需要关注什么", ["walk", "vegetarian", "short", "goal"]),
++        ("检查项目如何命名", ["short"]),
++    ]
++    memory = [
++        {"id": f"memory-{i}", "question": q, "relevant_ids": gold}
++        for i, (q, gold) in enumerate(memory_questions)
++    ]
++    contexts = []
++    for i in range(12):
++        value = f"AX-{i:02d}"
++        hit = f"工程样例：字段代码为 {value}，单位为 test-unit；此句不是医疗结论。"
++        question = "查询工程样例的字段代码与单位"
++        history = [
++            {"role": "user", "text": "工程样例的版本应为 v2，请沿用这个已确认背景"},
++            {"role": "user", "text": "最近讨论一个无关话题。" * (20 + i * 3)},
++        ]
++        contexts.append(
++            {
++                "id": f"context-{i}",
++                "question": question,
++                "context": {
++                    "history": history,
++                    "preferences": memories,
++                    "prediction": {"score": 0.2, "model_version": "synthetic-v2"},
++                },
++                "sources": [
++                    {
++                        "id": f"s-{i}",
++                        "title": "合成工程材料",
++                        "page": i + 1,
++                        "section": "样例字段",
++                        "text": "这是无关的章节背景说明。\n" * (120 + i * 20) + hit,
++                        "retrieved_text": hit,
++                        "review_status": "published",
++                    }
++                ],
++                "required": [value, "test-unit"],
++                "max_bytes": 2000 + i * 30,
++                "max_tokens": 700,
++            }
++        )
++    return {
++        "routing": routing,
++        "rewrite": rewrite,
++        "memories": memories,
++        "memory": memory,
++        "contexts": contexts,
++        "label_origin": "author_prepared_synthetic_engineering_expectations",
++        "reference_date": "2026-11-28",
++    }
++
++
++def run(output, tokenizer):
++    output.mkdir(parents=True, exist_ok=False)
++    data = fixtures()
++    write_json(output / "cases.json", data)
++    frozen = digest(output / "cases.json")
++    baseline = load_before(
++        "diabetes_platform/agents/health_assistant.py", "before_assistant"
++    )
++    old_planning = load_before(
++        "diabetes_platform/domain/personal/analysis_planning.py", "before_planning"
++    )
++    baseline.plan_question = lambda q: old_planning.plan_question(
++        q, today=date(2026, 11, 28)
++    )
++    routing = []
++    with patch.object(
++        enhanced, "plan_question", lambda q: plan_question(q, today=date(2026, 11, 28))
++    ):
++        for case in data["routing"]:
++            row = {**case, "variants": {}}
++            request = SimpleNamespace(
++                question=case["question"], analysis_plan=None, use_preferences=False
++            )
++            for name, compiler in (
++                ("before", baseline.compile_plan),
++                ("after", enhanced.compile_plan),
++            ):
++                start = time.perf_counter()
++                result = compiler(request)
++                label = route_label(result)
++                row["variants"][name] = {
++                    "route": label,
++                    "correct": label == case["expected"],
++                    "tools": result.get("tools", []),
++                    "elapsed_ms": (time.perf_counter() - start) * 1000,
++                    "planning_model_calls": 0,
++                    "paid_generation_tools_planned": int(
++                        "answer_with_evidence" in result.get("tools", [])
++                    ),
++                }
++            routing.append(row)
++    rewrite = []
++    for case in data["rewrite"]:
++        verdict = rewrite_verdict(
++            case["question"], case["history"], case["candidate"], case["concepts"]
++        )
++        rewrite.append(
++            {
++                **case,
++                "before": preserves_user_numbers(
++                    case["question"], case["history"], case["candidate"]
++                ),
++                "after": verdict["accepted"],
++                "reasons": verdict["reasons"],
++            }
++        )
++    memory = []
++    for case in data["memory"]:
++        variants = {"none": []}
++        for name, all_items in (("all", True), ("selective", False)):
++            selected, _ = select_memories(
++                data["memories"], case["question"], include_all=all_items, now=200
++            )
++            variants[name] = [item["id"] for item in selected]
++        gold = set(case["relevant_ids"])
++        memory.append(
++            {
++                **case,
++                "variants": {
++                    name: {
++                        "ids": ids,
++                        "relevant_kept": len(set(ids) & gold),
++                        "relevant_total": len(gold),
++                        "irrelevant_injected": len(set(ids) - gold),
++                    }
++                    for name, ids in variants.items()
++                },
++            }
++        )
++    old_context = load_before(
++        "diabetes_platform/domain/health/context.py", "before_context"
++    )
++    counter = context_counter(tokenizer)
++    contexts = []
++    for case in data["contexts"]:
++        row = {"id": case["id"], "variants": {}}
++        for name, fitter in (
++            ("before", old_context.fit_context),
++            ("after", fit_context),
++        ):
++            args = (
++                case["question"],
++                case["context"],
++                case["sources"],
++                case["max_bytes"],
++            )
++            fitted, sources, budget = fitter(
++                "仅依据证据回答；合成工程测试，不给医学建议。",
++                *args,
++                **(
++                    {"max_tokens": case["max_tokens"], "token_counter": counter}
++                    if name == "after"
++                    else {}
++                ),
++            )
++            body = "\n".join(item["text"] for item in sources)
++            tokens = counter(
++                payload_messages(
++                    "仅依据证据回答；合成工程测试，不给医学建议。",
++                    case["question"],
++                    fitted,
++                    sources,
++                )
++            )
++            row["variants"][name] = {
++                "context": fitted,
++                "sources": sources,
++                "budget": budget,
++                "counted_input_tokens": tokens,
++                "token_limit": case["max_tokens"],
++                "within_token_limit": tokens <= case["max_tokens"],
++                "required_information_present": all(
++                    key in body for key in case["required"]
++                ),
++                "page_preserved": bool(
++                    sources and sources[0].get("page") == case["sources"][0]["page"]
++                ),
++                # Exact answerability only; no LLM output is implied.
++                "deterministic_answer_support_check": all(
++                    key in body for key in case["required"]
++                ),
++            }
++        contexts.append(row)
++    metrics = {
++        "routing": {
++            split: {
++                name: {
++                    "cases": len(
++                        chosen := [
++                            r for r in routing if split == "all" or r["split"] == split
++                        ]
++                    ),
++                    "accuracy": statistics.mean(
++                        r["variants"][name]["correct"] for r in chosen
++                    ),
++                    "missed_clarification": sum(
++                        r["expected"] == "clarify"
++                        and r["variants"][name]["route"] != "clarify"
++                        for r in chosen
++                    ),
++                    "wrong_private_route": sum(
++                        r["expected"] == "knowledge"
++                        and r["variants"][name]["route"] in {"personal", "combined"}
++                        for r in chosen
++                    ),
++                    "planning_model_calls": 0,
++                    "tool_sequence_correct": sum(
++                        r["variants"][name]["tools"]
++                        == {
++                            "clarify": [],
++                            "knowledge": ["answer_with_evidence"],
++                            "personal": ["analyze_my_records"],
++                            "combined": ["analyze_my_records", "answer_with_evidence"],
++                        }[r["expected"]]
++                        for r in chosen
++                    ),
++                }
++                for name in ("before", "after")
++            }
++            for split in ("all", "dev", "test")
++        },
++        "rewrite": {
++            name: {
++                "cases": len(rewrite),
++                "correct": sum(r[name] == r["expected"] for r in rewrite),
++                "unsafe_accepted": sum(not r["expected"] and r[name] for r in rewrite),
++                "valid_rejected": sum(r["expected"] and not r[name] for r in rewrite),
++            }
++            for name in ("before", "after")
++        },
++        "memory": {
++            name: {
++                "cases": len(memory),
++                "relevant_kept": sum(
++                    r["variants"][name]["relevant_kept"] for r in memory
++                ),
++                "relevant_total": sum(len(r["relevant_ids"]) for r in memory),
++                "irrelevant_injected": sum(
++                    r["variants"][name]["irrelevant_injected"] for r in memory
++                ),
++            }
++            for name in ("none", "all", "selective")
++        },
++        "context": {
++            name: {
++                "cases": len(contexts),
++                "required_information_present": sum(
++                    r["variants"][name]["required_information_present"]
++                    for r in contexts
++                ),
++                "page_preserved": sum(
++                    r["variants"][name]["page_preserved"] for r in contexts
++                ),
++                "within_token_limit": sum(
++                    r["variants"][name]["within_token_limit"] for r in contexts
++                ),
++                "mean_input_tokens": statistics.mean(
++                    r["variants"][name]["counted_input_tokens"] for r in contexts
++                ),
++            }
++            for name in ("before", "after")
++        },
++    }
++    write_json(output / "routing.json", routing)
++    write_json(output / "rewrite.json", rewrite)
++    write_json(output / "memory.json", memory)
++    write_json(output / "context.json", contexts)
++    report = {
++        "status": "completed",
++        "cases_sha256": frozen,
++        "fixtures_unchanged": digest(output / "cases.json") == frozen,
++        "metrics": metrics,
++        "counter": counter.name,
++        "model_calls": 0,
++        "limits": [
++            "Author-prepared small synthetic sets, no independent annotation or medical validity",
++            "Routing labels were inspected for error analysis; test split is now a regression set, not unseen performance",
++            "Token count exact only for configured local template, not unknown cloud wrappers",
++            "Context support checks are deterministic information checks, not actual model quality",
++            "Memory relevance gold is task-specific; selection may omit relevant preferences",
++            "Only local planner call counts; no extrapolated cloud pricing or production SLA",
++        ],
++    }
++    write_json(output / "report.json", report)
++    print(json.dumps(metrics, ensure_ascii=False, indent=2))
++    return report
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--tokenizer", default="")
++    args = parser.parse_args()
++    run(args.output, args.tokenizer)
+--- before/scripts/experiment_memory_answers.py
++++ after/scripts/experiment_memory_answers.py
+@@ -0,0 +1,181 @@
++"""Nine bounded real-model preference extraction calls, with synthetic data only."""
++
++import argparse
++import asyncio
++import json
++import os
++from pathlib import Path
++
++from pydantic import BaseModel, ConfigDict
++
++from diabetes_platform.core.config import Settings
++from diabetes_platform.domain.personal.memory_selection import select_memories
++from scripts.experiment_five_depth import fixtures
++from scripts.experiment_retrieval_language import write_json
++
++
++class PreferenceAnswer(BaseModel):
++    model_config = ConfigDict(strict=True, extra="forbid")
++    exercise: str | None
++    diet: str | None
++    answer_style: str | None
++    goal: str | None
++
++
++async def run(output, allow_live, max_calls):
++    if not allow_live or max_calls < 9:
++        raise ValueError(
++            "Explicit --allow-live and a budget of at least 9 calls required"
++        )
++    output.mkdir(parents=True, exist_ok=False)
++    settings = Settings(mode="live")
++    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
++    from litellm import acompletion
++
++    items = fixtures()["memories"]
++    scenarios = [
++        {"id": "exercise", "question": "我想了解运动偏好", "required": ["exercise"]},
++        {"id": "diet", "question": "我想了解饮食偏好", "required": ["diet"]},
++        {
++            "id": "four_preferences",
++            "question": "结合我的BMI变化给建议，核对运动、饮食、回答风格和个人目标",
++            "required": ["exercise", "diet", "answer_style", "goal"],
++        },
++    ]
++    cases, rows = [], []
++    calls = 0
++    for scenario in scenarios:
++        for arm in ("none", "all", "selective"):
++            selected, _ = select_memories(
++                items, scenario["question"], include_all=arm == "all", now=200
++            )
++            if arm == "none":
++                selected = []
++            cases.append({**scenario, "arm": arm, "memories": selected})
++    write_json(output / "cases.json", cases)
++    for case in cases:
++        if calls >= min(max_calls, 9):
++            raise ValueError("Actual model call limit exhausted")
++        calls += 1
++        row = {"id": case["id"], "arm": case["arm"], "status": "failed"}
++        system = (
++            "这是合成偏好提取工程实验，不做医学建议。只从本次memories逐字复制本轮required列出的偏好content；"
++            "缺少的项和不在required的项必须为null，不根据常识猜。只输出JSON，四个字段为"
++            "exercise、diet、answer_style、goal，值为字符串或null。"
++        )
++        try:
++            response = await asyncio.wait_for(
++                acompletion(
++                    model=settings.model,
++                    api_base=settings.base_url,
++                    api_key=settings.api_key,
++                    messages=[
++                        {"role": "system", "content": system},
++                        {
++                            "role": "user",
++                            "content": json.dumps(case, ensure_ascii=False),
++                        },
++                    ],
++                    temperature=0,
++                    max_tokens=256,
++                    timeout=25,
++                    num_retries=0,
++                    response_format={"type": "json_object"},
++                    extra_body={"enable_thinking": False}
++                    if "aliyuncs.com" in settings.base_url
++                    else {"chat_template_kwargs": {"enable_thinking": False}},
++                ),
++                30,
++            )
++            row["raw_output"] = response.choices[0].message.content
++            row["usage"] = {
++                k: getattr(response.usage, k, None)
++                for k in ("prompt_tokens", "completion_tokens", "total_tokens")
++            }
++            content = PreferenceAnswer.model_validate_json(
++                row["raw_output"]
++            ).model_dump()
++            available = {item["kind"]: item["content"] for item in case["memories"]}
++            global_gold = {item["kind"]: item["content"] for item in items}
++            row.update(
++                status="completed",
++                output=content,
++                task_relevant_available=sum(
++                    kind in available for kind in case["required"]
++                ),
++                task_relevant_recovered=sum(
++                    content[kind] == global_gold[kind] for kind in case["required"]
++                ),
++                task_relevant_total=len(case["required"]),
++                unsupported_values=sum(
++                    value is not None and value != available.get(kind)
++                    for kind, value in content.items()
++                ),
++                irrelevant_fields_used=sum(
++                    content[kind] is not None
++                    for kind in content
++                    if kind not in case["required"]
++                ),
++            )
++        except Exception as error:  # noqa: BLE001 - retain failed attempts without provider diagnostics
++            row["error_class"] = type(error).__name__
++        rows.append(row)
++        write_json(output / "answers.json", rows)
++        print(
++            json.dumps(
++                {
++                    "calls": calls,
++                    "id": row["id"],
++                    "arm": row["arm"],
++                    "status": row["status"],
++                }
++            ),
++            flush=True,
++        )
++    metrics = {
++        arm: {
++            "cases": len(selected := [row for row in rows if row["arm"] == arm]),
++            "completed": sum(row["status"] == "completed" for row in selected),
++            "relevant_recovered": sum(
++                row.get("task_relevant_recovered", 0) for row in selected
++            ),
++            "relevant_total": sum(
++                len(case["required"]) for case in cases if case["arm"] == arm
++            ),
++            "unsupported_values": sum(
++                row.get("unsupported_values", 0) for row in selected
++            ),
++            "irrelevant_fields_used": sum(
++                row.get("irrelevant_fields_used", 0) for row in selected
++            ),
++            "provider_prompt_tokens": sum(
++                row.get("usage", {}).get("prompt_tokens") or 0 for row in selected
++            ),
++        }
++        for arm in ("none", "all", "selective")
++    }
++    report = {
++        "status": "completed",
++        "model": settings.model,
++        "actual_model_calls": calls,
++        "metrics": metrics,
++        "scope": "synthetic_literal_preference_extraction",
++        "limits": [
++            "3 deliberately constructed scenarios are not a clinical or conversational benchmark",
++            "Null for missing preferences is correct behavior, not model failure",
++            "If all and selective perform equally, only token/input reduction is demonstrated",
++            "The selective cap can omit a useful fourth preference; do not hide this cost",
++            "Lifecycle and stale-memory exclusion are separately tested with real local database operations",
++        ],
++    }
++    write_json(output / "report.json", report)
++    print(json.dumps(report, ensure_ascii=False, indent=2))
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--allow-live", action="store_true")
++    parser.add_argument("--max-model-calls", type=int, default=9)
++    args = parser.parse_args()
++    asyncio.run(run(args.output, args.allow_live, args.max_model_calls))
+--- before/scripts/experiment_retrieval_language.py
++++ after/scripts/experiment_retrieval_language.py
+@@ -125,7 +125,18 @@
+ 
+ def score_ranking(ranking, by_chunk, gold):
+     source_ids = list(dict.fromkeys(by_chunk[item["id"]] for item in ranking))[:5]
+-    return {"source_ids": source_ids, "chunk_ids": [item["id"] for item in ranking], "scores": retrieval_scores(source_ids, gold)}
++    all_sources = list(dict.fromkeys(by_chunk[item["id"]] for item in ranking))
++    return {
++        "source_ids": source_ids, "chunk_ids": [item["id"] for item in ranking],
++        "scores": retrieval_scores(source_ids, gold),
++        "gold_document_ranks": {key: all_sources.index(key) + 1 if key in all_sources else None for key in gold},
++        "candidate_ranking": [
++            {"chunk_id": item["id"], "source_id": by_chunk[item["id"]], "chunk_rank": rank,
++             "source_rank": all_sources.index(by_chunk[item["id"]]) + 1,
++             **{key: item[key] for key in ("score", "rrf_score", "rerank_score", "routes", "route_scores") if key in item}}
++            for rank, item in enumerate(ranking, 1)
++        ],
++    }
+ 
+ 
+ def aggregate(rows, arm, split=None, translated_only=False):
+--- before/scripts/experiment_tool_runtime.py
++++ after/scripts/experiment_tool_runtime.py
+@@ -0,0 +1,173 @@
++"""Fault injection into the real executor with explicitly synthetic read handlers."""
++
++import argparse
++import asyncio
++import json
++from pathlib import Path
++
++from pydantic import BaseModel, ConfigDict
++
++from diabetes_platform.agents.tool_runtime import ToolRegistry, ToolRuntime, ToolSpec
++from diabetes_platform.core.errors import AppError
++from scripts.experiment_retrieval_language import write_json
++
++
++class Value(BaseModel):
++    model_config = ConfigDict(strict=True, extra="forbid")
++    value: int
++
++
++async def run(output):
++    output.mkdir(parents=True, exist_ok=False)
++    results = []
++
++    def make(handler, **kwargs):
++        registry = ToolRegistry()
++        registry.register(ToolSpec("read", Value, Value, handler, **kwargs))
++        return ToolRuntime(registry, max_calls=2)
++
++    async def read(args):
++        await asyncio.sleep(0.001)
++        return args.model_dump()
++
++    for name, tool, params, expected in [
++        ("wrong_tool", "shell", {"value": 1}, "unknown_tool"),
++        ("missing_argument", "read", {}, "invalid_arguments"),
++        (
++            "extra_owner",
++            "read",
++            {"value": 1, "user_id": "another"},
++            "invalid_arguments",
++        ),
++        ("wrong_type", "read", {"value": "1"}, "invalid_arguments"),
++    ]:
++        runner = make(read)
++        outcome = await runner.invoke(tool, params)
++        results.append(
++            {
++                "case": name,
++                "passed": outcome.code == expected and runner.calls == 0,
++                "journal": runner.journal,
++            }
++        )
++    runner = make(read)
++    a, b = await asyncio.gather(
++        runner.invoke("read", {"value": 1}), runner.invoke("read", {"value": 1})
++    )
++    results.append(
++        {
++            "case": "concurrent_duplicate",
++            "passed": a.ok and b.reused and runner.calls == 1,
++            "journal": runner.journal,
++        }
++    )
++    runner = make(read)
++    await runner.invoke("read", {"value": 1})
++    await runner.invoke("read", {"value": 2})
++    outcome = await runner.invoke("read", {"value": 3})
++    results.append(
++        {
++            "case": "call_budget",
++            "passed": outcome.code == "budget_exhausted" and runner.calls == 2,
++            "journal": runner.journal,
++        }
++    )
++    attempts = 0
++
++    async def transient(args):
++        nonlocal attempts
++        attempts += 1
++        if attempts == 1:
++            raise AppError("synthetic dependency", 503)
++        return args.model_dump()
++
++    runner = make(transient, max_attempts=2, retry_safe=True)
++    outcome = await runner.invoke("read", {"value": 1})
++    results.append(
++        {
++            "case": "safe_transient_retry",
++            "passed": outcome.ok and attempts == 2,
++            "journal": runner.journal,
++        }
++    )
++    for status, expected in [
++        (403, "permission_denied"),
++        (409, "stale_state"),
++        (422, "invalid_arguments"),
++    ]:
++
++        async def reject(args, status=status):
++            raise AppError("not in report", status)
++
++        runner = make(reject, max_attempts=2, retry_safe=True)
++        outcome = await runner.invoke("read", {"value": 1})
++        results.append(
++            {
++                "case": f"no_retry_{status}",
++                "passed": outcome.code == expected and runner.calls == 1,
++                "journal": runner.journal,
++            }
++        )
++    release = asyncio.Event()
++
++    async def noncooperative(args):
++        try:
++            await asyncio.sleep(10)
++        except asyncio.CancelledError:
++            await release.wait()
++        return args.model_dump()
++
++    runner = make(noncooperative, timeout_seconds=0.01)
++    outcome = await runner.invoke("read", {"value": 1})
++    release.set()
++    await asyncio.sleep(0.01)
++    results.append(
++        {
++            "case": "late_result_after_timeout",
++            "passed": outcome.code == "timeout"
++            and not runner.cache
++            and not runner.draining,
++            "journal": runner.journal,
++        }
++    )
++
++    async def pending(args):
++        await asyncio.sleep(10)
++
++    runner = make(pending)
++    task = asyncio.create_task(runner.invoke("read", {"value": 1}))
++    await asyncio.sleep(0.01)
++    task.cancel()
++    canceled = False
++    try:
++        await task
++    except asyncio.CancelledError:
++        canceled = True
++    results.append(
++        {
++            "case": "caller_cancellation",
++            "passed": canceled and not runner.cache,
++            "journal": runner.journal,
++        }
++    )
++    report = {
++        "status": "passed" if all(r["passed"] for r in results) else "failed",
++        "cases": len(results),
++        "results": results,
++        "scope": "real_executor_synthetic_read_handlers_not_real_provider_latency",
++        "limits": [
++            "Execution cache is per-run, not a distributed exactly-once store",
++            "Local timeout does not prove remote work stopped",
++            "Owner/token fencing and DB commit are separately tested in assistant integration/race tests",
++        ],
++    }
++    write_json(output / "report.json", report)
++    print(json.dumps(report, ensure_ascii=False, indent=2))
++    if report["status"] != "passed":
++        raise SystemExit(1)
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--output", type=Path, required=True)
++    asyncio.run(run(parser.parse_args().output))
+--- before/scripts/prepare_context_tokenizer.py
++++ after/scripts/prepare_context_tokenizer.py
+@@ -0,0 +1,48 @@
++"""Download public tokenizer assets only, pinned to the resolved repository commit."""
++
++import hashlib
++import json
++from pathlib import Path
++from urllib.request import urlopen
++
++REPO = "Qwen/Qwen2.5-7B-Instruct"
++TARGET = Path(__file__).resolve().parents[1] / "artifacts/models/qwen-context-tokenizer"
++
++
++def main():
++    with urlopen("https://huggingface.co/api/models/" + REPO, timeout=30) as response:
++        revision = json.load(response)["sha"]
++    TARGET.mkdir(parents=True, exist_ok=True)
++    files = {}
++    for name in (
++        "config.json",
++        "tokenizer_config.json",
++        "tokenizer.json",
++        "vocab.json",
++        "merges.txt",
++    ):
++        with urlopen(
++            f"https://huggingface.co/{REPO}/resolve/{revision}/{name}", timeout=30
++        ) as response:
++            data = response.read(20_000_001)
++        if len(data) > 20_000_000:
++            raise ValueError("Tokenizer asset exceeded bounded download size")
++        (TARGET / name).write_bytes(data)
++        files[name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
++    (TARGET / "download-manifest.json").write_text(
++        json.dumps(
++            {
++                "repo": REPO,
++                "revision": revision,
++                "files": files,
++                "weights_downloaded": False,
++            },
++            indent=2,
++        ),
++        encoding="utf-8",
++    )
++    print(json.dumps({"repo": REPO, "revision": revision, "files": len(files)}))
++
++
++if __name__ == "__main__":
++    main()
+--- before/tests/integration/test_health_assistant.py
++++ after/tests/integration/test_health_assistant.py
+@@ -521,6 +521,44 @@
+         assert client.get("/api/me/assistant/tasks").json()["items"] == []
+ 
+ 
++@pytest.mark.parametrize("change", ["replace", "forget", "expire"])
++def test_memory_lifecycle_removes_cached_derived_state(change, monkeypatch):
++    gateway = FakeGateway()
++    with TestClient(create_app(Settings(mode="demo"), gateway=gateway)) as client:
++        headers = login(client)
++        profile = remember(client, headers, "旧偏好：优先步行")
++        cid = conversation(client, headers)
++        controlled_live(client, monkeypatch)
++        task = plan(client, headers, cid, "BMI是什么", use_preferences=True)
++        completed = execute(client, headers, task, approval(client, ["question", "memory"])).json()
++        assert completed["status"] == "completed"
++        services = client.app.state.services
++        owner = client.get("/api/auth/me").json()["id"]
++        # Materialize a real summary cache using the same service as QA.
++        services.memory.history(owner, cid)
++        with services.store.engine.connect() as connection:
++            assert connection.scalar(select(summaries.c.conversation_id)) == cid
++        if change == "replace":
++            profile = remember(client, headers, "新偏好：优先骑车")
++            recalled = services.memory.recall(owner, "我想了解运动", include_all=True)
++            assert [m["content"] for m in recalled["items"]] == ["新偏好：优先骑车"]
++        elif change == "forget":
++            response = client.request("DELETE", "/api/me/memories/exercise",
++                json={"expected_revision": profile["revision"]}, headers=headers)
++            assert response.status_code == 200
++        else:
++            with services.store.engine.begin() as connection:
++                connection.execute(update(memories).values(expires_at=int(time.time()) - 1))
++            assert services.memory.recall(owner, "运动")["items"] == []
++        with services.store.engine.connect() as connection:
++            assert connection.scalar(select(summaries.c.conversation_id)) is None
++        invalid = client.get(f"/api/me/assistant/tasks/{task['id']}").json()
++        assert invalid["status"] == "invalidated" and invalid["checkpoints"] == {} and invalid["result"] is None
++        messages = client.get(f"/api/me/conversations/{cid}/messages").json()["items"]
++        assert messages[-1]["content"]["status"] == "unavailable"
++        assert "合成回答" not in json.dumps(messages, ensure_ascii=False)
++
++
+ def test_task_and_memory_persist_across_application_restart():
+     settings = Settings(mode="demo")
+     with TestClient(create_app(settings)) as client:
+--- before/tests/unit/test_context_depth.py
++++ after/tests/unit/test_context_depth.py
+@@ -0,0 +1,123 @@
++import copy
++from pathlib import Path
++
++import pytest
++
++from diabetes_platform.core.errors import ModelUnavailable
++from diabetes_platform.domain.health.context import fit_context, payload_messages
++from diabetes_platform.infrastructure.llm.token_budget import ByteUpperBound
++
++
++def test_parent_trimming_keeps_exact_hit_unit_and_provenance():
++    hit = "实验字段：示例指标为 6.2 mmol/L，仅用于工程测试。"
++    source = {
++        "id": "hit",
++        "text": "章节开头的无关背景。\n" * 500 + hit,
++        "retrieved_text": hit,
++        "page": 17,
++        "section": "结果表",
++        "version": "v2",
++    }
++    before = copy.deepcopy(source)
++    fitted, kept, report = fit_context("说明", "示例指标数值", {}, [source], 1800)
++    assert kept[0]["retrieved_text"] == hit and hit in kept[0]["text"]
++    assert kept[0]["page"] == 17 and kept[0]["section"] == "结果表"
++    assert kept[0]["version"] == "v2" and kept[0]["truncated"]
++    assert report["evidence_selection"][0]["matched_chunk_preserved"]
++    assert source == before and fitted["history"] == []
++
++
++def test_oversized_matched_chunk_is_omitted_instead_of_broken():
++    _, kept, report = fit_context(
++        "说明",
++        "问题",
++        {},
++        [
++            {
++                "id": "big",
++                "text": "值及单位。" * 500,
++                "retrieved_text": "值及单位。" * 500,
++            }
++        ],
++        1000,
++    )
++    assert (
++        kept == [] and report["evidence_selection"][0]["selection"] == "budget_excluded"
++    )
++
++
++def test_empty_evidence_is_not_used_as_answer_support():
++    _, kept, report = fit_context("说明", "问题", {}, [{"id": "id_only"}], 2000)
++    assert kept == [] and report["evidence_selection"][0]["kept"] is False
++
++
++def test_history_relevance_and_selected_preferences_use_remaining_space():
++    context = {
++        "prediction": {"score": 0.24, "model_version": "test"},
++        "preferences": [
++            {"id": "a", "kind": "exercise", "content": "偏好步行", "version": 1},
++            {"id": "b", "kind": "diet", "content": "偏好素食", "version": 1},
++        ],
++        "history": [
++            {"role": "user", "text": "步行时我更喜欢室外，请保留这个上下文"},
++            {"role": "user", "text": "无关话题" * 150},
++        ],
++    }
++    original = copy.deepcopy(context)
++    fitted, _, report = fit_context("说明", "步行如何安排", context, [], 1100)
++    assert fitted["history"] == context["history"][:1]
++    assert [p["kind"] for p in fitted["preferences"]] == ["exercise"]
++    assert fitted["prediction"] == context["prediction"] and context == original
++    assert report["history_indices"] == [0]
++
++
++def test_token_budget_counts_system_json_and_generation_allowance():
++    counter = ByteUpperBound()
++    fitted, sources, report = fit_context(
++        "系统",
++        "问题",
++        {},
++        [{"id": "s", "text": "完整短句。\n" * 500}],
++        10000,
++        max_tokens=1200,
++        token_counter=counter,
++    )
++    assert (
++        report["tokens"]["used"]
++        == counter(payload_messages("系统", "问题", fitted, sources))
++        <= 1200
++    )
++    assert report["tokens"]["exact_for_configured_template"] is False
++    assert sources
++    with pytest.raises(ModelUnavailable):
++        fit_context(
++            "系统",
++            "问题",
++            {"questionnaire": ["完整确认值" * 300]},
++            [],
++            50000,
++            max_tokens=500,
++            token_counter=counter,
++        )
++
++
++@pytest.mark.skipif(
++    not (
++        Path(__file__).resolve().parents[2]
++        / "artifacts/models/qwen-context-tokenizer/tokenizer.json"
++    ).exists(),
++    reason="Optional downloaded public tokenizer assets are not required by default deployment",
++)
++def test_real_local_chat_counter_counts_ids_not_batch_encoding_keys():
++    from diabetes_platform.infrastructure.llm.token_budget import context_counter
++
++    directory = (
++        Path(__file__).resolve().parents[2] / "artifacts/models/qwen-context-tokenizer"
++    )
++    counter = context_counter(str(directory))
++    messages = [
++        {"role": "system", "content": "说明"},
++        {"role": "user", "content": "这是测试文本" * 100},
++    ]
++    assert counter(messages) > 100
++    assert counter.exact and "local_chat_template" in counter.name
+--- before/tests/unit/test_gateway.py
++++ after/tests/unit/test_gateway.py
+@@ -39,7 +39,9 @@
+ 
+     async def run():
+         with permitted(notice, consent):
+-            operation = gateway.generate("answer", "测试", {}, [{"id": "real-id"}])
++            operation = gateway.generate(
++                "answer", "测试", {}, [{"id": "real-id", "text": "受控测试资料"}]
++            )
+             if passes:
+                 assert (await operation)["citations"] == ["real-id"]
+             else:
+--- before/tests/unit/test_memory_selection_depth.py
++++ after/tests/unit/test_memory_selection_depth.py
+@@ -0,0 +1,59 @@
++import pytest
++
++from diabetes_platform.domain.personal.memory_selection import select_memories
++
++
++def preference(kind, *, version=1, expires=200, content=None):
++    return {
++        "id": f"{kind}-{version}",
++        "kind": kind,
++        "version": version,
++        "confirmed_at": 100,
++        "expires_at": expires,
++        "content": content or kind,
++    }
++
++
++def test_selective_memory_preserves_relevant_style_and_excludes_unrelated_domains():
++    items = [preference(kind) for kind in ("exercise", "diet", "goal", "answer_style")]
++    selected, report = select_memories(items, "饮食如何安排？", now=150)
++    assert {row["kind"] for row in selected} == {"diet", "answer_style"}
++    assert report["rejected"]["irrelevant"] == 2
++    all_items, _ = select_memories(items, "饮食如何安排？", include_all=True, now=150)
++    assert len(all_items) == 4
++
++
++def test_expired_and_superseded_items_cannot_leak_back_via_all_mode():
++    items = [
++        preference("exercise", version=1, content="旧偏好跑步"),
++        preference("exercise", version=2, content="新偏好步行"),
++        preference("diet", expires=150, content="到期的饮食偏好"),
++    ]
++    for all_mode in (False, True):
++        selected, report = select_memories(
++            items, "运动饮食建议", include_all=all_mode, now=150
++        )
++        assert [row["content"] for row in selected] == ["新偏好步行"]
++        assert report["rejected"]["expired"] == report["rejected"]["superseded"] == 1
++
++
++def test_weight_question_can_use_diet_and_exercise_without_discarding_owner_preferences():
++    selected, _ = select_memories(
++        [preference("exercise"), preference("diet")], "解释BMI变化", now=150
++    )
++    assert {row["kind"] for row in selected} == {"exercise", "diet"}
++
++
++def test_memory_selection_is_stable_bounded_and_does_not_mutate_input():
++    items = [preference(kind) for kind in ("exercise", "diet", "goal", "answer_style")]
++    selected, _ = select_memories(items, "结合我的BMI给管理建议", limit=2, now=150)
++    assert len(selected) == 2
++    assert len(items) == 4
++    assert (
++        selected
++        == select_memories(
++            list(reversed(items)), "结合我的BMI给管理建议", limit=2, now=150
++        )[0]
++    )
++    with pytest.raises(ValueError):
++        select_memories(items, "建议", limit=0, now=150)
+--- before/tests/unit/test_routing_depth.py
++++ after/tests/unit/test_routing_depth.py
+@@ -0,0 +1,96 @@
++from types import SimpleNamespace
++from uuid import uuid4
++
++import pytest
++
++from diabetes_platform.agents.health_assistant import compile_plan
++from diabetes_platform.domain.health.rewriting import rewrite_verdict
++from diabetes_platform.domain.health.routing import route_question
++from diabetes_platform.schemas.assistant import AssistantRequest
++
++
++@pytest.mark.parametrize(
++    "question,route",
++    [
++        ("BMI是什么？", "knowledge"),
++        ("请讲解运动记录这个功能", "knowledge"),
++        ("查询上月BMI趋势", "personal"),
++        ("查一下本周的BMI平均值", "personal"),
++        ("近一个月BMI曲线", "personal"),
++        ("最近30天运动记录", "personal"),
++        ("比较最近两次BMI，再给运动建议", "combined"),
++        ("不要查询我的历史，解释BMI是什么", "knowledge"),
++        ("不要查询我的历史", "clarify"),
++    ],
++)
++def test_routes_are_scope_aware(question, route):
++    assert route_question(question)["route"] == route
++
++
++def test_model_intent_cannot_invent_private_access_or_enable_preferences():
++    request = AssistantRequest(question="BMI是什么", conversation_id=uuid4())
++    intent = SimpleNamespace(
++        analysis=True, knowledge=True, use_preferences=True, needs_clarification=False
++    )
++    plan = compile_plan(request, intent=intent)
++    assert plan["tools"] == ["answer_with_evidence"]
++    assert plan["routing"]["model_disagreed"]
++
++
++@pytest.mark.parametrize(
++    "question,candidate,reason",
++    [
++        (
++            "最近30天BMI为29.3，怎么理解？",
++            "最近7天BMI为29.3，怎么理解？",
++            "dropped_time",
++        ),
++        ("BMI为29.3，怎么理解？", "BMI为23.9，怎么理解？", "introduced_number"),
++        ("比较本月和上月BMI", "比较本月BMI", "dropped_time"),
++        ("最近30天BMI趋势", "最近30天血压趋势", "dropped_metric"),
++        (
++            "我没有高血压，这个指标是什么意思？",
++            "我有高血压，血压是什么意思？",
++            "changed_negative_or_only_condition",
++        ),
++        (
++            "仅解释BMI，不查询历史",
++            "解释BMI并查询历史",
++            "changed_negative_or_only_condition",
++        ),
++    ],
++)
++def test_rewriting_preserves_current_constraints(question, candidate, reason):
++    result = rewrite_verdict(question, [], candidate, ["bmi", "blood_pressure"])
++    assert not result["accepted"] and reason in result["reasons"]
++
++
++def test_rewrite_can_resolve_confirmed_reference_without_new_personal_values():
++    result = rewrite_verdict(
++        "它是什么意思？",
++        [{"role": "user", "text": "BMI是什么？"}],
++        "BMI是什么意思？",
++        ["bmi"],
++    )
++    assert result["accepted"], result
++    result = rewrite_verdict(
++        "BMI为29.3，这意味着什么？",
++        [{"role": "assistant", "text": "血糖9.2"}],
++        "BMI为29.3、血糖9.2，这意味着什么？",
++        ["bmi"],
++    )
++    assert not result["accepted"]
++
++
++@pytest.mark.parametrize(
++    "question,candidate",
++    [
++        ("我的BMI为25，血糖为6.2", "我的BMI为6.2，血糖为25"),
++        ("年龄45岁，BMI为25", "年龄25岁，BMI为45"),
++        ("血糖为6.2 mmol/L", "血糖为6.2 mg/dL"),
++        ("2026-10-01至2026-10-20的BMI", "2026-10-20至2026-10-01的BMI"),
++    ],
++)
++def test_rewrite_does_not_accept_swapped_existing_values_or_units(question, candidate):
++    result = rewrite_verdict(question, [], candidate, ["bmi", "glucose"])
++    assert not result["accepted"], result
+--- before/tests/unit/test_tool_runtime_depth.py
++++ after/tests/unit/test_tool_runtime_depth.py
+@@ -0,0 +1,196 @@
++import asyncio
++
++import pytest
++from pydantic import BaseModel, ConfigDict
++
++from diabetes_platform.agents.tool_runtime import ToolRegistry, ToolRuntime, ToolSpec
++from diabetes_platform.core.errors import AppError
++
++
++class Input(BaseModel):
++    model_config = ConfigDict(extra="forbid", strict=True)
++    value: int
++
++
++class Output(BaseModel):
++    model_config = ConfigDict(extra="forbid", strict=True)
++    value: int
++
++
++def runtime(handler, **policy):
++    registry = ToolRegistry()
++    registry.register(ToolSpec("read", Input, Output, handler, **policy))
++    return ToolRuntime(registry, max_calls=3)
++
++
++def test_unknown_missing_or_owner_arguments_do_not_execute():
++    calls = []
++
++    async def read(args):
++        calls.append(args.value)
++        return {"value": args.value}
++
++    async def check():
++        runner = runtime(read)
++        assert (await runner.invoke("shell", {"value": 1})).code == "unknown_tool"
++        assert (await runner.invoke("read", {})).code == "invalid_arguments"
++        assert (
++            await runner.invoke("read", {"value": 1, "user_id": "foreign"})
++        ).code == "invalid_arguments"
++        assert (await runner.invoke("read", {"value": "1"})).code == "invalid_arguments"
++        assert runner.calls == 0 and calls == []
++
++    asyncio.run(check())
++
++
++def test_duplicate_call_reuses_validated_result_and_rejects_id_conflict():
++    calls = []
++
++    async def read(args):
++        calls.append(args.value)
++        return {"value": args.value}
++
++    async def check():
++        runner = runtime(read)
++        first = await runner.invoke("read", {"value": 1}, call_id="first")
++        first.data["value"] = 99
++        second = await runner.invoke("read", {"value": 1}, call_id="second")
++        assert second.reused and second.data == {"value": 1} and calls == [1]
++        assert (
++            await runner.invoke("read", {"value": 2}, call_id="first")
++        ).code == "call_id_conflict"
++
++    asyncio.run(check())
++
++
++def test_only_explicitly_safe_transient_errors_retry_and_budget_counts_attempts():
++    calls = []
++
++    async def read(args):
++        calls.append(args.value)
++        if len(calls) == 1:
++            raise AppError("private provider message", 503)
++        return {"value": args.value}
++
++    async def check():
++        runner = runtime(read, retry_safe=True, max_attempts=2)
++        result = await runner.invoke("read", {"value": 1})
++        assert result.ok and result.attempts == 2 and runner.calls == 2
++        await runner.invoke("read", {"value": 2})
++        assert (await runner.invoke("read", {"value": 3})).code == "budget_exhausted"
++        assert "private" not in str(runner.journal)
++
++    asyncio.run(check())
++
++
++@pytest.mark.parametrize(
++    "status,code",
++    [(403, "permission_denied"), (409, "stale_state"), (422, "invalid_arguments")],
++)
++def test_permission_conflict_and_bad_arguments_are_not_retried(status, code):
++    calls = []
++
++    async def read(args):
++        calls.append(args.value)
++        raise AppError("not exported", status)
++
++    async def check():
++        result = await runtime(read, retry_safe=True, max_attempts=2).invoke(
++            "read", {"value": 1}
++        )
++        assert result.code == code and result.attempts == len(calls) == 1
++
++    asyncio.run(check())
++
++
++def test_output_validation_and_caller_cancellation_are_not_success():
++    async def invalid(args):
++        return {"value": "wrong-type"}
++
++    async def canceled(args):
++        raise asyncio.CancelledError
++
++    async def check():
++        assert (
++            await runtime(invalid).invoke("read", {"value": 1})
++        ).code == "invalid_output"
++        with pytest.raises(asyncio.CancelledError):
++            await runtime(canceled).invoke("read", {"value": 1})
++
++    asyncio.run(check())
++
++
++def test_timeout_is_bounded_even_when_tool_suppresses_cancellation():
++    release = None
++
++    async def late(args):
++        try:
++            await asyncio.sleep(10)
++        except asyncio.CancelledError:
++            await release.wait()
++        return {"value": args.value}
++
++    async def check():
++        nonlocal release
++        release = asyncio.Event()
++        runner = runtime(late, timeout_seconds=0.01)
++        before = asyncio.get_running_loop().time()
++        result = await runner.invoke("read", {"value": 1})
++        assert result.code == "timeout" and not result.ok
++        assert asyncio.get_running_loop().time() - before < 0.5
++        release.set()
++        await asyncio.sleep(0.01)
++        assert not runner.draining and runner.cache == {}
++
++    asyncio.run(check())
++
++
++def test_registry_does_not_allow_unsafe_retry_policy():
++    async def read(args):
++        return {"value": 1}
++
++    with pytest.raises(ValueError):
++        ToolSpec("paid", Input, Output, read, max_attempts=2)
++
++
++def test_concurrent_duplicates_execute_once_and_gate_rejection_is_structured():
++    calls = []
++
++    async def read(args):
++        calls.append(args.value)
++        await asyncio.sleep(0.01)
++        return {"value": args.value}
++
++    async def denied():
++        raise AppError("not exported", 409)
++
++    async def check():
++        runner = runtime(read)
++        a, b = await asyncio.gather(
++            runner.invoke("read", {"value": 1}), runner.invoke("read", {"value": 1})
++        )
++        assert a.ok and b.reused and calls == [1]
++        runner.gate = denied
++        result = await runner.invoke("read", {"value": 1})
++        assert not result.ok and result.code == "stale_state"
++
++    asyncio.run(check())
++
++
++def test_slow_permission_gate_is_included_in_total_deadline():
++    async def read(args):
++        raise AssertionError("permission did not finish")
++
++    async def slow_gate():
++        await asyncio.sleep(10)
++
++    async def check():
++        runner = runtime(read)
++        runner.deadline = asyncio.get_running_loop().time() + 0.01
++        runner.gate = slow_gate
++        started = asyncio.get_running_loop().time()
++        result = await runner.invoke("read", {"value": 1})
++        assert result.code == "budget_exhausted" and not runner.calls
++        assert asyncio.get_running_loop().time() - started < 0.5
++
++    asyncio.run(check())

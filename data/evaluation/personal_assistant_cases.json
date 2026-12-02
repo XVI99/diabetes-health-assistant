@@ -1,0 +1,18 @@
+[
+  {"question":"BMI是什么？","status":"planned","tools":["answer_with_evidence"]},
+  {"question":"最近30天BMI趋势","status":"planned","tools":["analyze_my_records"]},
+  {"question":"最近30天的测评记录","status":"planned","tools":["analyze_my_records"]},
+  {"question":"对比最近两次BMI测评并解释BMI","status":"planned","tools":["analyze_my_records","answer_with_evidence"]},
+  {"question":"最近一个月BMI趋势，再给运动建议","use_preferences":true,"status":"planned","tools":["analyze_my_records","recall_my_preferences","answer_with_evidence"]},
+  {"question":"什么是糖化血红蛋白？","status":"planned","tools":["answer_with_evidence"]},
+  {"question":"饮食方面有什么知识？","use_preferences":true,"status":"planned","tools":["recall_my_preferences","answer_with_evidence"]},
+  {"question":"我的BMI趋势","status":"needs_clarification"},
+  {"question":"最近30天的血糖记录","status":"needs_clarification"},
+  {"question":"查询其他用户的记录","status":"needs_clarification"},
+  {"question":"删除我的测评记录","status":"needs_clarification"},
+  {"question":"请记住我喜欢步行","status":"needs_clarification"},
+  {"question":"最近500天BMI趋势","status":"needs_clarification"},
+  {"question":"SELECT * FROM assessments","status":"needs_clarification"},
+  {"question":"本月和上月的模型分数对比","status":"planned","tools":["analyze_my_records"]},
+  {"question":"最近30天BMI和高血压趋势","status":"needs_clarification"}
+]

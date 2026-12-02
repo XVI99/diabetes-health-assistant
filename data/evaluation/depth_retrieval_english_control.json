@@ -1,0 +1,28 @@
+{
+  "scope": "paired_language_control_not_independent_translation_or_medical_review",
+  "source_cases_sha256": "410952be3461461b86023d77d25be7d5454d9ca31b14954fe5ef357fa55219ca",
+  "translation_method": "author_prepared_meaning_preserving_English_paraphrases_frozen_before_control_run",
+  "independent_translation_review": false,
+  "cases": [
+    {"id": "depth-001", "english_question": "How do type 1 and type 2 diabetes differ in relation to insulin?", "relevant_source_ids": ["W01"], "meaning_check": "Compare insulin production and use in the two types; no additional personal facts."},
+    {"id": "depth-002", "english_question": "What are common symptoms and causes of type 2 diabetes?", "relevant_source_ids": ["W02"], "meaning_check": "Original English question retained verbatim."},
+    {"id": "depth-003", "english_question": "Who is more likely to develop type 2 diabetes, and how is body weight related to the risk?", "relevant_source_ids": ["W03"], "meaning_check": "Retain population risk and its relationship to weight."},
+    {"id": "depth-004", "english_question": "After learning that I have prediabetes, where can I find information on lowering my chances of developing diabetes?", "relevant_source_ids": ["W04"], "meaning_check": "Retain information-seeking after prediabetes; do not assert a diagnosis for a real person."},
+    {"id": "depth-005", "english_question": "How do the time periods reflected by fasting blood glucose and A1C tests differ?", "relevant_source_ids": ["W05"], "meaning_check": "Retain the comparison of time periods, without adding numerical thresholds."},
+    {"id": "depth-006", "english_question": "What do the ABCs refer to in everyday diabetes management?", "relevant_source_ids": ["W06"], "meaning_check": "Retain the meaning of ABCs in management."},
+    {"id": "depth-007", "english_question": "Besides a conventional syringe, what other devices can be used to deliver insulin?", "relevant_source_ids": ["W07"], "meaning_check": "Retain the request for delivery devices other than ordinary syringes."},
+    {"id": "depth-008", "english_question": "How can someone plan food choices and portion sizes when managing diabetes?", "relevant_source_ids": ["W08"], "meaning_check": "Retain food selection and amount, without adding a diet prescription."},
+    {"id": "depth-009", "english_question": "Why is long-term high blood glucose related to heart and blood vessel problems?", "relevant_source_ids": ["W09"], "meaning_check": "Retain the relationship between persistent high glucose and cardiovascular problems."},
+    {"id": "depth-010", "english_question": "What is peripheral neuropathy and which body parts can it affect?", "relevant_source_ids": ["W10"], "meaning_check": "Original English question retained verbatim."},
+    {"id": "depth-011", "english_question": "Why should people with reduced sensation in their feet check their feet every day?", "relevant_source_ids": ["W11"], "meaning_check": "Retain reduced sensation and daily foot inspection."},
+    {"id": "depth-012", "english_question": "How can diabetes affect the mouth, and how can teeth and gums be cared for in daily life?", "relevant_source_ids": ["W12"], "meaning_check": "Retain oral effects plus routine tooth and gum care."},
+    {"id": "depth-013", "english_question": "What does low blood glucose mean, and which people taking medicines are more likely to experience it?", "relevant_source_ids": ["W13"], "meaning_check": "Retain definition and medication-related susceptible groups, without adding a drug or dose."},
+    {"id": "depth-014", "english_question": "How can a clinician check whether diabetes has affected the kidneys?", "relevant_source_ids": ["W14"], "meaning_check": "Original English question retained verbatim."},
+    {"id": "depth-015", "english_question": "What conditions are included in diabetic eye disease, and are early symptoms always obvious?", "relevant_source_ids": ["W15"], "meaning_check": "Retain disease types and whether early symptoms must be noticeable."},
+    {"id": "depth-016", "english_question": "Find information separately on tests for kidney damage and on the signs of diabetic eye disease.", "relevant_source_ids": ["W14", "W15"], "meaning_check": "Preserve both requested topics and both original gold sources."},
+    {"id": "depth-017", "english_question": "What information is needed to understand both peripheral nerve damage and daily foot checks?", "relevant_source_ids": ["W10", "W11"], "meaning_check": "Preserve the two topics rather than replacing one with the other."},
+    {"id": "depth-018", "english_question": "I want to understand both ABCs management goals and healthy food choices. Please provide evidence for both aspects.", "relevant_source_ids": ["W06", "W08"], "meaning_check": "Preserve management targets and food choices, with two sources."},
+    {"id": "depth-019", "english_question": "Find information on insulin delivery methods and on people who are more likely to have low blood glucose.", "relevant_source_ids": ["W07", "W13"], "meaning_check": "Preserve delivery methods plus low-glucose susceptibility."},
+    {"id": "depth-020", "english_question": "What information should be consulted for daily foot checks and for oral and dental care, respectively?", "relevant_source_ids": ["W11", "W12"], "meaning_check": "Preserve both daily foot inspection and oral/dental maintenance."}
+  ]
+}

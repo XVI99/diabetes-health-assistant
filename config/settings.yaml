@@ -1,0 +1,151 @@
+# Public defaults. Keep passwords, API keys and authenticated DSNs in .env.
+# Priority: explicit arguments > environment > .env > override YAML > this file.
+observability:
+  enabled: false
+  base_url: http://localhost:3000
+
+ingestion:
+  backend: local
+  queue: diabetes.ingestion
+  dispatch_interval_seconds: 15
+
+llm:
+  mode: demo
+  model: openai/qwen3.8-flash
+  base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  request_timeout_seconds: 40
+  total_timeout_seconds: 45
+  max_tokens: 2000
+  extract_max_tokens: 1024
+  # Shared by all LLMGateway calls in ONE worker/event loop, not a cluster quota.
+  max_concurrency: 4
+  max_waiting: 16
+  queue_timeout_seconds: 3
+
+# Relative paths always start from the project root, not the terminal directory.
+paths:
+  model_dir: artifacts/predictor
+  knowledge_file: data/knowledge.json
+  demo_file: data/demo_daily.json
+  personal_db: artifacts/personal.sqlite
+  upload_dir: artifacts/knowledge_uploads
+  analytics_db: artifacts/analytics.sqlite
+
+web:
+  allowed_origins:
+    - http://127.0.0.1:5001
+    - http://127.0.0.1:5174
+    - http://localhost:5001
+    - http://localhost:5174
+  cookie_secure: false
+
+embedding:
+  backend: api
+  model: ""
+  base_url: ${llm.base_url}
+  request_timeout_seconds: 40
+  total_timeout_seconds: 45
+  batch_size: 32
+
+bge_m3:
+  model_dir: ""
+  device: cpu
+  revision: local-v1
+  keep_loaded: true
+
+vision:
+  model: ""
+  base_url: ${llm.base_url}
+
+retrieval:
+  qdrant_url: ""
+  reranker_model: ""
+  hyde_enabled: false
+  rrf_k: 60
+  candidate_limit: 20
+  route_timeout_seconds: 60
+  rerank_timeout_seconds: 60
+  rerank_min_top_k: 1
+  rerank_max_top_k: 4
+  rerank_gap_abs: 0.25
+  rerank_gap_ratio: 0.5
+  rerank_min_score: 0.05
+  rerank_batch_size: 4
+  rerank_max_length: 512
+  rerank_keep_loaded: false
+  context_max_bytes: 24000
+  context_max_tokens: 8000
+  context_window_tokens: 32768
+  # Local tokenizer must match the served model; empty uses a conservative
+  # byte allowance, never an invented exact Qwen token count.
+  context_tokenizer_dir: ""
+
+web_search:
+  enabled: false
+  url: https://dashscope.aliyuncs.com/api/v1/mcps/WebSearch/mcp
+  transport: streamable_http
+  tool: bailian_web_search
+  timeout_seconds: 20
+  limit: 5
+  allowed_domains: [niddk.nih.gov, cdc.gov, who.int, nhc.gov.cn]
+
+mineru:
+  url: ""
+  tier: standard
+  total_timeout_seconds: 120
+
+pdf:
+  max_pages: 200
+  max_pixels: 12000000
+  timeout_seconds: 90
+  memory_mib: 768
+  tessdata_dir: artifacts/models/tessdata
+  ocr_languages: eng+chi_sim
+
+minio:
+  endpoint: ""
+  bucket: public-knowledge
+  secure: true
+  private_bucket: private-health-data
+  legacy_bucket: health-knowledge
+
+# Private uploads fail closed until the separate key service is configured.
+private_files:
+  key_service_url: ""
+
+analytics:
+  elasticsearch_url: ""
+  metadata_index: diabetes-metadata-v1
+  tei_base_url: ""
+  tei_large_url: ""
+  kibana_url: ""
+  tei_timeout_seconds: 45
+  tei_batch_size: 4
+  workflow_timeout_seconds: 100
+  keyword_limit: 6
+  expansion_limit: 2
+
+logging:
+  directory: artifacts/logs
+  level: INFO
+  rotation: 10 MB
+  retention: 7 days
+
+graph:
+  uri: ""
+  user: neo4j
+  database: neo4j
+  enabled: false
+
+extraction:
+  model: ""
+  base_url: ""
+  release_manifest: ""
+
+runtime:
+  prefix: diabetes-learn:agent
+
+mcp:
+  api_url: http://127.0.0.1:5001
+  request_timeout_seconds: 15
+  model_timeout_seconds: 120

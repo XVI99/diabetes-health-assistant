@@ -1,0 +1,223 @@
+[
+  {
+    "id": "health-query-01",
+    "question": "2026年10月1日至2日社区的随访比例，按年龄组统计",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "start": "2026-10-01",
+      "end": "2026-10-02",
+      "metric": "followup_rate",
+      "channel": "社区",
+      "group_by": "age_band"
+    }
+  },
+  {
+    "id": "health-query-02",
+    "question": "本月按渠道统计筛查人次",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "start": "2026-10-01",
+      "end": "2026-10-14",
+      "metric": "screenings",
+      "group_by": "channel"
+    }
+  },
+  {
+    "id": "health-query-03",
+    "question": "上月随访量",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "start": "2026-09-01",
+      "end": "2026-09-30",
+      "metric": "followups"
+    }
+  },
+  {
+    "id": "health-query-04",
+    "question": "最近7天的标记比例",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "start": "2026-10-08",
+      "end": "2026-10-14",
+      "metric": "mark_rate"
+    }
+  },
+  {
+    "id": "health-query-05",
+    "question": "今天社区筛查量",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "start": "2026-10-14",
+      "end": "2026-10-14",
+      "metric": "screenings",
+      "channel": "社区"
+    }
+  },
+  {
+    "id": "health-query-06",
+    "question": "昨天门诊随访人次",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "start": "2026-10-13",
+      "end": "2026-10-13",
+      "metric": "followups",
+      "channel": "门诊"
+    }
+  },
+  {
+    "id": "health-query-07",
+    "question": "2026-10-01到2026-10-02的待复核标记人次",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "start": "2026-10-01",
+      "end": "2026-10-02",
+      "metric": "marked"
+    }
+  },
+  {
+    "id": "health-query-08",
+    "question": "本月60岁及以上的随访率",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "metric": "followup_rate",
+      "age_band": "60岁及以上"
+    }
+  },
+  {
+    "id": "health-query-09",
+    "question": "2026年10月筛查量",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "start": "2026-10-01",
+      "end": "2026-10-31",
+      "metric": "screenings"
+    }
+  },
+  {
+    "id": "health-query-10",
+    "question": "本月每天的随访量",
+    "reference_date": "2026-10-14",
+    "status": "ready_for_confirmation",
+    "expected": {
+      "group_by": "day",
+      "metric": "followups"
+    }
+  },
+  {
+    "id": "health-query-11",
+    "question": "社区筛查量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-12",
+    "question": "本月数据",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-13",
+    "question": "本月确诊率",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-14",
+    "question": "本月治疗效果",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-15",
+    "question": "本月患者姓名",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-16",
+    "question": "本月筛查量同比",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-17",
+    "question": "本月筛查量环比",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-18",
+    "question": "本月筛查量为什么下降",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-19",
+    "question": "本月排除社区的筛查量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-20",
+    "question": "本月华北的筛查量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-21",
+    "question": "本月按性别统计筛查量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-22",
+    "question": "本月筛查量和随访量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-23",
+    "question": "本月各渠道按年龄统计筛查量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-24",
+    "question": "最近200天筛查量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-25",
+    "question": "2026-02-30筛查量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-26",
+    "question": "本月筛查量Top5",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-27",
+    "question": "本月去重筛查量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  },
+  {
+    "id": "health-query-28",
+    "question": "本月社区与门诊的筛查量",
+    "reference_date": "2026-10-14",
+    "status": "needs_clarification"
+  }
+]

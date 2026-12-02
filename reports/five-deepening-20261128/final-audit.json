@@ -1,0 +1,261 @@
+{
+  "status": "passed",
+  "checks": {
+    "changed_python_lint_passed": true,
+    "frozen_baseline_unchanged": true,
+    "real_local_retrieval_completed": true,
+    "retrieval_no_cloud_or_network": true,
+    "engineering_fixtures_unchanged": true,
+    "tool_fault_cases_passed": true,
+    "live_context_input_unchanged": true,
+    "raw_model_returns_preserved": true,
+    "memory_real_outputs_preserved": true,
+    "all_latest_test_outcomes_passed": true,
+    "changed_python_syntax_valid": true
+  },
+  "before_files": 269,
+  "changed_files": [
+    "config/settings.yaml",
+    "diabetes_platform/agents/health_assistant.py",
+    "diabetes_platform/core/config.py",
+    "diabetes_platform/core/config_loader.py",
+    "diabetes_platform/core/config_schema.py",
+    "diabetes_platform/domain/health/context.py",
+    "diabetes_platform/domain/health/query.py",
+    "diabetes_platform/domain/health/rewriting.py",
+    "diabetes_platform/domain/personal/analysis_planning.py",
+    "diabetes_platform/domain/personal/memory.py",
+    "diabetes_platform/infrastructure/llm/gateway.py",
+    "scripts/experiment_assistant_races.py",
+    "scripts/experiment_retrieval_language.py",
+    "tests/integration/test_health_assistant.py",
+    "tests/unit/test_gateway.py"
+  ],
+  "added_files": [
+    "diabetes_platform/agents/tool_runtime.py",
+    "diabetes_platform/domain/health/routing.py",
+    "diabetes_platform/domain/personal/memory_selection.py",
+    "diabetes_platform/infrastructure/llm/token_budget.py",
+    "scripts/analyze_retrieval_depth.py",
+    "scripts/audit_five_depth.py",
+    "scripts/experiment_context_answers.py",
+    "scripts/experiment_five_depth.py",
+    "scripts/experiment_memory_answers.py",
+    "scripts/experiment_tool_runtime.py",
+    "scripts/prepare_context_tokenizer.py",
+    "tests/unit/test_context_depth.py",
+    "tests/unit/test_memory_selection_depth.py",
+    "tests/unit/test_routing_depth.py",
+    "tests/unit/test_tool_runtime_depth.py"
+  ],
+  "source_manifest": "after-manifest.json",
+  "review_diff": "changes.diff",
+  "tests": [
+    {
+      "file": "artifacts\\five-deepening-20261128\\final-tests.xml",
+      "sha256": "220fa5f52d4ef8714a8351d2e6a13b0b45ab010256bcb2154e9cb30f2d011350",
+      "cases": 610,
+      "failed": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "artifacts\\five-deepening-20261128\\after-fixes-tests.xml",
+      "sha256": "9920aa91e8cf7272861f42ce19d6d8adbd7138abf2f1ac6a62f6ed14df7dc831",
+      "cases": 405,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "artifacts\\five-deepening-20261128\\deadline-fixes-tests.xml",
+      "sha256": "ffe26150d3851218f77dcb1c2e09ed7a172539595c3a91a14e3e9d907f700b1b",
+      "cases": 48,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "latest_test_outcomes": {
+    "scope": "full_suite_plus_latest_affected_module_rerun_not_a_single_clean_run",
+    "unique_cases": 616,
+    "passed": 616,
+    "skipped": 0,
+    "remaining_failures": [],
+    "resolved_initial_failures": [
+      "tests.unit.test_gateway::test_gateway_rejects_missing_or_invented_citations[citations0-True]",
+      "tests.unit.test_question_rewriting::test_workflow_falls_back_to_rule_question_when_model_invents_a_value"
+    ],
+    "rule": "later XML replaces matching case only; unrerun failures cannot disappear"
+  },
+  "experiments": {
+    "retrieval_inference": {
+      "file": "retrieval-live/report.json",
+      "sha256": "25ab87ea63f648c6bb3889452fed74696aadd02e9a156ad4f51c31e1f972549e"
+    },
+    "retrieval_analysis": {
+      "file": "retrieval-analysis/report.json",
+      "sha256": "ce9d08e39625129cc7de3c01f87fb1832a4e519d24cbd671bff0c8bd25fb73a5"
+    },
+    "engineering": {
+      "file": "engineering-constraints-final/report.json",
+      "sha256": "9cc653767748cf22d51c06e7b9549e19069c005119f310a12affa973c11a24f8"
+    },
+    "tool_faults": {
+      "file": "tool-faults-final/report.json",
+      "sha256": "a2d099bcad101dd2ad3884cd66aa3e7104080d62c637ef426d16a88688d85165"
+    },
+    "live_context": {
+      "file": "context-live-auditable/report.json",
+      "sha256": "806ee425383b5ae89fc50d538dc361ac8ec29b1d2218d4533f11df69ab34e49e"
+    },
+    "live_memory": {
+      "file": "memory-live/report.json",
+      "sha256": "488506ff63249b53b5f1b0a3712f11756b1978c4e391b00195021c9960f7b640"
+    }
+  },
+  "routing_and_rewrite": {
+    "routing": {
+      "all": {
+        "before": {
+          "cases": 38,
+          "accuracy": 0.6842105263157895,
+          "missed_clarification": 6,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 26
+        },
+        "after": {
+          "cases": 38,
+          "accuracy": 1,
+          "missed_clarification": 0,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 38
+        }
+      },
+      "dev": {
+        "before": {
+          "cases": 12,
+          "accuracy": 0.6666666666666666,
+          "missed_clarification": 2,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 8
+        },
+        "after": {
+          "cases": 12,
+          "accuracy": 1,
+          "missed_clarification": 0,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 12
+        }
+      },
+      "test": {
+        "before": {
+          "cases": 26,
+          "accuracy": 0.6923076923076923,
+          "missed_clarification": 4,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 18
+        },
+        "after": {
+          "cases": 26,
+          "accuracy": 1,
+          "missed_clarification": 0,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 26
+        }
+      }
+    },
+    "rewrite": {
+      "before": {
+        "cases": 16,
+        "correct": 7,
+        "unsafe_accepted": 9,
+        "valid_rejected": 0
+      },
+      "after": {
+        "cases": 16,
+        "correct": 16,
+        "unsafe_accepted": 0,
+        "valid_rejected": 0
+      }
+    },
+    "memory": {
+      "none": {
+        "cases": 10,
+        "relevant_kept": 0,
+        "relevant_total": 21,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "cases": 10,
+        "relevant_kept": 21,
+        "relevant_total": 21,
+        "irrelevant_injected": 19
+      },
+      "selective": {
+        "cases": 10,
+        "relevant_kept": 20,
+        "relevant_total": 21,
+        "irrelevant_injected": 0
+      }
+    },
+    "context": {
+      "before": {
+        "cases": 12,
+        "required_information_present": 0,
+        "page_preserved": 0,
+        "within_token_limit": 12,
+        "mean_input_tokens": 504.4166666666667
+      },
+      "after": {
+        "cases": 12,
+        "required_information_present": 12,
+        "page_preserved": 12,
+        "within_token_limit": 12,
+        "mean_input_tokens": 322.6666666666667
+      }
+    }
+  },
+  "context_model": {
+    "before": {
+      "cases": 12,
+      "completed": 0,
+      "received_outputs": 12,
+      "invalid_structure": 12,
+      "correct_supported_extraction": 0,
+      "unknown_citations": 0,
+      "invented_codes": 0,
+      "provider_prompt_tokens": 8873
+    },
+    "after": {
+      "cases": 12,
+      "completed": 12,
+      "received_outputs": 12,
+      "invalid_structure": 0,
+      "correct_supported_extraction": 12,
+      "unknown_citations": 0,
+      "invented_codes": 0,
+      "provider_prompt_tokens": 6608
+    }
+  },
+  "tool_fault_cases": 12,
+  "all_real_answer_call_attempts_including_diagnostic_run": 57,
+  "excluded_diagnostic_runs": {
+    "engineering-qwen-v1": "invalid token count: len(BatchEncoding) counted keys; corrected with return_dict=False",
+    "engineering-v1": "conservative byte counter under deliberately tight budget excluded evidence; capacity diagnostic",
+    "context-live": "pre-validation baseline raw response not preserved; superseded by auditable run"
+  },
+  "limits": [
+    "Synthetic author-labelled regression checks and source-document retrieval do not establish medical quality",
+    "Routing regression labels were inspected during error correction, not an unseen generalization claim",
+    "Qwen2.5 reference tokenizer is not asserted to match cloud qwen3.8-flash",
+    "Dynamic threshold calibration is dev-only offline replay; production defaults retained",
+    "Composite test reports cover the full suite and the latest rewrite delta separately"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "features": {
+    "HighBP": 1,
+    "HighChol": 0,
+    "BMI": 23.75,
+    "Smoker": 0,
+    "Stroke": 0,
+    "HeartDiseaseorAttack": 0,
+    "PhysActivity": 0,
+    "HvyAlcoholConsump": 0,
+    "NoDocbcCost": 0,
+    "GenHlth": 2,
+    "MentHlth": 12,
+    "PhysHlth": 2,
+    "DiffWalk": 1,
+    "Age": 6,
+    "Education": 4,
+    "Income": 5
+  },
+  "confirmed": true,
+  "question": "如何理解本次测评分数与活动相关建议？"
+}

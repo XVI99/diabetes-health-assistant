@@ -1,0 +1,248 @@
+{
+  "created_at": "2026-11-16T00:33:28.364099+00:00",
+  "scope": "frozen_engineering_source_card_retrieval_not_independent_medical_benchmark",
+  "documents": 15,
+  "questions": 20,
+  "source_card_clusters": 6,
+  "gold": "exact_existing_source_id_not_URL; supports_multiple_gold_sources",
+  "evaluation_level": "unique_source_document_not_chunk",
+  "chunk_level_gold_available": false,
+  "label_origin": "source_grounded_synthetic_author_questions_not_independent_human_annotation",
+  "independent_human_review": false,
+  "selected_split": "all",
+  "split_counts": {
+    "dev": 5,
+    "test": 15
+  },
+  "source_provenance": [
+    {
+      "id": "W01",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W01_what-is-diabetes.md",
+      "origin_sha256": "083c60e2ebc399931098f091008e6439fe51287c1a94dede81cde4d3837ff0d4",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What are the different types of diabetes?",
+          "Type 1 diabetes",
+          "Type 2 diabetes"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W02",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W02_symptoms-causes.md",
+      "origin_sha256": "484cd4f420fa17daa44bc6a998b16eec9be2457b78c2120f1e22c291c28ac9f5",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What are the symptoms of diabetes?",
+          "What causes type 2 diabetes?"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W03",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W03_risk-factors-type-2-diabetes.md",
+      "origin_sha256": "822161a3876436d4d03508e45098ebe61a07c675221828c3e45e62e85cbbb9e9",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What are the risk factors for type 2 diabetes?",
+          "Body mass index"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W04",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W04_preventing-type-2-diabetes.md",
+      "origin_sha256": "53e83e1a609e395ba90d65ecbd146fa4692d1304ea6b5901cbfaa47423cbc8cd",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "How can I lower my chances",
+          "What should I do if"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W05",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W05_tests-diagnosis.md",
+      "origin_sha256": "732af52ff777ab3650c1d883471fcd10f24a36f9ab6a9a1191cfcbd49c0fe1e4",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "Fasting plasma glucose test",
+          "A1C test"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W06",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W06_managing-diabetes.md",
+      "origin_sha256": "a7f6a9ed1fb872ccdd071fa0ef95c42f5d9e7db8140728e77c64fdc5a5f1c586",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What are the diabetes ABCs?",
+          "A is for",
+          "B is for",
+          "C is for",
+          "S is for"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W07",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W07_insulin-medicines-treatments.md",
+      "origin_sha256": "7cbd375e8eebb76666c20e779ed8e48262912595b3d29765d6660769c8b447f7",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What medicines might I take",
+          "What are the different ways to take insulin?",
+          "Needle and syringe",
+          "Pen",
+          "Pump"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W08",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W08_healthy-living-with-diabetes.md",
+      "origin_sha256": "3a657def44b8779f0702382454576fa09f5786fd036521ab7802d40394dd5c78",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "Choose healthy foods and drinks",
+          "Plan how much"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W09",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W09_heart-disease-stroke.md",
+      "origin_sha256": "1c6dde4d6531ddeec03d435b4ef7ef483fef92ce0728e1c63326ce2ca8237d5b",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What is the link between diabetes",
+          "High blood pressure"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W10",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W10_nerve-damage-diabetic-neuropathies.md",
+      "origin_sha256": "6ae916af6d567abbe824dda0c0212706cf9256d5a05c00721c53faacee504e79",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "Peripheral Neuropathy",
+          "What Is Diabetic Neuropathy?"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W11",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W11_foot-problems.md",
+      "origin_sha256": "09d5b9ef02ae4575239f21db211c2ab0c677fdd60d1ca5a47b0cf3a609af3f94",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "How can diabetes affect my feet?",
+          "Check your feet every day"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W12",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W12_gum-disease-dental-problems.md",
+      "origin_sha256": "7d5fcb727204a6945ecd11257447dca19d9610d4b0222ea634bb27075cfb1818",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "How can diabetes affect my mouth?",
+          "How can I keep my mouth healthy?"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W13",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W13_low-blood-glucose-hypoglycemia.md",
+      "origin_sha256": "5cfc0b0df6aa4075d61dae0da931177f10a28c12d145d7d42bbb014150d77b42",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What is low blood glucose?",
+          "Who is more likely"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W14",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W14_diabetic-kidney-disease.md",
+      "origin_sha256": "46c5498e8dbd1d20f2ad00c7498cd6c4251369848c1eafd7ad5d2bf4259ec5e8",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What is diabetic kidney disease?",
+          "How can I tell"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    },
+    {
+      "id": "W15",
+      "origin_file": "doc/\u914d\u5957\u6570\u636e/\u516c\u5171\u77e5\u8bc6\u5e93\u8d44\u6599_20261027/04_\u79d1\u666eMarkdown/W15_diabetic-eye-disease.md",
+      "origin_sha256": "5d7f06eb61f7c74bb30d0d8689b1391508dc8c7b527a6261d7906b62e3136971",
+      "excerpt_selection": {
+        "heading_substrings": [
+          "What is diabetic eye disease?",
+          "What are the symptoms"
+        ],
+        "max_body_characters_per_section": 800,
+        "normalization": "strip Markdown link destinations; preserve labels"
+      }
+    }
+  ],
+  "source_corpus_sha256": "1d61b03fca829c8376d3675b0b583997cd83288fb574c2d9e979c544a1226923",
+  "source_cases_sha256": "410952be3461461b86023d77d25be7d5454d9ca31b14954fe5ef357fa55219ca",
+  "frozen_corpus_sha256": "bd0fb190685489128e7f45c44b91f8ee656db463db5f793cc59c58aeeaeaff30",
+  "frozen_cases_sha256": "410952be3461461b86023d77d25be7d5454d9ca31b14954fe5ef357fa55219ca",
+  "variants": [
+    "bm25",
+    "bge_m3",
+    "rrf_without_hyde",
+    "rrf_with_hyde",
+    "enhanced_rerank",
+    "dynamic_evidence"
+  ],
+  "primary_comparison": [
+    "bm25",
+    "enhanced_rerank"
+  ],
+  "k": 5,
+  "rerank_top5_is_before_dynamic_cutoff": true,
+  "no_live_knowledge_publication": true,
+  "no_test_question_or_gold_edits": true,
+  "source_hashes": {
+    "scripts\\benchmark_retrieval.py": "d38430bb2fcbf23f8e9e43bb78eeae9eeae46a2d9c17ef91d39f24ee438c6e50",
+    "scripts\\benchmark_metrics.py": "0b9812608840e058378dd8caeec5ddef95ccb9e268fa65c435a0130f942c4e04",
+    "diabetes_platform\\domain\\knowledge\\service.py": "95ae5ecc4ec4021cb5cdba4b56cb4b5cf9312f4d691be6da3940717da4e4091b",
+    "diabetes_platform\\infrastructure\\retrieval\\bge_m3.py": "db466dda93316cd6ba7bd3c3f3171501eb7dfff125f19d4d0ffd0eff4e1687aa",
+    "diabetes_platform\\infrastructure\\retrieval\\managed.py": "eb0dd96bec00fa61a95fedc4ec06b6a80cbefa18396bef73fb7b0175b634eec0"
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "status": "passed",
+  "created_at": "2026-11-28T10:45:53.775883+00:00",
+  "scope": "paired_original_English_two_sequential_local_model_processes",
+  "pairs": 20,
+  "chunks": 112,
+  "results": {
+    "original": {
+      "all": {
+        "bm25": {
+          "questions": 20,
+          "recall_at_5": 0.225,
+          "hit_at_5": 0.25,
+          "mrr_at_5": 0.25,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 63.4,
+            "p50": 63,
+            "p95": 63,
+            "p99": 79,
+            "max": 79
+          }
+        },
+        "bge_m3": {
+          "questions": 20,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8683333333333333,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 503.15,
+            "p50": 500,
+            "p95": 563,
+            "p99": 641,
+            "max": 641
+          }
+        },
+        "rrf": {
+          "questions": 20,
+          "recall_at_5": 0.95,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8683333333333333,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 503.2997900038026,
+            "p50": 495.6469999742694,
+            "p95": 564.0679000061937,
+            "p99": 638.7897999957204,
+            "max": 638.7897999957204
+          }
+        },
+        "rerank": {
+          "questions": 20,
+          "recall_at_5": 0.95,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1546.92354000872,
+            "p50": 1519.8083000141196,
+            "p95": 1756.5918000182137,
+            "p99": 1827.564400038682,
+            "max": 1827.564400038682
+          }
+        },
+        "dynamic_evidence": {
+          "questions": 20,
+          "recall_at_5": 0.85,
+          "hit_at_5": 0.95,
+          "mrr_at_5": 0.95,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1546.9781700143358,
+            "p50": 1519.8765000677668,
+            "p95": 1756.6381000215188,
+            "p99": 1827.6162000838667,
+            "max": 1827.6162000838667
+          }
+        }
+      },
+      "test": {
+        "bm25": {
+          "questions": 15,
+          "recall_at_5": 0.23333333333333334,
+          "hit_at_5": 0.26666666666666666,
+          "mrr_at_5": 0.26666666666666666,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 63.666666666666664,
+            "p50": 63,
+            "p95": 79,
+            "p99": 79,
+            "max": 79
+          }
+        },
+        "bge_m3": {
+          "questions": 15,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8244444444444444,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 503.1333333333333,
+            "p50": 485,
+            "p95": 641,
+            "p99": 641,
+            "max": 641
+          }
+        },
+        "rrf": {
+          "questions": 15,
+          "recall_at_5": 0.9333333333333333,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8244444444444444,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 503.35549333055195,
+            "p50": 493.40519995894283,
+            "p95": 638.7897999957204,
+            "p99": 638.7897999957204,
+            "max": 638.7897999957204
+          }
+        },
+        "rerank": {
+          "questions": 15,
+          "recall_at_5": 0.9333333333333333,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1562.1099266650465,
+            "p50": 1515.3181999921799,
+            "p95": 1827.564400038682,
+            "p99": 1827.564400038682,
+            "max": 1827.564400038682
+          }
+        },
+        "dynamic_evidence": {
+          "questions": 15,
+          "recall_at_5": 0.8,
+          "hit_at_5": 0.9333333333333333,
+          "mrr_at_5": 0.9333333333333333,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1562.1634066725771,
+            "p50": 1515.3661000076681,
+            "p95": 1827.6162000838667,
+            "p99": 1827.6162000838667,
+            "max": 1827.6162000838667
+          }
+        }
+      },
+      "translated_only": {
+        "bm25": {
+          "questions": 17,
+          "recall_at_5": 0.08823529411764706,
+          "hit_at_5": 0.11764705882352941,
+          "mrr_at_5": 0.11764705882352941,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 63.588235294117645,
+            "p50": 63,
+            "p95": 79,
+            "p99": 79,
+            "max": 79
+          }
+        },
+        "bge_m3": {
+          "questions": 17,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8450980392156863,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 505.52941176470586,
+            "p50": 500,
+            "p95": 641,
+            "p99": 641,
+            "max": 641
+          }
+        },
+        "rrf": {
+          "questions": 17,
+          "recall_at_5": 0.9411764705882353,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.8450980392156863,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 506.22086471069935,
+            "p50": 495.9028000594117,
+            "p95": 638.7897999957204,
+            "p99": 638.7897999957204,
+            "max": 638.7897999957204
+          }
+        },
+        "rerank": {
+          "questions": 17,
+          "recall_at_5": 0.9411764705882353,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1557.8866058940014,
+            "p50": 1522.069400001783,
+            "p95": 1827.564400038682,
+            "p99": 1827.564400038682,
+            "max": 1827.564400038682
+          }
+        },
+        "dynamic_evidence": {
+          "questions": 17,
+          "recall_at_5": 0.8235294117647058,
+          "hit_at_5": 0.9411764705882353,
+          "mrr_at_5": 0.9411764705882353,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1557.9400764887823,
+            "p50": 1522.1247000154108,
+            "p95": 1827.6162000838667,
+            "p99": 1827.6162000838667,
+            "max": 1827.6162000838667
+          }
+        }
+      }
+    },
+    "english": {
+      "all": {
+        "bm25": {
+          "questions": 20,
+          "recall_at_5": 0.975,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.9416666666666667,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 63.3,
+            "p50": 63,
+            "p95": 78,
+            "p99": 78,
+            "max": 78
+          }
+        },
+        "bge_m3": {
+          "questions": 20,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 530.45,
+            "p50": 516,
+            "p95": 578,
+            "p99": 734,
+            "max": 734
+          }
+        },
+        "rrf": {
+          "questions": 20,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 529.2836900101975,
+            "p50": 516.0851000109687,
+            "p95": 572.5088000181131,
+            "p99": 729.3123000417836,
+            "max": 729.3123000417836
+          }
+        },
+        "rerank": {
+          "questions": 20,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.95,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1631.0517700039782,
+            "p50": 1581.2224999535829,
+            "p95": 1876.0205000289716,
+            "p99": 1999.1856000269763,
+            "max": 1999.1856000269763
+          }
+        },
+        "dynamic_evidence": {
+          "questions": 20,
+          "recall_at_5": 0.875,
+          "hit_at_5": 0.95,
+          "mrr_at_5": 0.9,
+          "latency": {
+            "count": 20,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1631.105999997817,
+            "p50": 1581.2847999623045,
+            "p95": 1876.072600018233,
+            "p99": 1999.2278999998234,
+            "max": 1999.2278999998234
+          }
+        }
+      },
+      "test": {
+        "bm25": {
+          "questions": 15,
+          "recall_at_5": 0.9666666666666667,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.9555555555555556,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 63.53333333333333,
+            "p50": 63,
+            "p95": 78,
+            "p99": 78,
+            "max": 78
+          }
+        },
+        "bge_m3": {
+          "questions": 15,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 537.4666666666667,
+            "p50": 516,
+            "p95": 734,
+            "p99": 734,
+            "max": 734
+          }
+        },
+        "rrf": {
+          "questions": 15,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 536.2195333427129,
+            "p50": 523.2760999933816,
+            "p95": 729.3123000417836,
+            "p99": 729.3123000417836,
+            "max": 729.3123000417836
+          }
+        },
+        "rerank": {
+          "questions": 15,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1663.5337200015783,
+            "p50": 1625.0491000246257,
+            "p95": 1999.1856000269763,
+            "p99": 1999.1856000269763,
+            "max": 1999.1856000269763
+          }
+        },
+        "dynamic_evidence": {
+          "questions": 15,
+          "recall_at_5": 0.8333333333333334,
+          "hit_at_5": 0.9333333333333333,
+          "mrr_at_5": 0.9333333333333333,
+          "latency": {
+            "count": 15,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1663.5870466629665,
+            "p50": 1625.1182000269182,
+            "p95": 1999.2278999998234,
+            "p99": 1999.2278999998234,
+            "max": 1999.2278999998234
+          }
+        }
+      },
+      "translated_only": {
+        "bm25": {
+          "questions": 17,
+          "recall_at_5": 0.9705882352941176,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.9313725490196079,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 63.411764705882355,
+            "p50": 63,
+            "p95": 78,
+            "p99": 78,
+            "max": 78
+          }
+        },
+        "bge_m3": {
+          "questions": 17,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 535.8235294117648,
+            "p50": 516,
+            "p95": 734,
+            "p99": 734,
+            "max": 734
+          }
+        },
+        "rrf": {
+          "questions": 17,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 1.0,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 534.2394176610362,
+            "p50": 523.2760999933816,
+            "p95": 729.3123000417836,
+            "p99": 729.3123000417836,
+            "max": 729.3123000417836
+          }
+        },
+        "rerank": {
+          "questions": 17,
+          "recall_at_5": 1.0,
+          "hit_at_5": 1,
+          "mrr_at_5": 0.9411764705882353,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1652.0154647159336,
+            "p50": 1649.0393999847583,
+            "p95": 1999.1856000269763,
+            "p99": 1999.1856000269763,
+            "max": 1999.1856000269763
+          }
+        },
+        "dynamic_evidence": {
+          "questions": 17,
+          "recall_at_5": 0.8529411764705882,
+          "hit_at_5": 0.9411764705882353,
+          "mrr_at_5": 0.8823529411764706,
+          "latency": {
+            "count": 17,
+            "unit": "milliseconds",
+            "percentile_method": "nearest_rank_ceil_p_times_n",
+            "mean": 1652.0692941198563,
+            "p50": 1649.0992999752052,
+            "p95": 1999.2278999998234,
+            "p99": 1999.2278999998234,
+            "max": 1999.2278999998234
+          }
+        }
+      }
+    }
+  },
+  "paired_language_change": {
+    "bm25": {
+      "recall_at_5": 0.75,
+      "hit_at_5": 0.75,
+      "mrr_at_5": 0.6916666666666667
+    },
+    "bge_m3": {
+      "recall_at_5": 0.0,
+      "hit_at_5": 0,
+      "mrr_at_5": 0.1316666666666667
+    },
+    "rrf": {
+      "recall_at_5": 0.050000000000000044,
+      "hit_at_5": 0,
+      "mrr_at_5": 0.1316666666666667
+    },
+    "rerank": {
+      "recall_at_5": 0.050000000000000044,
+      "hit_at_5": 0,
+      "mrr_at_5": -0.050000000000000044
+    },
+    "dynamic_evidence": {
+      "recall_at_5": 0.025000000000000022,
+      "hit_at_5": 0.0,
+      "mrr_at_5": -0.04999999999999993
+    }
+  },
+  "checks": {
+    "source_and_fixtures_unchanged": true,
+    "original_English_rankings_identical": true,
+    "no_model_service_calls": true,
+    "no_network_attempts": true
+  },
+  "phases": [
+    {
+      "phase": "recall",
+      "returncode": 0,
+      "process_wall_seconds": 140.1391666000127,
+      "log_sha256": "26d4839ff6801b3a8f709efa5e3f8482844de2d12f0ebb894604fac33074767e",
+      "process_exited_before_next_phase": true,
+      "report_sha256": "92bdefef1dee4bcd846bbcd6282391a2d26e2c6cc895ae6afba9ee204ffa28dd",
+      "report": {
+        "status": "passed",
+        "phase": "recall",
+        "completed_pairs": 20,
+        "output_sha256": "904371e9f4a8f355ceed99aa08f31c87ec507c235b7d2e978469c02e107ddaeb",
+        "model_unchanged": true,
+        "model_fingerprint_sha256": "261e1c653153877100c0ecd33a13db0228b050c69780515e3bcbefb8409bd768",
+        "source_sha256": {
+          "scripts/experiment_retrieval_language.py": "e5144941e18ab133454cb056980c477b32be5892e189d1144ada2994d3b5263e",
+          "scripts/benchmark_metrics.py": "0b9812608840e058378dd8caeec5ddef95ccb9e268fa65c435a0130f942c4e04",
+          "diabetes_platform/domain/knowledge/service.py": "95ae5ecc4ec4021cb5cdba4b56cb4b5cf9312f4d691be6da3940717da4e4091b",
+          "diabetes_platform/infrastructure/retrieval/managed.py": "eb0dd96bec00fa61a95fedc4ec06b6a80cbefa18396bef73fb7b0175b634eec0",
+          "diabetes_platform/infrastructure/retrieval/bge_m3.py": "db466dda93316cd6ba7bd3c3f3171501eb7dfff125f19d4d0ffd0eff4e1687aa"
+        },
+        "manifest_sha256": "f9ca4ac17fc839757a63f3a8ce9b653f6de5eaa76ae6618afe36e3bef41df667",
+        "input_handoff_sha256": {},
+        "model_service_calls": 0,
+        "network_attempts": 0,
+        "index_seconds": 105.08890700002667,
+        "stage_wall_seconds": 128.43760619999375,
+        "pid": 84144,
+        "environment": {
+          "os": "Windows-10-10.0.19045-SP0",
+          "python": "3.12.10",
+          "torch": "2.14.1+cpu",
+          "intraop_threads": 2,
+          "interop_threads": 1,
+          "device": "cpu",
+          "runtime_env": {
+            "OMP_NUM_THREADS": "2",
+            "MKL_NUM_THREADS": "2",
+            "OPENBLAS_NUM_THREADS": "1",
+            "TOKENIZERS_PARALLELISM": "false"
+          }
+        }
+      }
+    },
+    {
+      "phase": "rerank",
+      "returncode": 0,
+      "process_wall_seconds": 90.28107959998306,
+      "log_sha256": "18867e70dffa8a8fc9ff351a336d7d442059009e3f17a23671c9072189077687",
+      "process_exited_before_next_phase": true,
+      "report_sha256": "5d6ccd6d15908e9bafdbb9a86fe99829b482e2ca889a709c23fe4a469ab1cba7",
+      "report": {
+        "status": "passed",
+        "phase": "rerank",
+        "completed_pairs": 20,
+        "output_sha256": "3aa8e929afe5d51b059eaa2f262ee373a72439c81ad3216ce20651e960524a7e",
+        "model_unchanged": true,
+        "model_fingerprint_sha256": "205337787ca82df23406284ba7e77f56b05165e2c007fbbc38ffd582ae21a6de",
+        "source_sha256": {
+          "scripts/experiment_retrieval_language.py": "e5144941e18ab133454cb056980c477b32be5892e189d1144ada2994d3b5263e",
+          "scripts/benchmark_metrics.py": "0b9812608840e058378dd8caeec5ddef95ccb9e268fa65c435a0130f942c4e04",
+          "diabetes_platform/domain/knowledge/service.py": "95ae5ecc4ec4021cb5cdba4b56cb4b5cf9312f4d691be6da3940717da4e4091b",
+          "diabetes_platform/infrastructure/retrieval/managed.py": "eb0dd96bec00fa61a95fedc4ec06b6a80cbefa18396bef73fb7b0175b634eec0",
+          "diabetes_platform/infrastructure/retrieval/bge_m3.py": "db466dda93316cd6ba7bd3c3f3171501eb7dfff125f19d4d0ffd0eff4e1687aa"
+        },
+        "manifest_sha256": "f9ca4ac17fc839757a63f3a8ce9b653f6de5eaa76ae6618afe36e3bef41df667",
+        "input_handoff_sha256": {
+          "recall-report.json": "92bdefef1dee4bcd846bbcd6282391a2d26e2c6cc895ae6afba9ee204ffa28dd",
+          "recall-candidates.jsonl": "904371e9f4a8f355ceed99aa08f31c87ec507c235b7d2e978469c02e107ddaeb"
+        },
+        "model_service_calls": 0,
+        "network_attempts": 0,
+        "index_seconds": null,
+        "stage_wall_seconds": 80.40371699997922,
+        "pid": 88008,
+        "environment": {
+          "os": "Windows-10-10.0.19045-SP0",
+          "python": "3.12.10",
+          "torch": "2.14.1+cpu",
+          "intraop_threads": 2,
+          "interop_threads": 1,
+          "device": "cpu",
+          "runtime_env": {
+            "OMP_NUM_THREADS": "2",
+            "MKL_NUM_THREADS": "2",
+            "OPENBLAS_NUM_THREADS": "1",
+            "TOKENIZERS_PARALLELISM": "false"
+          }
+        }
+      }
+    }
+  ],
+  "parent_loaded_torch": false,
+  "latency_definition": "BM25/vector route_ms include parallel execution; RRF is recall+fusion; rerank/dynamic latency_ms SUM separated phase compute, excluding IPC/model load; NOT end_to_end_latency",
+  "limits": [
+    "Author-prepared English paraphrases lack independent translation/domain review",
+    "Same gold is retained; translation can still subtly change lexical overlap or meaning",
+    "20 author-created cases and 15 English source excerpts are not a representative benchmark",
+    "Measures source-document retrieval, not exact evidence support or medical answer correctness",
+    "In-memory Qdrant isolates language effects but is not a remote Qdrant/network capacity benchmark",
+    "Two separate child processes avoid simultaneous BGE/reranker residency; runtime architecture differs from the earlier failed experiment",
+    "Rerank/dynamic latency is a cross-stage compute sum, not end-to-end latency; host load affects descriptive timing",
+    "Historical HyDE results are a separate run and cannot be merged into these no-HyDE arms"
+  ]
+}

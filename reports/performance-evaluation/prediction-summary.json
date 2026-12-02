@@ -1,0 +1,101 @@
+{
+  "status": "passed",
+  "created_at": "2026-10-24T02:39:15.977773+00:00",
+  "endpoint": "POST /api/prediction",
+  "scope": "real_single_process_loopback_HTTP_Pydantic_classifier_and_serialization_no_LLM",
+  "rounds": 3,
+  "measured_requests": 9000,
+  "excluded_warmups": 150,
+  "input_cases": 120,
+  "model_version": "064e3f8cb76e",
+  "profiles": [
+    {
+      "concurrency": 1,
+      "requests": 3000,
+      "failures": 0,
+      "latency": {
+        "count": 3000,
+        "unit": "milliseconds",
+        "percentile_method": "nearest_rank_ceil_p_times_n",
+        "mean": 4.6028357995577,
+        "p50": 4.56780000240542,
+        "p95": 5.311300017638132,
+        "p99": 5.764800007455051,
+        "max": 18.321899988222867
+      },
+      "round_p95_ms": [
+        5.262199993012473,
+        5.459300009533763,
+        4.8034000210464
+      ],
+      "observed_requests_per_second": 211.845603986249
+    },
+    {
+      "concurrency": 4,
+      "requests": 3000,
+      "failures": 0,
+      "latency": {
+        "count": 3000,
+        "unit": "milliseconds",
+        "percentile_method": "nearest_rank_ceil_p_times_n",
+        "mean": 13.652733300220765,
+        "p50": 13.695600006030872,
+        "p95": 18.368299992289394,
+        "p99": 21.042699983809143,
+        "max": 36.21459999703802
+      },
+      "round_p95_ms": [
+        18.670899997232482,
+        18.990699987625703,
+        17.413800000213087
+      ],
+      "observed_requests_per_second": 288.88598975752313
+    },
+    {
+      "concurrency": 8,
+      "requests": 3000,
+      "failures": 0,
+      "latency": {
+        "count": 3000,
+        "unit": "milliseconds",
+        "percentile_method": "nearest_rank_ceil_p_times_n",
+        "mean": 26.95990336612643,
+        "p50": 27.28100001695566,
+        "p95": 33.80919998744503,
+        "p99": 38.42659998917952,
+        "max": 51.250799995614216
+      },
+      "round_p95_ms": [
+        35.16739999759011,
+        32.94330000062473,
+        33.326300006592646
+      ],
+      "observed_requests_per_second": 293.39197365313294
+    }
+  ],
+  "environment": {
+    "captured_utc": "2026-10-24T02:32:54.3464225Z",
+    "cpu": {
+      "Name": "AMD Ryzen 7 5800H with Radeon Graphics         ",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 16
+    },
+    "os": {
+      "Caption": "Microsoft Windows 10 家庭中文版",
+      "Version": "10.0.19045",
+      "TotalVisibleMemorySize": 16625724
+    }
+  },
+  "source_reports": [
+    "prediction-20261024-r01/report.json",
+    "prediction-20261024-r02/report.json",
+    "prediction-20261024-r03/report.json"
+  ],
+  "percentile_method": "nearest rank over all 3000 requests per concurrency, never an average of round percentiles",
+  "errors": 0,
+  "limits": [
+    "CPU model is preloaded; startup and weight loading are excluded",
+    "Loopback client and server share one host",
+    "This is not assessment-plus-cloud-advice latency or open-loop production capacity"
+  ]
+}

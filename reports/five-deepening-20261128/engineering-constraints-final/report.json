@@ -1,0 +1,123 @@
+{
+  "status": "completed",
+  "cases_sha256": "3281511153f326022e2268dfab472e5bd28aa775c5090cd4aaf8eda9722f58ad",
+  "fixtures_unchanged": true,
+  "metrics": {
+    "routing": {
+      "all": {
+        "before": {
+          "cases": 38,
+          "accuracy": 0.6842105263157895,
+          "missed_clarification": 6,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 26
+        },
+        "after": {
+          "cases": 38,
+          "accuracy": 1,
+          "missed_clarification": 0,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 38
+        }
+      },
+      "dev": {
+        "before": {
+          "cases": 12,
+          "accuracy": 0.6666666666666666,
+          "missed_clarification": 2,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 8
+        },
+        "after": {
+          "cases": 12,
+          "accuracy": 1,
+          "missed_clarification": 0,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 12
+        }
+      },
+      "test": {
+        "before": {
+          "cases": 26,
+          "accuracy": 0.6923076923076923,
+          "missed_clarification": 4,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 18
+        },
+        "after": {
+          "cases": 26,
+          "accuracy": 1,
+          "missed_clarification": 0,
+          "wrong_private_route": 0,
+          "planning_model_calls": 0,
+          "tool_sequence_correct": 26
+        }
+      }
+    },
+    "rewrite": {
+      "before": {
+        "cases": 16,
+        "correct": 7,
+        "unsafe_accepted": 9,
+        "valid_rejected": 0
+      },
+      "after": {
+        "cases": 16,
+        "correct": 16,
+        "unsafe_accepted": 0,
+        "valid_rejected": 0
+      }
+    },
+    "memory": {
+      "none": {
+        "cases": 10,
+        "relevant_kept": 0,
+        "relevant_total": 21,
+        "irrelevant_injected": 0
+      },
+      "all": {
+        "cases": 10,
+        "relevant_kept": 21,
+        "relevant_total": 21,
+        "irrelevant_injected": 19
+      },
+      "selective": {
+        "cases": 10,
+        "relevant_kept": 20,
+        "relevant_total": 21,
+        "irrelevant_injected": 0
+      }
+    },
+    "context": {
+      "before": {
+        "cases": 12,
+        "required_information_present": 0,
+        "page_preserved": 0,
+        "within_token_limit": 12,
+        "mean_input_tokens": 504.4166666666667
+      },
+      "after": {
+        "cases": 12,
+        "required_information_present": 12,
+        "page_preserved": 12,
+        "within_token_limit": 12,
+        "mean_input_tokens": 322.6666666666667
+      }
+    }
+  },
+  "counter": "local_chat_template:artifacts/models/qwen-context-tokenizer",
+  "model_calls": 0,
+  "limits": [
+    "Author-prepared small synthetic sets, no independent annotation or medical validity",
+    "Routing labels were inspected for error analysis; test split is now a regression set, not unseen performance",
+    "Token count exact only for configured local template, not unknown cloud wrappers",
+    "Context support checks are deterministic information checks, not actual model quality",
+    "Memory relevance gold is task-specific; selection may omit relevant preferences",
+    "Only local planner call counts; no extrapolated cloud pricing or production SLA"
+  ]
+}

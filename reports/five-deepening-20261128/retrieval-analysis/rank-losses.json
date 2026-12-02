@@ -1,0 +1,1598 @@
+[
+  {
+    "id": "depth-001",
+    "split": "dev",
+    "category": "types",
+    "arm": "original",
+    "question": "糖尿病的一型和二型在胰岛素方面有何区别？",
+    "gold": [
+      "W01"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W01": null
+      },
+      "bge_m3": {
+        "W01": 1
+      },
+      "rrf": {
+        "W01": 1
+      },
+      "rerank": {
+        "W01": 1
+      },
+      "dynamic_evidence": {
+        "W01": 1
+      }
+    },
+    "supporting_headings": {
+      "W01": [
+        "What are the different types of diabetes?",
+        "Type 1 diabetes",
+        "Type 2 diabetes"
+      ]
+    }
+  },
+  {
+    "id": "depth-001",
+    "split": "dev",
+    "category": "types",
+    "arm": "english",
+    "question": "How do type 1 and type 2 diabetes differ in relation to insulin?",
+    "gold": [
+      "W01"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W01": 1
+      },
+      "bge_m3": {
+        "W01": 1
+      },
+      "rrf": {
+        "W01": 1
+      },
+      "rerank": {
+        "W01": 1
+      },
+      "dynamic_evidence": {
+        "W01": 1
+      }
+    },
+    "supporting_headings": {
+      "W01": [
+        "What are the different types of diabetes?",
+        "Type 1 diabetes",
+        "Type 2 diabetes"
+      ]
+    }
+  },
+  {
+    "id": "depth-002",
+    "split": "dev",
+    "category": "symptoms",
+    "arm": "original",
+    "question": "What are common symptoms and causes of type 2 diabetes?",
+    "gold": [
+      "W02"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W02": 1
+      },
+      "bge_m3": {
+        "W02": 1
+      },
+      "rrf": {
+        "W02": 1
+      },
+      "rerank": {
+        "W02": 1
+      },
+      "dynamic_evidence": {
+        "W02": 1
+      }
+    },
+    "supporting_headings": {
+      "W02": [
+        "What are the symptoms of diabetes?",
+        "What causes type 2 diabetes?"
+      ]
+    }
+  },
+  {
+    "id": "depth-002",
+    "split": "dev",
+    "category": "symptoms",
+    "arm": "english",
+    "question": "What are common symptoms and causes of type 2 diabetes?",
+    "gold": [
+      "W02"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W02": 1
+      },
+      "bge_m3": {
+        "W02": 1
+      },
+      "rrf": {
+        "W02": 1
+      },
+      "rerank": {
+        "W02": 1
+      },
+      "dynamic_evidence": {
+        "W02": 1
+      }
+    },
+    "supporting_headings": {
+      "W02": [
+        "What are the symptoms of diabetes?",
+        "What causes type 2 diabetes?"
+      ]
+    }
+  },
+  {
+    "id": "depth-003",
+    "split": "dev",
+    "category": "risk",
+    "arm": "original",
+    "question": "哪些人群更容易出现二型糖尿病，体重与风险有什么关系？",
+    "gold": [
+      "W03"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W03": null
+      },
+      "bge_m3": {
+        "W03": 1
+      },
+      "rrf": {
+        "W03": 1
+      },
+      "rerank": {
+        "W03": 1
+      },
+      "dynamic_evidence": {
+        "W03": 1
+      }
+    },
+    "supporting_headings": {
+      "W03": [
+        "What are the risk factors for type 2 diabetes?",
+        "Body mass index"
+      ]
+    }
+  },
+  {
+    "id": "depth-003",
+    "split": "dev",
+    "category": "risk",
+    "arm": "english",
+    "question": "Who is more likely to develop type 2 diabetes, and how is body weight related to the risk?",
+    "gold": [
+      "W03"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W03": 2
+      },
+      "bge_m3": {
+        "W03": 1
+      },
+      "rrf": {
+        "W03": 1
+      },
+      "rerank": {
+        "W03": 2
+      },
+      "dynamic_evidence": {
+        "W03": 2
+      }
+    },
+    "supporting_headings": {
+      "W03": [
+        "What are the risk factors for type 2 diabetes?",
+        "Body mass index"
+      ]
+    }
+  },
+  {
+    "id": "depth-004",
+    "split": "dev",
+    "category": "prevention",
+    "arm": "original",
+    "question": "得知自己处于糖尿病前期后，应去哪里找降低发病机会的资料？",
+    "gold": [
+      "W04"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W04": null
+      },
+      "bge_m3": {
+        "W04": 1
+      },
+      "rrf": {
+        "W04": 1
+      },
+      "rerank": {
+        "W04": 1
+      },
+      "dynamic_evidence": {
+        "W04": 1
+      }
+    },
+    "supporting_headings": {
+      "W04": [
+        "How can I lower my chances",
+        "What should I do if"
+      ]
+    }
+  },
+  {
+    "id": "depth-004",
+    "split": "dev",
+    "category": "prevention",
+    "arm": "english",
+    "question": "After learning that I have prediabetes, where can I find information on lowering my chances of developing diabetes?",
+    "gold": [
+      "W04"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W04": 1
+      },
+      "bge_m3": {
+        "W04": 1
+      },
+      "rrf": {
+        "W04": 1
+      },
+      "rerank": {
+        "W04": 1
+      },
+      "dynamic_evidence": {
+        "W04": 1
+      }
+    },
+    "supporting_headings": {
+      "W04": [
+        "How can I lower my chances",
+        "What should I do if"
+      ]
+    }
+  },
+  {
+    "id": "depth-005",
+    "split": "dev",
+    "category": "diagnosis",
+    "arm": "original",
+    "question": "空腹血糖检查与糖化血红蛋白反映的时间范围有什么不同？",
+    "gold": [
+      "W05"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W05": null
+      },
+      "bge_m3": {
+        "W05": 1
+      },
+      "rrf": {
+        "W05": 1
+      },
+      "rerank": {
+        "W05": 1
+      },
+      "dynamic_evidence": {
+        "W05": 1
+      }
+    },
+    "supporting_headings": {
+      "W05": [
+        "Fasting plasma glucose test",
+        "A1C test"
+      ]
+    }
+  },
+  {
+    "id": "depth-005",
+    "split": "dev",
+    "category": "diagnosis",
+    "arm": "english",
+    "question": "How do the time periods reflected by fasting blood glucose and A1C tests differ?",
+    "gold": [
+      "W05"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W05": 1
+      },
+      "bge_m3": {
+        "W05": 1
+      },
+      "rrf": {
+        "W05": 1
+      },
+      "rerank": {
+        "W05": 2
+      },
+      "dynamic_evidence": {
+        "W05": 2
+      }
+    },
+    "supporting_headings": {
+      "W05": [
+        "Fasting plasma glucose test",
+        "A1C test"
+      ]
+    }
+  },
+  {
+    "id": "depth-006",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "糖尿病日常管理中ABCs具体指哪些项目？",
+    "gold": [
+      "W06"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W06": 1
+      },
+      "bge_m3": {
+        "W06": 1
+      },
+      "rrf": {
+        "W06": 1
+      },
+      "rerank": {
+        "W06": 1
+      },
+      "dynamic_evidence": {
+        "W06": 1
+      }
+    },
+    "supporting_headings": {
+      "W06": [
+        "What are the diabetes ABCs?",
+        "A is for",
+        "B is for",
+        "C is for",
+        "S is for"
+      ]
+    }
+  },
+  {
+    "id": "depth-006",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "What do the ABCs refer to in everyday diabetes management?",
+    "gold": [
+      "W06"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W06": 1
+      },
+      "bge_m3": {
+        "W06": 1
+      },
+      "rrf": {
+        "W06": 1
+      },
+      "rerank": {
+        "W06": 1
+      },
+      "dynamic_evidence": {
+        "W06": 1
+      }
+    },
+    "supporting_headings": {
+      "W06": [
+        "What are the diabetes ABCs?",
+        "A is for",
+        "B is for",
+        "C is for",
+        "S is for"
+      ]
+    }
+  },
+  {
+    "id": "depth-007",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "除了普通注射器，胰岛素还有哪些给药装置？",
+    "gold": [
+      "W07"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W07": null
+      },
+      "bge_m3": {
+        "W07": 2
+      },
+      "rrf": {
+        "W07": 2
+      },
+      "rerank": {
+        "W07": 1
+      },
+      "dynamic_evidence": {
+        "W07": 1
+      }
+    },
+    "supporting_headings": {
+      "W07": [
+        "What medicines might I take",
+        "What are the different ways to take insulin?",
+        "Needle and syringe",
+        "Pen",
+        "Pump"
+      ]
+    }
+  },
+  {
+    "id": "depth-007",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "Besides a conventional syringe, what other devices can be used to deliver insulin?",
+    "gold": [
+      "W07"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W07": 1
+      },
+      "bge_m3": {
+        "W07": 1
+      },
+      "rrf": {
+        "W07": 1
+      },
+      "rerank": {
+        "W07": 1
+      },
+      "dynamic_evidence": {
+        "W07": 1
+      }
+    },
+    "supporting_headings": {
+      "W07": [
+        "What medicines might I take",
+        "What are the different ways to take insulin?",
+        "Needle and syringe",
+        "Pen",
+        "Pump"
+      ]
+    }
+  },
+  {
+    "id": "depth-008",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "如何规划糖尿病饮食里的食物选择与分量？",
+    "gold": [
+      "W08"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W08": null
+      },
+      "bge_m3": {
+        "W08": 3
+      },
+      "rrf": {
+        "W08": 3
+      },
+      "rerank": {
+        "W08": 1
+      },
+      "dynamic_evidence": {
+        "W08": 1
+      }
+    },
+    "supporting_headings": {
+      "W08": [
+        "Choose healthy foods and drinks",
+        "Plan how much"
+      ]
+    }
+  },
+  {
+    "id": "depth-008",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "How can someone plan food choices and portion sizes when managing diabetes?",
+    "gold": [
+      "W08"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W08": 3
+      },
+      "bge_m3": {
+        "W08": 1
+      },
+      "rrf": {
+        "W08": 1
+      },
+      "rerank": {
+        "W08": 1
+      },
+      "dynamic_evidence": {
+        "W08": 1
+      }
+    },
+    "supporting_headings": {
+      "W08": [
+        "Choose healthy foods and drinks",
+        "Plan how much"
+      ]
+    }
+  },
+  {
+    "id": "depth-009",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "长期高血糖为什么与心脏和血管问题有关？",
+    "gold": [
+      "W09"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W09": null
+      },
+      "bge_m3": {
+        "W09": 5
+      },
+      "rrf": {
+        "W09": 5
+      },
+      "rerank": {
+        "W09": 1
+      },
+      "dynamic_evidence": {
+        "W09": 1
+      }
+    },
+    "supporting_headings": {
+      "W09": [
+        "What is the link between diabetes",
+        "High blood pressure"
+      ]
+    }
+  },
+  {
+    "id": "depth-009",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "Why is long-term high blood glucose related to heart and blood vessel problems?",
+    "gold": [
+      "W09"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W09": 1
+      },
+      "bge_m3": {
+        "W09": 1
+      },
+      "rrf": {
+        "W09": 1
+      },
+      "rerank": {
+        "W09": 1
+      },
+      "dynamic_evidence": {
+        "W09": 1
+      }
+    },
+    "supporting_headings": {
+      "W09": [
+        "What is the link between diabetes",
+        "High blood pressure"
+      ]
+    }
+  },
+  {
+    "id": "depth-010",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "What is peripheral neuropathy and which body parts can it affect?",
+    "gold": [
+      "W10"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W10": 1
+      },
+      "bge_m3": {
+        "W10": 1
+      },
+      "rrf": {
+        "W10": 1
+      },
+      "rerank": {
+        "W10": 1
+      },
+      "dynamic_evidence": {
+        "W10": 1
+      }
+    },
+    "supporting_headings": {
+      "W10": [
+        "Peripheral Neuropathy",
+        "What Is Diabetic Neuropathy?"
+      ]
+    }
+  },
+  {
+    "id": "depth-010",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "What is peripheral neuropathy and which body parts can it affect?",
+    "gold": [
+      "W10"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W10": 1
+      },
+      "bge_m3": {
+        "W10": 1
+      },
+      "rrf": {
+        "W10": 1
+      },
+      "rerank": {
+        "W10": 1
+      },
+      "dynamic_evidence": {
+        "W10": 1
+      }
+    },
+    "supporting_headings": {
+      "W10": [
+        "Peripheral Neuropathy",
+        "What Is Diabetic Neuropathy?"
+      ]
+    }
+  },
+  {
+    "id": "depth-011",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "脚部感觉减弱的人为什么需要每天查看双脚？",
+    "gold": [
+      "W11"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W11": null
+      },
+      "bge_m3": {
+        "W11": 3
+      },
+      "rrf": {
+        "W11": 3
+      },
+      "rerank": {
+        "W11": 1
+      },
+      "dynamic_evidence": {
+        "W11": 1
+      }
+    },
+    "supporting_headings": {
+      "W11": [
+        "How can diabetes affect my feet?",
+        "Check your feet every day"
+      ]
+    }
+  },
+  {
+    "id": "depth-011",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "Why should people with reduced sensation in their feet check their feet every day?",
+    "gold": [
+      "W11"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W11": 1
+      },
+      "bge_m3": {
+        "W11": 1
+      },
+      "rrf": {
+        "W11": 1
+      },
+      "rerank": {
+        "W11": 1
+      },
+      "dynamic_evidence": {
+        "W11": 1
+      }
+    },
+    "supporting_headings": {
+      "W11": [
+        "How can diabetes affect my feet?",
+        "Check your feet every day"
+      ]
+    }
+  },
+  {
+    "id": "depth-012",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "糖尿病怎样影响口腔，平时如何维护牙齿和牙龈？",
+    "gold": [
+      "W12"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W12": null
+      },
+      "bge_m3": {
+        "W12": 1
+      },
+      "rrf": {
+        "W12": 1
+      },
+      "rerank": {
+        "W12": 1
+      },
+      "dynamic_evidence": {
+        "W12": 1
+      }
+    },
+    "supporting_headings": {
+      "W12": [
+        "How can diabetes affect my mouth?",
+        "How can I keep my mouth healthy?"
+      ]
+    }
+  },
+  {
+    "id": "depth-012",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "How can diabetes affect the mouth, and how can teeth and gums be cared for in daily life?",
+    "gold": [
+      "W12"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W12": 1
+      },
+      "bge_m3": {
+        "W12": 1
+      },
+      "rrf": {
+        "W12": 1
+      },
+      "rerank": {
+        "W12": 1
+      },
+      "dynamic_evidence": {
+        "W12": 1
+      }
+    },
+    "supporting_headings": {
+      "W12": [
+        "How can diabetes affect my mouth?",
+        "How can I keep my mouth healthy?"
+      ]
+    }
+  },
+  {
+    "id": "depth-013",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "低血糖是什么意思，哪些服药人群更容易发生？",
+    "gold": [
+      "W13"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W13": null
+      },
+      "bge_m3": {
+        "W13": 1
+      },
+      "rrf": {
+        "W13": 1
+      },
+      "rerank": {
+        "W13": 1
+      },
+      "dynamic_evidence": {
+        "W13": 1
+      }
+    },
+    "supporting_headings": {
+      "W13": [
+        "What is low blood glucose?",
+        "Who is more likely"
+      ]
+    }
+  },
+  {
+    "id": "depth-013",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "What does low blood glucose mean, and which people taking medicines are more likely to experience it?",
+    "gold": [
+      "W13"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W13": 1
+      },
+      "bge_m3": {
+        "W13": 1
+      },
+      "rrf": {
+        "W13": 1
+      },
+      "rerank": {
+        "W13": 1
+      },
+      "dynamic_evidence": {
+        "W13": 1
+      }
+    },
+    "supporting_headings": {
+      "W13": [
+        "What is low blood glucose?",
+        "Who is more likely"
+      ]
+    }
+  },
+  {
+    "id": "depth-014",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "How can a clinician check whether diabetes has affected the kidneys?",
+    "gold": [
+      "W14"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W14": 1
+      },
+      "bge_m3": {
+        "W14": 1
+      },
+      "rrf": {
+        "W14": 1
+      },
+      "rerank": {
+        "W14": 1
+      },
+      "dynamic_evidence": {
+        "W14": 1
+      }
+    },
+    "supporting_headings": {
+      "W14": [
+        "What is diabetic kidney disease?",
+        "How can I tell"
+      ]
+    }
+  },
+  {
+    "id": "depth-014",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "How can a clinician check whether diabetes has affected the kidneys?",
+    "gold": [
+      "W14"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W14": 1
+      },
+      "bge_m3": {
+        "W14": 1
+      },
+      "rrf": {
+        "W14": 1
+      },
+      "rerank": {
+        "W14": 1
+      },
+      "dynamic_evidence": {
+        "W14": 1
+      }
+    },
+    "supporting_headings": {
+      "W14": [
+        "What is diabetic kidney disease?",
+        "How can I tell"
+      ]
+    }
+  },
+  {
+    "id": "depth-015",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "糖尿病眼病包括哪些情况，早期一定有明显症状吗？",
+    "gold": [
+      "W15"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W15": null
+      },
+      "bge_m3": {
+        "W15": 1
+      },
+      "rrf": {
+        "W15": 1
+      },
+      "rerank": {
+        "W15": 1
+      },
+      "dynamic_evidence": {
+        "W15": 1
+      }
+    },
+    "supporting_headings": {
+      "W15": [
+        "What is diabetic eye disease?",
+        "What are the symptoms"
+      ]
+    }
+  },
+  {
+    "id": "depth-015",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "What conditions are included in diabetic eye disease, and are early symptoms always obvious?",
+    "gold": [
+      "W15"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W15": 1
+      },
+      "bge_m3": {
+        "W15": 1
+      },
+      "rrf": {
+        "W15": 1
+      },
+      "rerank": {
+        "W15": 1
+      },
+      "dynamic_evidence": {
+        "W15": 1
+      }
+    },
+    "supporting_headings": {
+      "W15": [
+        "What is diabetic eye disease?",
+        "What are the symptoms"
+      ]
+    }
+  },
+  {
+    "id": "depth-016",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "请分别寻找肾脏损伤检查和糖尿病眼病表现的资料。",
+    "gold": [
+      "W14",
+      "W15"
+    ],
+    "losses": [
+      {
+        "stage": "rrf",
+        "gold_ids_lost_from_top5": [
+          "W14"
+        ],
+        "ranks": {
+          "W14": null,
+          "W15": 1
+        }
+      }
+    ],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W14": null,
+        "W15": null
+      },
+      "bge_m3": {
+        "W14": 4,
+        "W15": 1
+      },
+      "rrf": {
+        "W14": null,
+        "W15": 1
+      },
+      "rerank": {
+        "W14": null,
+        "W15": 1
+      },
+      "dynamic_evidence": {
+        "W14": null,
+        "W15": 1
+      }
+    },
+    "supporting_headings": {
+      "W14": [
+        "What is diabetic kidney disease?",
+        "How can I tell"
+      ],
+      "W15": [
+        "What is diabetic eye disease?",
+        "What are the symptoms"
+      ]
+    }
+  },
+  {
+    "id": "depth-016",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "Find information separately on tests for kidney damage and on the signs of diabetic eye disease.",
+    "gold": [
+      "W14",
+      "W15"
+    ],
+    "losses": [],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W14": 2,
+        "W15": 1
+      },
+      "bge_m3": {
+        "W14": 1,
+        "W15": 2
+      },
+      "rrf": {
+        "W14": 2,
+        "W15": 1
+      },
+      "rerank": {
+        "W14": 1,
+        "W15": 2
+      },
+      "dynamic_evidence": {
+        "W14": 1,
+        "W15": 2
+      }
+    },
+    "supporting_headings": {
+      "W14": [
+        "What is diabetic kidney disease?",
+        "How can I tell"
+      ],
+      "W15": [
+        "What is diabetic eye disease?",
+        "What are the symptoms"
+      ]
+    }
+  },
+  {
+    "id": "depth-017",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "想同时了解周围神经损伤与足部日常检查，需要哪些资料？",
+    "gold": [
+      "W10",
+      "W11"
+    ],
+    "losses": [
+      {
+        "stage": "rrf",
+        "gold_ids_lost_from_top5": [
+          "W10"
+        ],
+        "ranks": {
+          "W10": null,
+          "W11": 1
+        }
+      },
+      {
+        "stage": "dynamic_evidence",
+        "gold_ids_lost_from_top5": [
+          "W11"
+        ],
+        "ranks": {
+          "W10": null,
+          "W11": null
+        }
+      }
+    ],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W10": null,
+        "W11": null
+      },
+      "bge_m3": {
+        "W10": 4,
+        "W11": 1
+      },
+      "rrf": {
+        "W10": null,
+        "W11": 1
+      },
+      "rerank": {
+        "W10": null,
+        "W11": 1
+      },
+      "dynamic_evidence": {
+        "W10": null,
+        "W11": null
+      }
+    },
+    "supporting_headings": {
+      "W10": [
+        "Peripheral Neuropathy",
+        "What Is Diabetic Neuropathy?"
+      ],
+      "W11": [
+        "How can diabetes affect my feet?",
+        "Check your feet every day"
+      ]
+    }
+  },
+  {
+    "id": "depth-017",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "What information is needed to understand both peripheral nerve damage and daily foot checks?",
+    "gold": [
+      "W10",
+      "W11"
+    ],
+    "losses": [
+      {
+        "stage": "dynamic_evidence",
+        "gold_ids_lost_from_top5": [
+          "W11"
+        ],
+        "ranks": {
+          "W10": 1,
+          "W11": null
+        }
+      }
+    ],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W10": 1,
+        "W11": 2
+      },
+      "bge_m3": {
+        "W10": 2,
+        "W11": 1
+      },
+      "rrf": {
+        "W10": 1,
+        "W11": 2
+      },
+      "rerank": {
+        "W10": 1,
+        "W11": 2
+      },
+      "dynamic_evidence": {
+        "W10": 1,
+        "W11": null
+      }
+    },
+    "supporting_headings": {
+      "W10": [
+        "Peripheral Neuropathy",
+        "What Is Diabetic Neuropathy?"
+      ],
+      "W11": [
+        "How can diabetes affect my feet?",
+        "Check your feet every day"
+      ]
+    }
+  },
+  {
+    "id": "depth-018",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "我想了解ABCs管理目标和健康食物选择，请给两个方面的依据。",
+    "gold": [
+      "W06",
+      "W08"
+    ],
+    "losses": [
+      {
+        "stage": "dynamic_evidence",
+        "gold_ids_lost_from_top5": [
+          "W08"
+        ],
+        "ranks": {
+          "W06": 1,
+          "W08": null
+        }
+      }
+    ],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W06": 1,
+        "W08": null
+      },
+      "bge_m3": {
+        "W06": 1,
+        "W08": 3
+      },
+      "rrf": {
+        "W06": 1,
+        "W08": 4
+      },
+      "rerank": {
+        "W06": 1,
+        "W08": 3
+      },
+      "dynamic_evidence": {
+        "W06": 1,
+        "W08": null
+      }
+    },
+    "supporting_headings": {
+      "W06": [
+        "What are the diabetes ABCs?",
+        "A is for",
+        "B is for",
+        "C is for",
+        "S is for"
+      ],
+      "W08": [
+        "Choose healthy foods and drinks",
+        "Plan how much"
+      ]
+    }
+  },
+  {
+    "id": "depth-018",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "I want to understand both ABCs management goals and healthy food choices. Please provide evidence for both aspects.",
+    "gold": [
+      "W06",
+      "W08"
+    ],
+    "losses": [
+      {
+        "stage": "dynamic_evidence",
+        "gold_ids_lost_from_top5": [
+          "W08"
+        ],
+        "ranks": {
+          "W06": 1,
+          "W08": null
+        }
+      }
+    ],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W06": 1,
+        "W08": 6
+      },
+      "bge_m3": {
+        "W06": 2,
+        "W08": 1
+      },
+      "rrf": {
+        "W06": 1,
+        "W08": 3
+      },
+      "rerank": {
+        "W06": 1,
+        "W08": 2
+      },
+      "dynamic_evidence": {
+        "W06": 1,
+        "W08": null
+      }
+    },
+    "supporting_headings": {
+      "W06": [
+        "What are the diabetes ABCs?",
+        "A is for",
+        "B is for",
+        "C is for",
+        "S is for"
+      ],
+      "W08": [
+        "Choose healthy foods and drinks",
+        "Plan how much"
+      ]
+    }
+  },
+  {
+    "id": "depth-019",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "查找胰岛素给药方式，以及低血糖易发生人群这两方面的资料。",
+    "gold": [
+      "W07",
+      "W13"
+    ],
+    "losses": [
+      {
+        "stage": "dynamic_evidence",
+        "gold_ids_lost_from_top5": [
+          "W07"
+        ],
+        "ranks": {
+          "W07": null,
+          "W13": 1
+        }
+      }
+    ],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W07": null,
+        "W13": null
+      },
+      "bge_m3": {
+        "W07": 1,
+        "W13": 4
+      },
+      "rrf": {
+        "W07": 1,
+        "W13": 4
+      },
+      "rerank": {
+        "W07": 3,
+        "W13": 1
+      },
+      "dynamic_evidence": {
+        "W07": null,
+        "W13": 1
+      }
+    },
+    "supporting_headings": {
+      "W07": [
+        "What medicines might I take",
+        "What are the different ways to take insulin?",
+        "Needle and syringe",
+        "Pen",
+        "Pump"
+      ],
+      "W13": [
+        "What is low blood glucose?",
+        "Who is more likely"
+      ]
+    }
+  },
+  {
+    "id": "depth-019",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "Find information on insulin delivery methods and on people who are more likely to have low blood glucose.",
+    "gold": [
+      "W07",
+      "W13"
+    ],
+    "losses": [
+      {
+        "stage": "dynamic_evidence",
+        "gold_ids_lost_from_top5": [
+          "W07"
+        ],
+        "ranks": {
+          "W07": null,
+          "W13": 1
+        }
+      }
+    ],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W07": 2,
+        "W13": 1
+      },
+      "bge_m3": {
+        "W07": 4,
+        "W13": 1
+      },
+      "rrf": {
+        "W07": 4,
+        "W13": 1
+      },
+      "rerank": {
+        "W07": 2,
+        "W13": 1
+      },
+      "dynamic_evidence": {
+        "W07": null,
+        "W13": 1
+      }
+    },
+    "supporting_headings": {
+      "W07": [
+        "What medicines might I take",
+        "What are the different ways to take insulin?",
+        "Needle and syringe",
+        "Pen",
+        "Pump"
+      ],
+      "W13": [
+        "What is low blood glucose?",
+        "Who is more likely"
+      ]
+    }
+  },
+  {
+    "id": "depth-020",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "original",
+    "question": "分别说明足部每日检查和口腔牙齿维护应查看哪些资料。",
+    "gold": [
+      "W11",
+      "W12"
+    ],
+    "losses": [
+      {
+        "stage": "dynamic_evidence",
+        "gold_ids_lost_from_top5": [
+          "W12"
+        ],
+        "ranks": {
+          "W11": 1,
+          "W12": null
+        }
+      }
+    ],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W11": null,
+        "W12": null
+      },
+      "bge_m3": {
+        "W11": 1,
+        "W12": 2
+      },
+      "rrf": {
+        "W11": 1,
+        "W12": 2
+      },
+      "rerank": {
+        "W11": 1,
+        "W12": 2
+      },
+      "dynamic_evidence": {
+        "W11": 1,
+        "W12": null
+      }
+    },
+    "supporting_headings": {
+      "W11": [
+        "How can diabetes affect my feet?",
+        "Check your feet every day"
+      ],
+      "W12": [
+        "How can diabetes affect my mouth?",
+        "How can I keep my mouth healthy?"
+      ]
+    }
+  },
+  {
+    "id": "depth-020",
+    "split": "test",
+    "category": "heldout-management-complications",
+    "arm": "english",
+    "question": "What information should be consulted for daily foot checks and for oral and dental care, respectively?",
+    "gold": [
+      "W11",
+      "W12"
+    ],
+    "losses": [
+      {
+        "stage": "dynamic_evidence",
+        "gold_ids_lost_from_top5": [
+          "W11",
+          "W12"
+        ],
+        "ranks": {
+          "W11": null,
+          "W12": null
+        }
+      }
+    ],
+    "stage_gold_ranks": {
+      "bm25": {
+        "W11": 3,
+        "W12": 1
+      },
+      "bge_m3": {
+        "W11": 1,
+        "W12": 3
+      },
+      "rrf": {
+        "W11": 2,
+        "W12": 1
+      },
+      "rerank": {
+        "W11": 2,
+        "W12": 1
+      },
+      "dynamic_evidence": {
+        "W11": null,
+        "W12": null
+      }
+    },
+    "supporting_headings": {
+      "W11": [
+        "How can diabetes affect my feet?",
+        "Check your feet every day"
+      ],
+      "W12": [
+        "How can diabetes affect my mouth?",
+        "How can I keep my mouth healthy?"
+      ]
+    }
+  }
+]
